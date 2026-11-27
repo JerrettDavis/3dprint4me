@@ -42,7 +42,7 @@ preview, local planning facts, and **Continue to request**, which hands the buil
 ordinary print request on `/order.html`. The server never builds geometry; it re-validates the
 parameters as provenance. The uploaded 3MF is the object that is estimated and printed.
 
-Public set: `route-shield`, `wifi-tag`, `rating-card`, `name-plate`, `pumpkin`, `display-sign`, `gridfinity-base`, `gridfinity-bin`, `infinity-fidget`, `vase`, `skull-keychain`, `skeleton-figure`.
+Public set: `route-shield`, `wifi-tag`, `rating-card`, `name-plate`, `pumpkin`, `display-sign`, `gridfinity-base`, `gridfinity-bin`, `infinity-fidget`, `vase`, `skull-keychain`, `skeleton-figure`, `holiday-ornament`, `holiday-gift-box`, `winter-scene-kit`, `christmas-tree`, `holiday-countdown`, `holiday-flexi`, `holiday-spinner`.
 
 **Skull keychain and Skeleton figure** generate their geometry locally from equations.
 Reference measurements inform proportions, but no STL vertices, sampled heights or baked
@@ -337,6 +337,7 @@ and socket tests unchanged.
 | `rules(params)` | no | Cross-field rules; returns `{ limits, errors, fieldErrors }`. |
 | `presets` | no | Named partial parameter sets, **data only** (the all-generators test builds every preset). The page offers `designs`, below. |
 | `designs`, `defaultDesign` | no | Ready-made starting points shown in the page's "Start from a design" gallery: `[{ id, label, blurb, group?, params }]`, `params` a partial parameter set over the schema defaults (never a sensitive key). `defaultDesign` names the one equal to the defaults (marked "default"). See *Designs and Randomize*. |
+| `preserveDesignFields` | no | Schema keys whose current values survive choosing a built-in design. Published shop products still apply their exact configuration. |
 | `errorField(message)` | no | Maps a build (geometry) error message to the schema key it belongs next to, or `null` for the Settings summary. An unkeyed error keeps **Try again** visible. |
 | `onParamChange(key, params)` | no | Runs only for a committed edit of `key`; returns values derived from it (e.g. a format's own defaults), or `null`/`{}`. |
 | `image` | no | `{ when: { <field>: <value> }, threshold: <int field>, invert: <bool field> }` — while `when` holds, the page shows a local image picker under that field and traces the image (rating card). |
@@ -724,6 +725,8 @@ and an entry to `FONTS` in
 
 ## Generator parameter notes (current versions)
 
+**Holiday ornament (v3):** Four solid scenes, two cut-through designs and two rear-load photo frames. Script names can be raised or cut through with stencil bridges. An optional four-digit year goes below the name or on the back and can be raised, engraved or cut through. Rear lettering reads from the back; raised rear lettering needs rear-only slicer supports when printed rear down. The photo window and wider rear recess scale with the body; Local facts gives the paper insert size.
+
 | Generator | Version | Notes |
 |---|---|---|
 | `route-shield` | 3 | `top_font`/`lower_font`/`back_font` overrides (default `inherit`); `qr_scale_pct` (25-100, default 100). `top_offset_mm`/`lower_offset_mm` are measured from the **auto-centered** position (0 = glyph ink centered in its color field, positive = up). Back parts are named "Back text", "QR code", "3dprint4.me mark" (same color, three parts). |
@@ -916,6 +919,76 @@ Witch and Santa retain attached pegs; the cap retains its separate mounting pin.
 Included supports serve the recess, attached pegs and hanging details; inspect
 the slicer's layer preview. Physical fit and support removal await print tests.
 
+## Christmas suite
+
+The six additional house generators are `holiday-gift-box`, `winter-scene-kit`,
+`christmas-tree`, `holiday-countdown`, `holiday-flexi` and `holiday-spinner`.
+They use the same local worker, download, draft and private-order handoff as the
+existing generators. No runtime provider/model downloads are introduced.
+
+- Gift-box dimensions describe guaranteed rectangular usable space inside the
+  selected outline. The complete export includes the box and matching lid.
+  The lid prints exterior-down with flush mirrored decoration; the assembled
+  preview turns the entire asymmetric lid over to match the cavity. The sample
+  uses the same wall, skirt and one-sided lid clearance. Card cradles require a
+  proposed 85.6 × 54 × 0.8 mm card envelope; they change the interior.
+- Scene kits contain every required flat panel, base and seat/roof. Tabs and slots
+  are generated together with a total width allowance. Houses have open sides
+  and roof panels seated on gable tabs. Print all pieces flat and assemble using
+  the on-page numbered instructions; the house design does not require glue.
+- Trees have distinct overlapping tiers, open swept ribs or a closed ribbed
+  taper. Total height includes the optional joined star. LED recesses are open
+  underneath, include a cylindrical light envelope and a sloping internal roof,
+  and leave at least 2 mm of surrounding material. No light is supplied; never
+  use a flame. These exports are ordinary solids, not vase-mode slicer inputs.
+- Countdowns contain every numbered tile in the 12/24/25-day selection, a spare
+  Christmas tile, windowed sliding day marker and a keyed stand. The marker sits
+  over a numbered tile inside the same retained track; take it out through the
+  open top to move it. Replace day 1 with the Christmas tile on Christmas Day.
+  `marked_day` changes the assembled display only; it never removes other tiles.
+  Body-only and complete-tile-set outputs support larger builds without silently
+  dropping parts or inventing multi-plate exports. Fit samples reproduce the
+  track, blank tile and marker. Tile-only/sample previews retain flat layout.
+- Flexi friends use the house skeleton mechanism's rigid captured loops, with
+  2 mm joint walls and unscaled joint clearances. Character length and segment
+  count may be rejected together when they leave less than 6.5 mm of body width.
+  Legs, arms and antlers are shaped details; only torso segments articulate.
+- Spinners use original opposed ball axles with alternating X/Y axes. Moving
+  bodies stay within spherical envelopes about their axles. Geometry tests cover
+  full rotations; retained heads start on flat bed contacts. The minimum nominal
+  surface gap includes small 0.02–0.03 mm tessellation allowances. Socket walls,
+  the inner port and the bottom opening retain the heads across the allowed gap
+  range. Bearings and center geometry are rejected when the selected rings cannot
+  fit; rings are never silently removed.
+
+All fit and movement claims above describe designed geometry, not physical print
+certification. Print the matching sample first. Keep supports and brim out of
+moving gaps; inspect socket roofs, shaft bridges, tree overhangs and fine details
+in a slicer. Strength, real fit, support removal and stability remain unverified
+until actual prints are inspected. There are no young-child suitability or
+food-contact claims.
+
+`presentation: 'assembled'` opts the box, scene kit and countdown into the existing
+geometry-only presentation worker. The caption identifies an assembled display;
+tile-only and fit-sample outputs identify their illustrative flat layout instead.
+Download/order actions still use print geometry. Existing pumpkin/display-sign
+presentation behavior is preserved. Ready print files remain available when the
+display preview fails. API deployment must include the new shared registry before
+the new storefront routes are published, or their provenance will be rejected as
+an unavailable generator. Roll the storefront back before removing API support.
+
+Offline slice evidence uses Bambu Studio 02.09.01.70, the P2S 0.4 mm nozzle and
+0.20 mm Standard profile. Arrange the object and purge tower before slicing;
+the inherited template tower position can extend outside the plate on tall jobs.
+The complete multicolor 25-day tree layout needs manual tower placement: with
+the exported model unmoved, X=166, Y=125 mm passed this profile. Other printers,
+materials and changed settings need their own placement check. Alternatively,
+export the body and complete tile set separately. Tree slices report floating
+regions/cantilevers; inspect and generate appropriate supports rather than
+assuming that a successful slice means support-free printing. See the
+[suite verification note](superpowers/notes/2026-11-27-christmas-generator-verification.md)
+for the model hashes, exceptions, review corrections and physical-print limits.
+
 ## Pictured catalogue starting points
 
 Gallery links pin a product ID and immutable revision. Explicit product links
@@ -926,4 +999,3 @@ this is provenance, never model or pricing proof. Sensitive fields remain local.
 Generator-version updates hide old snapshots from discovery and never reinterpret
 them with a newer builder. Review breaking safety-schema changes before release.
 See [PRODUCT-CATALOGUE.md](PRODUCT-CATALOGUE.md) for the complete contract.
-

@@ -1,0 +1,4423 @@
+{
+  "assetRelease": "2d26a7ed8b2a0e84",
+  "renderInputSha256": "0cb3b31163745f3d1f17b612973a65e8932d97cecb9d555661e4222ba9408371",
+  "qualification": "Aggregate coverage from the complete run and focused festive-preset recheck; not a single zero-failure monolithic execution.",
+  "runs": [
+    {
+      "report": "christmas-final-browser.xml",
+      "counts": {
+        "passed": 715,
+        "skipped": 7,
+        "failed": 1
+      },
+      "nonPassing": [
+        {
+          "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[gridfinity-base]",
+          "status": "skipped",
+          "seconds": 0.136,
+          "reason": "gridfinity-base does not declare fieldSections yet"
+        },
+        {
+          "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[gridfinity-bin]",
+          "status": "skipped",
+          "seconds": 0.125,
+          "reason": "gridfinity-bin does not declare fieldSections yet"
+        },
+        {
+          "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[vase]",
+          "status": "skipped",
+          "seconds": 0.125,
+          "reason": "vase does not declare fieldSections yet"
+        },
+        {
+          "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[gridfinity-base]",
+          "status": "skipped",
+          "seconds": 0.124,
+          "reason": "gridfinity-base does not declare focus / fieldSections yet"
+        },
+        {
+          "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[gridfinity-bin]",
+          "status": "skipped",
+          "seconds": 0.124,
+          "reason": "gridfinity-bin does not declare focus / fieldSections yet"
+        },
+        {
+          "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[vase]",
+          "status": "skipped",
+          "seconds": 0.133,
+          "reason": "vase does not declare focus / fieldSections yet"
+        },
+        {
+          "id": "tests.e2e.test_customize::test_festive_pumpkin_presets_offline_preview_download_and_handoff[Santa pumpkin-santa-#c82936]",
+          "status": "failed",
+          "seconds": 15.851,
+          "reason": "AssertionError: Locator expected to have text 'Loaded from the customizer \u2014 review and continue.'\nActual value:  \nCall log:\n  - Expect \"to_have_text\" with timeout 5000ms\n  - waiting for locator(\"#customize-notice\")\n    14 \u00d7 locator resolved to <p hidden=\"\" role=\"status\" class=\"backend-note\" id=\"customize-notice\"></p>\n       - unexpected value \"\""
+        },
+        {
+          "id": "tests.e2e.test_stack_automation::test_fresh_setup_applies_all_migrations_and_never_starts_writers_or_tunnel",
+          "status": "skipped",
+          "seconds": 0.0,
+          "reason": "Fresh-host apply contract targets Linux"
+        }
+      ]
+    },
+    {
+      "report": "christmas-festive-recheck.xml",
+      "counts": {
+        "passed": 3
+      },
+      "nonPassing": []
+    }
+  ],
+  "latestCounts": {
+    "passed": 716,
+    "skipped": 7
+  },
+  "cases": [
+    {
+      "id": "tests.e2e.test_api::test_local_server_pages_security_and_request_lifecycle",
+      "status": "passed",
+      "seconds": 1.513,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_browser_asset_urls::test_versioned_product_image_embeds_the_same_bytes_and_mime_type[#preview]",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_browser_asset_urls::test_versioned_product_image_embeds_the_same_bytes_and_mime_type[?v=71a9fc7b2e050e7c#preview]",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_browser_asset_urls::test_versioned_product_image_embeds_the_same_bytes_and_mime_type[?v=71a9fc7b2e050e7c]",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_browser_failure_diagnostics::test_diagnostic_request_only_reports_known_routes_and_status",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_browser_failure_diagnostics::test_owner_failure_reports_startup_boundary_without_private_values",
+      "status": "passed",
+      "seconds": 0.476,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_cached_upgrade::test_returning_browser_gets_matching_modules_and_working_theme_after_deploy",
+      "status": "passed",
+      "seconds": 1.84,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_christmas_draft_recovers_selected_color[christmas-tree]",
+      "status": "passed",
+      "seconds": 0.698,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_christmas_draft_recovers_selected_color[holiday-countdown]",
+      "status": "passed",
+      "seconds": 0.982,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_christmas_draft_recovers_selected_color[holiday-flexi]",
+      "status": "passed",
+      "seconds": 1.639,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_christmas_draft_recovers_selected_color[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 1.706,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_christmas_draft_recovers_selected_color[holiday-spinner]",
+      "status": "passed",
+      "seconds": 1.847,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_christmas_draft_recovers_selected_color[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 0.798,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_flat_outputs_are_never_captioned_as_assembled[holiday-countdown-fit]",
+      "status": "passed",
+      "seconds": 1.802,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_flat_outputs_are_never_captioned_as_assembled[holiday-countdown-tiles]",
+      "status": "passed",
+      "seconds": 2.661,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_flat_outputs_are_never_captioned_as_assembled[holiday-gift-box-fit]",
+      "status": "passed",
+      "seconds": 1.8,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_late_assembly_reply_cannot_replace_selected_print_view[holiday-countdown]",
+      "status": "passed",
+      "seconds": 1.416,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_late_assembly_reply_cannot_replace_selected_print_view[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 0.744,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_late_assembly_reply_cannot_replace_selected_print_view[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 0.655,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_christmas_suite::test_spinner_coupon_export_preserves_the_full_socket_wall",
+      "status": "passed",
+      "seconds": 2.002,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_browser_that_cannot_list_fonts_still_offers_the_font_file[display-sign]",
+      "status": "passed",
+      "seconds": 2.843,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_browser_that_cannot_list_fonts_still_offers_the_font_file[holiday-countdown]",
+      "status": "passed",
+      "seconds": 1.545,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_browser_that_cannot_list_fonts_still_offers_the_font_file[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 2.031,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_browser_that_cannot_list_fonts_still_offers_the_font_file[infinity-fidget]",
+      "status": "passed",
+      "seconds": 4.087,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_browser_that_cannot_list_fonts_still_offers_the_font_file[name-plate]",
+      "status": "passed",
+      "seconds": 2.228,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_browser_that_cannot_list_fonts_still_offers_the_font_file[rating-card]",
+      "status": "passed",
+      "seconds": 1.217,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_browser_that_cannot_list_fonts_still_offers_the_font_file[route-shield]",
+      "status": "passed",
+      "seconds": 2.906,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_browser_that_cannot_list_fonts_still_offers_the_font_file[wifi-tag]",
+      "status": "passed",
+      "seconds": 1.544,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_browser_that_cannot_list_fonts_still_offers_the_font_file[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 2.237,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_display_sign_design_builds_reveals_its_slots_and_continues",
+      "status": "passed",
+      "seconds": 2.277,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_display_sign_logo_is_traced_in_the_browser_and_stays_out_of_the_parameters",
+      "status": "passed",
+      "seconds": 1.617,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_font_that_fails_to_download_offers_try_again",
+      "status": "passed",
+      "seconds": 1.979,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_model_builder_that_fails_to_load_is_not_blamed_on_the_settings",
+      "status": "passed",
+      "seconds": 2.454,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_per_location_font_loads_in_the_worker_and_builds",
+      "status": "passed",
+      "seconds": 5.073,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_pumpkin_design_builds_and_continues_to_the_request",
+      "status": "passed",
+      "seconds": 4.375,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_refused_font_permission_is_explained",
+      "status": "passed",
+      "seconds": 0.857,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_rule_error_on_a_hidden_advanced_setting_can_be_reached",
+      "status": "passed",
+      "seconds": 7.201,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_settings_group_collapses_and_a_field_error_opens_and_closes",
+      "status": "passed",
+      "seconds": 4.914,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_a_stale_customizer_design_is_explained_next_to_the_attached_model",
+      "status": "passed",
+      "seconds": 6.395,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_an_installed_font_needs_the_confirmation_and_is_never_uploaded[display-sign]",
+      "status": "passed",
+      "seconds": 4.709,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_an_installed_font_needs_the_confirmation_and_is_never_uploaded[holiday-countdown]",
+      "status": "passed",
+      "seconds": 2.354,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_an_installed_font_needs_the_confirmation_and_is_never_uploaded[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 5.203,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_an_installed_font_needs_the_confirmation_and_is_never_uploaded[infinity-fidget]",
+      "status": "passed",
+      "seconds": 4.492,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_an_installed_font_needs_the_confirmation_and_is_never_uploaded[name-plate]",
+      "status": "passed",
+      "seconds": 1.898,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_an_installed_font_needs_the_confirmation_and_is_never_uploaded[rating-card]",
+      "status": "passed",
+      "seconds": 1.861,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_an_installed_font_needs_the_confirmation_and_is_never_uploaded[route-shield]",
+      "status": "passed",
+      "seconds": 5.347,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_an_installed_font_needs_the_confirmation_and_is_never_uploaded[wifi-tag]",
+      "status": "passed",
+      "seconds": 2.997,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_an_installed_font_needs_the_confirmation_and_is_never_uploaded[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 4.848,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_arrowing_through_the_font_picker_builds_once",
+      "status": "passed",
+      "seconds": 1.921,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_blocked_indexeddb_downloads_the_model_and_explains",
+      "status": "passed",
+      "seconds": 2.241,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_browse_product_images_without_starting_customizer[1440-dark]",
+      "status": "passed",
+      "seconds": 1.718,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_browse_product_images_without_starting_customizer[1440-light]",
+      "status": "passed",
+      "seconds": 2.176,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_browse_product_images_without_starting_customizer[390-dark]",
+      "status": "passed",
+      "seconds": 1.774,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_browse_product_images_without_starting_customizer[390-light]",
+      "status": "passed",
+      "seconds": 2.037,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_build_error_is_shown_next_to_the_text_it_concerns",
+      "status": "passed",
+      "seconds": 4.579,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_catalog_lists_name_plate_and_the_default_plate_builds",
+      "status": "passed",
+      "seconds": 0.58,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_catalog_lists_rating_card_and_the_default_card_builds",
+      "status": "passed",
+      "seconds": 0.445,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_catalog_lists_route_shield",
+      "status": "passed",
+      "seconds": 0.239,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_catalog_lists_wifi_tag",
+      "status": "passed",
+      "seconds": 0.378,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_christmas_tree_offline_styles_and_light_envelope[layered-Layered evergreen]",
+      "status": "passed",
+      "seconds": 0.986,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_christmas_tree_offline_styles_and_light_envelope[ribbed-Sculpted ribs]",
+      "status": "passed",
+      "seconds": 1.858,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_christmas_tree_offline_styles_and_light_envelope[spiral-Open spiral]",
+      "status": "passed",
+      "seconds": 1.621,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_continue_hands_the_model_to_the_order_page_and_the_operator_sees_provenance",
+      "status": "passed",
+      "seconds": 10.612,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_csp_allows_wasm_and_blocks_remote",
+      "status": "passed",
+      "seconds": 2.1,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_customize_without_a_trailing_slash_redirects",
+      "status": "passed",
+      "seconds": 0.022,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_design_gallery_applies_a_design_and_undo_restores",
+      "status": "passed",
+      "seconds": 6.187,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_download_is_gated_by_a_thank_you_dialog_and_email_is_optional",
+      "status": "passed",
+      "seconds": 3.416,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_draft_restores_from_session_storage_and_reset_clears_it",
+      "status": "passed",
+      "seconds": 2.351,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[christmas-tree]",
+      "status": "passed",
+      "seconds": 0.296,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[display-sign]",
+      "status": "passed",
+      "seconds": 0.935,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[gridfinity-base]",
+      "status": "passed",
+      "seconds": 0.276,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[gridfinity-bin]",
+      "status": "passed",
+      "seconds": 0.577,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[holiday-countdown]",
+      "status": "passed",
+      "seconds": 0.584,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[holiday-flexi]",
+      "status": "passed",
+      "seconds": 0.861,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 1.164,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[holiday-ornament]",
+      "status": "passed",
+      "seconds": 1.301,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[holiday-spinner]",
+      "status": "passed",
+      "seconds": 1.09,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[infinity-fidget]",
+      "status": "passed",
+      "seconds": 0.936,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[name-plate]",
+      "status": "passed",
+      "seconds": 1.597,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[pumpkin]",
+      "status": "passed",
+      "seconds": 4.255,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[rating-card]",
+      "status": "passed",
+      "seconds": 0.73,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[route-shield]",
+      "status": "passed",
+      "seconds": 3.113,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[skeleton-figure]",
+      "status": "passed",
+      "seconds": 10.379,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[skull-keychain]",
+      "status": "passed",
+      "seconds": 2.948,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[vase]",
+      "status": "passed",
+      "seconds": 1.215,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[wifi-tag]",
+      "status": "passed",
+      "seconds": 0.689,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_builds_with_every_other_origin_blocked[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 0.445,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[christmas-tree]",
+      "status": "passed",
+      "seconds": 6.712,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[display-sign]",
+      "status": "passed",
+      "seconds": 7.736,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[gridfinity-base]",
+      "status": "passed",
+      "seconds": 4.761,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[gridfinity-bin]",
+      "status": "passed",
+      "seconds": 4.816,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[holiday-countdown]",
+      "status": "passed",
+      "seconds": 5.995,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[holiday-flexi]",
+      "status": "passed",
+      "seconds": 5.158,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 6.511,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[holiday-ornament]",
+      "status": "passed",
+      "seconds": 5.9,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[holiday-spinner]",
+      "status": "passed",
+      "seconds": 5.593,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[infinity-fidget]",
+      "status": "passed",
+      "seconds": 7.024,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[name-plate]",
+      "status": "passed",
+      "seconds": 5.255,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[pumpkin]",
+      "status": "passed",
+      "seconds": 10.331,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[rating-card]",
+      "status": "passed",
+      "seconds": 6.279,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[route-shield]",
+      "status": "passed",
+      "seconds": 7.618,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[skeleton-figure]",
+      "status": "passed",
+      "seconds": 15.747,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[skull-keychain]",
+      "status": "passed",
+      "seconds": 7.417,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[vase]",
+      "status": "passed",
+      "seconds": 6.809,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[wifi-tag]",
+      "status": "passed",
+      "seconds": 4.991,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_flows_from_edit_to_operator_store[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 5.742,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[christmas-tree]",
+      "status": "passed",
+      "seconds": 0.44,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[display-sign]",
+      "status": "passed",
+      "seconds": 0.998,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[gridfinity-base]",
+      "status": "passed",
+      "seconds": 0.334,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[gridfinity-bin]",
+      "status": "passed",
+      "seconds": 0.401,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[holiday-countdown]",
+      "status": "passed",
+      "seconds": 0.545,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[holiday-flexi]",
+      "status": "passed",
+      "seconds": 0.698,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 0.517,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[holiday-ornament]",
+      "status": "passed",
+      "seconds": 1.057,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[holiday-spinner]",
+      "status": "passed",
+      "seconds": 1.092,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[infinity-fidget]",
+      "status": "passed",
+      "seconds": 0.955,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[name-plate]",
+      "status": "passed",
+      "seconds": 0.582,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[pumpkin]",
+      "status": "passed",
+      "seconds": 4.396,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[rating-card]",
+      "status": "passed",
+      "seconds": 0.933,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[route-shield]",
+      "status": "passed",
+      "seconds": 3.801,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[skeleton-figure]",
+      "status": "passed",
+      "seconds": 10.226,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[skull-keychain]",
+      "status": "passed",
+      "seconds": 2.855,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[vase]",
+      "status": "passed",
+      "seconds": 1.317,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[wifi-tag]",
+      "status": "passed",
+      "seconds": 1.129,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_each_generator_page_fits_390_px_without_csp_violations[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 0.495,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_every_generator_offers_the_same_font_picker[display-sign]",
+      "status": "passed",
+      "seconds": 3.737,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_every_generator_offers_the_same_font_picker[holiday-countdown]",
+      "status": "passed",
+      "seconds": 2.444,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_every_generator_offers_the_same_font_picker[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 2.959,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_every_generator_offers_the_same_font_picker[infinity-fidget]",
+      "status": "passed",
+      "seconds": 4.137,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_every_generator_offers_the_same_font_picker[name-plate]",
+      "status": "passed",
+      "seconds": 2.793,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_every_generator_offers_the_same_font_picker[rating-card]",
+      "status": "passed",
+      "seconds": 2.769,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_every_generator_offers_the_same_font_picker[route-shield]",
+      "status": "passed",
+      "seconds": 5.934,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_every_generator_offers_the_same_font_picker[wifi-tag]",
+      "status": "passed",
+      "seconds": 3.027,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_every_generator_offers_the_same_font_picker[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 3.017,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_festive_pumpkin_presets_offline_preview_download_and_handoff[Ballpark pumpkin-baseball-#2468a7]",
+      "status": "passed",
+      "seconds": 11.758,
+      "report": "christmas-festive-recheck.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_festive_pumpkin_presets_offline_preview_download_and_handoff[Little witch-witch-#593274]",
+      "status": "passed",
+      "seconds": 10.577,
+      "report": "christmas-festive-recheck.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_festive_pumpkin_presets_offline_preview_download_and_handoff[Santa pumpkin-santa-#c82936]",
+      "status": "passed",
+      "seconds": 9.436,
+      "report": "christmas-festive-recheck.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_fidget_fit_sample_does_not_require_an_unused_image",
+      "status": "passed",
+      "seconds": 1.32,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_fidget_local_art_stl_and_fit_sample_on_mobile[dark]",
+      "status": "passed",
+      "seconds": 2.075,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_fidget_local_art_stl_and_fit_sample_on_mobile[light]",
+      "status": "passed",
+      "seconds": 2.029,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_fidget_mobile_sheet_does_not_paint_over_the_model",
+      "status": "passed",
+      "seconds": 0.749,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_fidget_shapes_export_real_geometry_offline[cube]",
+      "status": "passed",
+      "seconds": 4.169,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_fidget_shapes_export_real_geometry_offline[rectangular]",
+      "status": "passed",
+      "seconds": 3.26,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_fidget_shapes_export_real_geometry_offline[spherical]",
+      "status": "passed",
+      "seconds": 3.274,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_fidget_shapes_export_real_geometry_offline[triangle]",
+      "status": "passed",
+      "seconds": 2.947,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_font_picker_is_keyboard_operable_and_fetches_fonts_same_origin",
+      "status": "passed",
+      "seconds": 1.335,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_font_picker_type_ahead_jumps_to_the_font_and_commits_once",
+      "status": "passed",
+      "seconds": 1.005,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_fonts_are_served_same_origin_with_type_and_cache_headers",
+      "status": "passed",
+      "seconds": 0.133,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[christmas-tree]",
+      "status": "passed",
+      "seconds": 1.617,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[display-sign]",
+      "status": "passed",
+      "seconds": 1.826,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[gridfinity-base]",
+      "status": "skipped",
+      "seconds": 0.136,
+      "reason": "gridfinity-base does not declare fieldSections yet",
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[gridfinity-bin]",
+      "status": "skipped",
+      "seconds": 0.125,
+      "reason": "gridfinity-bin does not declare fieldSections yet",
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[holiday-countdown]",
+      "status": "passed",
+      "seconds": 1.284,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[holiday-flexi]",
+      "status": "passed",
+      "seconds": 1.463,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 3.405,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[holiday-ornament]",
+      "status": "passed",
+      "seconds": 1.343,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[holiday-spinner]",
+      "status": "passed",
+      "seconds": 2.282,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[infinity-fidget]",
+      "status": "passed",
+      "seconds": 4.321,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[name-plate]",
+      "status": "passed",
+      "seconds": 1.02,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[pumpkin]",
+      "status": "passed",
+      "seconds": 7.235,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[rating-card]",
+      "status": "passed",
+      "seconds": 1.453,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[route-shield]",
+      "status": "passed",
+      "seconds": 4.096,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[skeleton-figure]",
+      "status": "passed",
+      "seconds": 12.131,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[skull-keychain]",
+      "status": "passed",
+      "seconds": 4.736,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[vase]",
+      "status": "skipped",
+      "seconds": 0.125,
+      "reason": "vase does not declare fieldSections yet",
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[wifi-tag]",
+      "status": "passed",
+      "seconds": 1.71,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_group_by_toggle_shows_the_same_fields_in_both_modes_and_is_remembered[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 3.255,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_countdown_offline_every_selected_output_is_complete[12]",
+      "status": "passed",
+      "seconds": 2.534,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_countdown_offline_every_selected_output_is_complete[24]",
+      "status": "passed",
+      "seconds": 5.577,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_countdown_offline_every_selected_output_is_complete[25]",
+      "status": "passed",
+      "seconds": 5.994,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_flexi_offline_character_and_joint_sample[gingerbread-Gingerbread friend]",
+      "status": "passed",
+      "seconds": 2.826,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_flexi_offline_character_and_joint_sample[reindeer-Reindeer]",
+      "status": "passed",
+      "seconds": 2.201,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_flexi_offline_character_and_joint_sample[snowman-Snowman]",
+      "status": "passed",
+      "seconds": 2.845,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_gift_box_offline_export_and_fit_sample[evergreen-Evergreen]",
+      "status": "passed",
+      "seconds": 5.077,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_gift_box_offline_export_and_fit_sample[present-Wrapped present]",
+      "status": "passed",
+      "seconds": 4.7,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_gift_box_offline_export_and_fit_sample[stocking-Stocking]",
+      "status": "passed",
+      "seconds": 4.898,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_ornament_gallery_keeps_name_and_switches_script_and_construction",
+      "status": "passed",
+      "seconds": 2.721,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_ornament_year_and_stencil_controls",
+      "status": "passed",
+      "seconds": 3.32,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_spinner_offline_rings_and_bearing_sample[bauble-Round bauble]",
+      "status": "passed",
+      "seconds": 2.699,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_spinner_offline_rings_and_bearing_sample[evergreen-Evergreen]",
+      "status": "passed",
+      "seconds": 4.634,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_holiday_spinner_offline_rings_and_bearing_sample[star-Star]",
+      "status": "passed",
+      "seconds": 5.245,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[christmas-tree]",
+      "status": "passed",
+      "seconds": 1.835,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[display-sign]",
+      "status": "passed",
+      "seconds": 1.12,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[gridfinity-base]",
+      "status": "skipped",
+      "seconds": 0.124,
+      "reason": "gridfinity-base does not declare focus / fieldSections yet",
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[gridfinity-bin]",
+      "status": "skipped",
+      "seconds": 0.124,
+      "reason": "gridfinity-bin does not declare focus / fieldSections yet",
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[holiday-countdown]",
+      "status": "passed",
+      "seconds": 2.521,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[holiday-flexi]",
+      "status": "passed",
+      "seconds": 3.227,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 4.263,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[holiday-ornament]",
+      "status": "passed",
+      "seconds": 1.474,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[holiday-spinner]",
+      "status": "passed",
+      "seconds": 3.847,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[infinity-fidget]",
+      "status": "passed",
+      "seconds": 4.911,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[name-plate]",
+      "status": "passed",
+      "seconds": 3.077,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[pumpkin]",
+      "status": "passed",
+      "seconds": 6.732,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[rating-card]",
+      "status": "passed",
+      "seconds": 1.648,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[route-shield]",
+      "status": "passed",
+      "seconds": 2.974,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[skeleton-figure]",
+      "status": "passed",
+      "seconds": 9.733,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[skull-keychain]",
+      "status": "passed",
+      "seconds": 5.045,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[vase]",
+      "status": "skipped",
+      "seconds": 0.133,
+      "reason": "vase does not declare focus / fieldSections yet",
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[wifi-tag]",
+      "status": "passed",
+      "seconds": 1.106,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_hovering_and_clicking_a_part_leads_to_its_settings[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 5.072,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[christmas-tree]",
+      "status": "passed",
+      "seconds": 0.86,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[display-sign]",
+      "status": "passed",
+      "seconds": 3.636,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[gridfinity-base]",
+      "status": "passed",
+      "seconds": 0.828,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[gridfinity-bin]",
+      "status": "passed",
+      "seconds": 0.583,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[holiday-countdown]",
+      "status": "passed",
+      "seconds": 1.851,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[holiday-flexi]",
+      "status": "passed",
+      "seconds": 1.097,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 1.019,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[holiday-ornament]",
+      "status": "passed",
+      "seconds": 1.47,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[holiday-spinner]",
+      "status": "passed",
+      "seconds": 1.425,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[infinity-fidget]",
+      "status": "passed",
+      "seconds": 2.516,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[name-plate]",
+      "status": "passed",
+      "seconds": 0.685,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[pumpkin]",
+      "status": "passed",
+      "seconds": 5.783,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[rating-card]",
+      "status": "passed",
+      "seconds": 1.507,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[route-shield]",
+      "status": "passed",
+      "seconds": 3.107,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[skeleton-figure]",
+      "status": "passed",
+      "seconds": 11.315,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[skull-keychain]",
+      "status": "passed",
+      "seconds": 3.406,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[vase]",
+      "status": "passed",
+      "seconds": 2.793,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[wifi-tag]",
+      "status": "passed",
+      "seconds": 0.762,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_indexeddb_open_throwing_falls_back_to_a_download[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 1.454,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_invalid_value_is_explained_inside_its_own_field",
+      "status": "passed",
+      "seconds": 4.018,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_mobile_controls_follow_preview_without_a_covering_sheet",
+      "status": "passed",
+      "seconds": 1.895,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_mobile_layout_has_no_horizontal_scroll",
+      "status": "passed",
+      "seconds": 1.847,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_name_plate_mobile_picker_has_no_horizontal_scroll",
+      "status": "passed",
+      "seconds": 0.42,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_name_plate_offers_common_names_and_randomizes_to_a_buildable_plate",
+      "status": "passed",
+      "seconds": 1.507,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_name_plate_page_links_the_font_licenses",
+      "status": "passed",
+      "seconds": 0.355,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_name_plate_rules_coerce_inlay_and_report_disconnected_letters",
+      "status": "passed",
+      "seconds": 0.938,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_other_generators_have_no_simple_advanced_switch",
+      "status": "passed",
+      "seconds": 1.862,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_own_font_file_is_parsed_locally_and_never_uploaded",
+      "status": "passed",
+      "seconds": 0.946,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_picking_a_font_then_typing_a_name_keeps_both",
+      "status": "passed",
+      "seconds": 0.844,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_preview_tabs_are_keyboard_operable",
+      "status": "passed",
+      "seconds": 2.315,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_pumpkin_cutout_optimization_and_support_warnings_follow_the_mode",
+      "status": "passed",
+      "seconds": 8.074,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_randomize_respects_locks_and_never_touches_text",
+      "status": "passed",
+      "seconds": 30.604,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_rating_card_mobile_layout_has_no_horizontal_scroll",
+      "status": "passed",
+      "seconds": 0.584,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_rating_card_traces_a_local_image_and_never_stores_it",
+      "status": "passed",
+      "seconds": 1.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_failure_recovery_keeps_original_print_bytes[holiday-countdown]",
+      "status": "passed",
+      "seconds": 4.92,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_failure_recovery_keeps_original_print_bytes[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 4.545,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_failure_recovery_keeps_original_print_bytes[pumpkin]",
+      "status": "passed",
+      "seconds": 14.404,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_failure_recovery_keeps_original_print_bytes[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 4.213,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_hides_stale_model_when_settings_are_invalid",
+      "status": "passed",
+      "seconds": 2.215,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_is_local_and_preserves_print_download[display-sign]",
+      "status": "passed",
+      "seconds": 2.383,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_is_local_and_preserves_print_download[gridfinity-base]",
+      "status": "passed",
+      "seconds": 1.439,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_is_local_and_preserves_print_download[gridfinity-bin]",
+      "status": "passed",
+      "seconds": 1.735,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_is_local_and_preserves_print_download[name-plate]",
+      "status": "passed",
+      "seconds": 1.706,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_is_local_and_preserves_print_download[pumpkin]",
+      "status": "passed",
+      "seconds": 7.729,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_is_local_and_preserves_print_download[rating-card]",
+      "status": "passed",
+      "seconds": 1.58,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_is_local_and_preserves_print_download[route-shield]",
+      "status": "passed",
+      "seconds": 4.304,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_is_local_and_preserves_print_download[wifi-tag]",
+      "status": "passed",
+      "seconds": 3.113,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_mobile_reacts_to_edits_offline[dark]",
+      "status": "passed",
+      "seconds": 1.724,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_realistic_preview_mobile_reacts_to_edits_offline[light]",
+      "status": "passed",
+      "seconds": 1.739,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_removing_the_handed_off_model_drops_the_customization",
+      "status": "passed",
+      "seconds": 8.525,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_replacing_the_handed_off_model_drops_the_customization",
+      "status": "passed",
+      "seconds": 8.202,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_review_and_all_settings_switch_the_same_preserved_controls",
+      "status": "passed",
+      "seconds": 3.894,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_route_heading_multiline_and_fine_detail_work_offline_on_mobile[dark]",
+      "status": "passed",
+      "seconds": 11.524,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_route_heading_multiline_and_fine_detail_work_offline_on_mobile[light]",
+      "status": "passed",
+      "seconds": 11.417,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_route_shield_builds_and_continue_is_enabled",
+      "status": "passed",
+      "seconds": 2.131,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_section_navigation_is_instant_when_reduced_motion_is_requested",
+      "status": "passed",
+      "seconds": 1.919,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_skeleton_assembly_controls_build_interlocked_and_thread_coupons",
+      "status": "passed",
+      "seconds": 40.468,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_skull_attachment_and_face_controls_rebuild_without_remote_requests",
+      "status": "passed",
+      "seconds": 7.043,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_stale_or_missing_hand_off_leaves_the_order_page_usable",
+      "status": "passed",
+      "seconds": 0.253,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_catalog_page_has_no_csp_violations",
+      "status": "passed",
+      "seconds": 0.862,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_csp_probe_sees_a_violation",
+      "status": "passed",
+      "seconds": 0.161,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_download_dialog_offers_an_stl_with_the_same_parts_combined[pumpkin]",
+      "status": "passed",
+      "seconds": 4.968,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_download_dialog_offers_an_stl_with_the_same_parts_combined[route-shield]",
+      "status": "passed",
+      "seconds": 3.67,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[christmas-tree]",
+      "status": "passed",
+      "seconds": 0.989,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[display-sign]",
+      "status": "passed",
+      "seconds": 0.787,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[gridfinity-base]",
+      "status": "passed",
+      "seconds": 0.663,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[gridfinity-bin]",
+      "status": "passed",
+      "seconds": 0.67,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[holiday-countdown]",
+      "status": "passed",
+      "seconds": 0.792,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[holiday-flexi]",
+      "status": "passed",
+      "seconds": 0.75,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[holiday-gift-box]",
+      "status": "passed",
+      "seconds": 2.916,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[holiday-ornament]",
+      "status": "passed",
+      "seconds": 1.083,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[holiday-spinner]",
+      "status": "passed",
+      "seconds": 1.443,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[infinity-fidget]",
+      "status": "passed",
+      "seconds": 1.905,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[name-plate]",
+      "status": "passed",
+      "seconds": 1.101,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[pumpkin]",
+      "status": "passed",
+      "seconds": 3.478,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[rating-card]",
+      "status": "passed",
+      "seconds": 0.434,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[route-shield]",
+      "status": "passed",
+      "seconds": 2.099,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[skeleton-figure]",
+      "status": "passed",
+      "seconds": 8.138,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[skull-keychain]",
+      "status": "passed",
+      "seconds": 1.858,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[vase]",
+      "status": "passed",
+      "seconds": 0.833,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[wifi-tag]",
+      "status": "passed",
+      "seconds": 0.756,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_hint_only_promises_what_the_page_and_view_can_do[winter-scene-kit]",
+      "status": "passed",
+      "seconds": 1.662,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_matrix_covers_every_registered_generator",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_preview_has_its_own_large_region_beside_one_editing_panel",
+      "status": "passed",
+      "seconds": 1.83,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_pumpkin_starts_simple_and_advanced_shows_the_shape_controls",
+      "status": "passed",
+      "seconds": 5.764,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_the_pumpkin_types_switch_their_own_controls",
+      "status": "passed",
+      "seconds": 7.731,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_wifi_hand_off_stores_the_model_but_never_the_password",
+      "status": "passed",
+      "seconds": 7.188,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_wifi_keychain_builds_and_a_too_dense_code_is_explained_at_the_network_name",
+      "status": "passed",
+      "seconds": 2.032,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_wifi_label_too_small_to_read_is_an_error_at_the_network_name",
+      "status": "passed",
+      "seconds": 0.77,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_wifi_loop_checkbox_follows_format_and_text_comes_back_after_keychain",
+      "status": "passed",
+      "seconds": 0.21,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_wifi_low_contrast_colors_are_rejected_next_to_both_fields",
+      "status": "passed",
+      "seconds": 1.08,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_wifi_mobile_layout_has_no_horizontal_scroll",
+      "status": "passed",
+      "seconds": 0.684,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_wifi_password_field_is_invisible_to_password_managers",
+      "status": "passed",
+      "seconds": 0.798,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_wifi_password_is_masked_explained_and_never_drafted",
+      "status": "passed",
+      "seconds": 1.943,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_winter_scene_kit_offline_print_layout_and_assembled_preview[gingerbread-house-Gingerbread house-6]",
+      "status": "passed",
+      "seconds": 4.789,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_winter_scene_kit_offline_print_layout_and_assembled_preview[reindeer-sleigh-Reindeer and sleigh-6]",
+      "status": "passed",
+      "seconds": 4.918,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_customize::test_winter_scene_kit_offline_print_layout_and_assembled_preview[winter-village-Winter village-16]",
+      "status": "passed",
+      "seconds": 4.639,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_bin_committed_blank_and_out_of_range_dimensions_recover",
+      "status": "passed",
+      "seconds": 0.633,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_design_private_intake_preserves_component_provenance[gridfinity-base-magnetic-light]",
+      "status": "passed",
+      "seconds": 6.309,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_design_private_intake_preserves_component_provenance[gridfinity-base-magnetic]",
+      "status": "passed",
+      "seconds": 6.262,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_design_private_intake_preserves_component_provenance[gridfinity-bin-adapter]",
+      "status": "passed",
+      "seconds": 6.359,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_design_private_intake_preserves_component_provenance[gridfinity-bin-divided]",
+      "status": "passed",
+      "seconds": 6.34,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_design_private_intake_preserves_component_provenance[gridfinity-bin-vase]",
+      "status": "passed",
+      "seconds": 6.145,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_mobile_layout_and_screenshot[gridfinity-base-dark]",
+      "status": "passed",
+      "seconds": 0.385,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_mobile_layout_and_screenshot[gridfinity-base-light]",
+      "status": "passed",
+      "seconds": 0.381,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_mobile_layout_and_screenshot[gridfinity-bin-dark]",
+      "status": "passed",
+      "seconds": 0.714,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_mobile_layout_and_screenshot[gridfinity-bin-light]",
+      "status": "passed",
+      "seconds": 0.436,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_offline_edit_download_and_draft[gridfinity-base]",
+      "status": "passed",
+      "seconds": 2.258,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_gridfinity_offline_edit_download_and_draft[gridfinity-bin]",
+      "status": "passed",
+      "seconds": 2.103,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_magnetic_light_advanced_dimensions_survive_reload_and_offline_download",
+      "status": "passed",
+      "seconds": 3.564,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_magnetic_light_reference_shape_and_responsive_controls[dark-1280]",
+      "status": "passed",
+      "seconds": 0.834,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_magnetic_light_reference_shape_and_responsive_controls[dark-390]",
+      "status": "passed",
+      "seconds": 0.718,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_magnetic_light_reference_shape_and_responsive_controls[light-1280]",
+      "status": "passed",
+      "seconds": 0.897,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_magnetic_light_reference_shape_and_responsive_controls[light-390]",
+      "status": "passed",
+      "seconds": 0.927,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_gridfinity::test_vase_shell_and_adapter_downloads_have_separate_settings",
+      "status": "passed",
+      "seconds": 1.469,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_anatomy_sections_keep_starter_designs_accessible[skeleton-figure]",
+      "status": "passed",
+      "seconds": 15.752,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_anatomy_sections_keep_starter_designs_accessible[skull-keychain]",
+      "status": "passed",
+      "seconds": 4.102,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_complex_builder_groups_details_without_adding_steps_or_losing_edits",
+      "status": "passed",
+      "seconds": 1.548,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_grouped_visual_choice_keyboard_review_and_mobile_state[dark]",
+      "status": "passed",
+      "seconds": 7.135,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_grouped_visual_choice_keyboard_review_and_mobile_state[light]",
+      "status": "passed",
+      "seconds": 7.166,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[display-sign]",
+      "status": "passed",
+      "seconds": 0.636,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[gridfinity-base]",
+      "status": "passed",
+      "seconds": 0.378,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[gridfinity-bin]",
+      "status": "passed",
+      "seconds": 0.38,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[infinity-fidget]",
+      "status": "passed",
+      "seconds": 0.8,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[name-plate]",
+      "status": "passed",
+      "seconds": 0.335,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[pumpkin]",
+      "status": "passed",
+      "seconds": 3.546,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[rating-card]",
+      "status": "passed",
+      "seconds": 0.379,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[route-shield]",
+      "status": "passed",
+      "seconds": 1.851,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[skeleton-figure]",
+      "status": "passed",
+      "seconds": 5.5,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[skull-keychain]",
+      "status": "passed",
+      "seconds": 1.686,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[vase]",
+      "status": "passed",
+      "seconds": 0.45,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_default_builds_with_one_panel_and_complete_navigation[wifi-tag]",
+      "status": "passed",
+      "seconds": 1.703,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_enlarged_text_reflows_at_320px[display-sign]",
+      "status": "passed",
+      "seconds": 0.86,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_enlarged_text_reflows_at_320px[gridfinity-bin]",
+      "status": "passed",
+      "seconds": 0.333,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_enlarged_text_reflows_at_320px[pumpkin]",
+      "status": "passed",
+      "seconds": 3.665,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_enlarged_text_reflows_at_320px[route-shield]",
+      "status": "passed",
+      "seconds": 2.004,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_review_never_includes_wifi_secret",
+      "status": "passed",
+      "seconds": 1.401,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_guided_validation_link_reveals_another_section",
+      "status": "passed",
+      "seconds": 2.218,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_larger_preset_is_framed_without_clipping_the_product",
+      "status": "passed",
+      "seconds": 4.247,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_model_preview_stays_busy_until_viewer_finishes_loading",
+      "status": "passed",
+      "seconds": 5.018,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_preview_feedback_tracks_delayed_builds_and_latest_edits",
+      "status": "passed",
+      "seconds": 16.852,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_preview_loader_clears_on_worker_failure",
+      "status": "passed",
+      "seconds": 4.328,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_preview_unavailable_keeps_ready_print_file_without_a_spinner",
+      "status": "passed",
+      "seconds": 3.123,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_skeleton_guided_sections_preserve_assembly_and_limb_edits_on_mobile[dark]",
+      "status": "passed",
+      "seconds": 16.711,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_skeleton_guided_sections_preserve_assembly_and_limb_edits_on_mobile[light]",
+      "status": "passed",
+      "seconds": 16.614,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_guided_customize::test_undo_routes_out_of_a_section_that_becomes_unavailable",
+      "status": "passed",
+      "seconds": 7.869,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_home_assistant_dashboard::test_available_empty_feed_reports_no_active_work",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_home_assistant_dashboard::test_available_populated_feed_links_to_canonical_item",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_home_assistant_dashboard::test_missing_items_attribute_is_unavailable_even_with_valid_sensor_state",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_home_assistant_dashboard::test_unavailable_feed_reports_unavailable_and_keeps_queue_link",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_icons_and_smoke::test_every_page_renders_header_footer_icons_and_images_without_errors",
+      "status": "passed",
+      "seconds": 5.529,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_icons_and_smoke::test_index_category_tiles_are_visible_and_actionable",
+      "status": "passed",
+      "seconds": 2.591,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_icons_and_smoke::test_menu_toggle_shows_menu_and_close_icons_correctly",
+      "status": "passed",
+      "seconds": 1.321,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_icons_and_smoke::test_site_and_theme_toggle_work_when_browser_storage_is_denied",
+      "status": "passed",
+      "seconds": 1.003,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_icons_and_smoke::test_theme_toggle_shows_a_distinct_valid_icon_for_every_theme[/]",
+      "status": "passed",
+      "seconds": 1.099,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_icons_and_smoke::test_theme_toggle_shows_a_distinct_valid_icon_for_every_theme[/services.html]",
+      "status": "passed",
+      "seconds": 0.716,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry::test_entry_choices_and_explicit_private_continuation",
+      "status": "passed",
+      "seconds": 1.418,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry::test_gallery_context_and_keyboard_dialog",
+      "status": "passed",
+      "seconds": 1.297,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry::test_local_continuation_storage_failure_preserves_recovery",
+      "status": "passed",
+      "seconds": 1.849,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry::test_lost_completion_retries_same_key_without_false_confirmation",
+      "status": "passed",
+      "seconds": 1.828,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry::test_quick_inquiry_offline_is_recoverable_and_neutral",
+      "status": "passed",
+      "seconds": 1.363,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry::test_quick_inquiry_rejection_keeps_editable_fields",
+      "status": "passed",
+      "seconds": 1.671,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry::test_quick_inquiry_success_requires_server_completion",
+      "status": "passed",
+      "seconds": 2.118,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry::test_replacement_file_with_same_metadata_starts_new_submission",
+      "status": "passed",
+      "seconds": 1.891,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry::test_storage_denied_still_offers_email_and_download",
+      "status": "passed",
+      "seconds": 1.484,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry_workflow_api::test_customer_continuation_preserves_one_work_item_for_all_four_services_and_rejects_missing_capability",
+      "status": "passed",
+      "seconds": 0.835,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry_workflow_api::test_private_invitation_prefills_only_its_customer_and_never_persists_the_capability",
+      "status": "passed",
+      "seconds": 2.111,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_inquiry_workflow_api::test_received_inquiry_enters_inbox_and_operator_can_prepare_and_share_without_sending",
+      "status": "passed",
+      "seconds": 1.363,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_api::test_local_operator_api_ingests_reads_and_updates_work",
+      "status": "passed",
+      "seconds": 0.817,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_api::test_operator_api_denies_missing_and_untrusted_origins",
+      "status": "passed",
+      "seconds": 0.54,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_clean_urls::test_operator_cached_html_redirects_remain_navigable_online_and_offline",
+      "status": "passed",
+      "seconds": 1.598,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_filament::test_inventory_and_matching_fit_390_pixels_and_adjust_thresholds",
+      "status": "passed",
+      "seconds": 2.376,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_filament::test_inventory_matching_operator_acceptance_and_email_fallback",
+      "status": "passed",
+      "seconds": 4.05,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_filament::test_multiple_candidates_further_bands_requirement_edit_and_deactivation",
+      "status": "passed",
+      "seconds": 3.027,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_filament::test_spoolman_imported_stock_locks_source_fields_and_labels_unknown_cost",
+      "status": "passed",
+      "seconds": 3.175,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_inquiries::test_operator_inquiry_detail_conversion_and_private_link_fallback[dark]",
+      "status": "passed",
+      "seconds": 4.035,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_inquiries::test_operator_inquiry_detail_conversion_and_private_link_fallback[light]",
+      "status": "passed",
+      "seconds": 2.463,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_invoicing::test_ambiguous_creation_offers_reconciliation_without_another_create",
+      "status": "passed",
+      "seconds": 3.224,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_invoicing::test_expired_session_clears_private_billing_inputs",
+      "status": "passed",
+      "seconds": 3.307,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_invoicing::test_late_billing_response_cannot_replace_another_jobs_panel",
+      "status": "passed",
+      "seconds": 3.019,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_invoicing::test_owner_previews_confirmed_amounts_and_creates_only_a_draft[1280]",
+      "status": "passed",
+      "seconds": 3.172,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_invoicing::test_owner_previews_confirmed_amounts_and_creates_only_a_draft[390]",
+      "status": "passed",
+      "seconds": 2.815,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_print_detail::test_operator_job_sheet_lists_pack_parts_ignored_files_and_blocks_foreign_assets",
+      "status": "passed",
+      "seconds": 5.896,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_print_detail::test_operator_job_sheet_shows_model_estimate_margin_history_and_signed_download",
+      "status": "passed",
+      "seconds": 3.595,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_print_detail::test_operator_print_sheet_fits_a_390_pixel_screen",
+      "status": "passed",
+      "seconds": 3.324,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_pwa::test_attached_files_list_a_download_button_per_stored_file",
+      "status": "passed",
+      "seconds": 3.536,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_pwa::test_controls_show_pointer_cursor_and_react_to_hover",
+      "status": "passed",
+      "seconds": 4.763,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_pwa::test_failed_work_update_shows_a_visible_error_and_stays_usable",
+      "status": "passed",
+      "seconds": 3.27,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_pwa::test_installed_operator_upgrade_removes_legacy_cached_assets",
+      "status": "passed",
+      "seconds": 3.715,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_pwa::test_intake_to_interactive_work_inbox",
+      "status": "passed",
+      "seconds": 4.447,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_pwa::test_operator_mobile_shell_has_no_horizontal_overflow",
+      "status": "passed",
+      "seconds": 3.344,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_pwa::test_returning_from_sign_in_survives_transient_401_without_flipping_to_signed_out",
+      "status": "passed",
+      "seconds": 2.875,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_pwa::test_sign_in_progression_is_checking_then_workspace_without_a_sign_in_flash",
+      "status": "passed",
+      "seconds": 2.348,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_operator_workspace::test_workspace_hosts_private_operator_shell_and_loopback_session",
+      "status": "passed",
+      "seconds": 1.346,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_create_server_error_preserves_local_handoff_without_completing_local_id",
+      "status": "passed",
+      "seconds": 3.352,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_delivery_only_confirmation_says_selected_files_need_separate_email",
+      "status": "passed",
+      "seconds": 5.019,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_each_service_submits_only_its_own_specification_fields[consult]",
+      "status": "passed",
+      "seconds": 3.258,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_each_service_submits_only_its_own_specification_fields[design]",
+      "status": "passed",
+      "seconds": 4.504,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_each_service_submits_only_its_own_specification_fields[print]",
+      "status": "passed",
+      "seconds": 4.839,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_each_service_submits_only_its_own_specification_fields[repair]",
+      "status": "passed",
+      "seconds": 1.536,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_optional_referral_permission_is_fresh_and_recoverable_for_every_service[consult]",
+      "status": "passed",
+      "seconds": 2.523,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_optional_referral_permission_is_fresh_and_recoverable_for_every_service[design]",
+      "status": "passed",
+      "seconds": 3.179,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_optional_referral_permission_is_fresh_and_recoverable_for_every_service[print]",
+      "status": "passed",
+      "seconds": 2.761,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_optional_referral_permission_is_fresh_and_recoverable_for_every_service[repair]",
+      "status": "passed",
+      "seconds": 2.573,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_print_request_wizard_validates_updates_quote_uploads_and_submits_locally",
+      "status": "passed",
+      "seconds": 2.724,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_referral_permission_does_not_restore_from_browser_draft",
+      "status": "passed",
+      "seconds": 2.492,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_saved_draft_with_file_field_does_not_break_page_init",
+      "status": "passed",
+      "seconds": 0.628,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_server_rejection_keeps_request_editable_instead_of_claiming_local_success",
+      "status": "passed",
+      "seconds": 1.703,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_service_query_preselects_matching_intake_and_quote",
+      "status": "passed",
+      "seconds": 2.009,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_storage_failure_still_allows_request_confirmation_and_download[False]",
+      "status": "passed",
+      "seconds": 4.038,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_storage_failure_still_allows_request_confirmation_and_download[True]",
+      "status": "passed",
+      "seconds": 4.188,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_stripe_return_url_does_not_claim_payment_was_verified",
+      "status": "passed",
+      "seconds": 0.702,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_order_flow::test_supabase_mode_uses_signed_formdata_upload_and_completes_live_request",
+      "status": "passed",
+      "seconds": 1.479,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_api_schema::test_documented_command_inputs_match_real_synthetic_application_examples",
+      "status": "passed",
+      "seconds": 2.348,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_api_schema::test_documented_command_results_match_actual_application_results",
+      "status": "passed",
+      "seconds": 2.311,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_api_schema::test_documented_read_models_match_actual_private_application_results",
+      "status": "passed",
+      "seconds": 1.787,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_api_schema::test_offer_output_schema_preserves_text_accepted_by_runtime",
+      "status": "passed",
+      "seconds": 0.11,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_api_schema::test_template_defaults_and_optional_text_match_static_validators",
+      "status": "passed",
+      "seconds": 0.006,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_already_absent_container_needs_no_remove",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_disappears_between_inspect_and_remove",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_invalid_requested_name_cannot_be_inspected",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_missing_object_message_does_not_hide_other_errors",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_real_docker_errors_fail[responses0]",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_real_docker_errors_fail[responses1]",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_real_docker_errors_fail[responses2]",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_removal_in_progress_is_bounded",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_removal_in_progress_waits_for_confirmed_absence",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_removal_progress_message_does_not_hide_other_errors",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_successful_remove_needs_no_retry",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_unowned_or_invalid_container_cannot_be_removed[Config-value1]",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_unowned_or_invalid_container_cannot_be_removed[Id-invalid]",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_container_cleanup::test_unowned_or_invalid_container_cannot_be_removed[Name-/unrelated]",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_materials::test_owner_material_row_limit_and_return_only_after_work_ends",
+      "status": "passed",
+      "seconds": 3.225,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_materials::test_owner_material_rows_keyboard_partial_history_and_error_retry[320-light]",
+      "status": "passed",
+      "seconds": 1.874,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_materials::test_owner_material_rows_keyboard_partial_history_and_error_retry[390-dark]",
+      "status": "passed",
+      "seconds": 2.138,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_materials::test_partner_maximum_unbroken_material_label_wraps_without_horizontal_overflow[320-light]",
+      "status": "passed",
+      "seconds": 1.05,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_materials::test_partner_maximum_unbroken_material_label_wraps_without_horizontal_overflow[390-dark]",
+      "status": "passed",
+      "seconds": 1.381,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_materials::test_partner_sees_inert_private_material_history_without_owner_controls[320-light]",
+      "status": "passed",
+      "seconds": 1.824,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_materials::test_partner_sees_inert_private_material_history_without_owner_controls[390-dark]",
+      "status": "passed",
+      "seconds": 1.104,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_operator_without_owner_access_gets_no_partner_controls",
+      "status": "passed",
+      "seconds": 1.659,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_access_issuance_denial_clears_private_account_view",
+      "status": "passed",
+      "seconds": 2.259,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_authorization_loss_clears_private_forms_and_banner",
+      "status": "passed",
+      "seconds": 1.794,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_campaign_reserves_every_bonus_and_retries_exactly_without_navigating_back",
+      "status": "passed",
+      "seconds": 1.996,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_code_response_after_page_hiding_never_becomes_visible",
+      "status": "passed",
+      "seconds": 1.775,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_enrollment_is_hidden_until_program_clearance",
+      "status": "passed",
+      "seconds": 1.575,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_program_gate_and_revisioned_pause_cap_controls[320-light]",
+      "status": "passed",
+      "seconds": 2.618,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_program_gate_and_revisioned_pause_cap_controls[390-dark]",
+      "status": "passed",
+      "seconds": 1.727,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_recovery_code_is_masked_ephemeral_and_never_in_storage_or_url",
+      "status": "passed",
+      "seconds": 2.074,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_skip_link_focus_preserves_unsaved_program_controls",
+      "status": "passed",
+      "seconds": 1.566,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_suspension_and_revocation_are_explicit_and_preserve_obligation_copy",
+      "status": "passed",
+      "seconds": 1.863,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_unknown_invitation_result_requires_new_confirmation_and_late_secret_is_not_rendered",
+      "status": "passed",
+      "seconds": 1.925,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner::test_owner_visible_code_expires_and_is_cleared_when_leaving_accounts",
+      "status": "passed",
+      "seconds": 1.786,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_agreements::test_owner_binds_only_reviewed_versions_without_activating_program",
+      "status": "passed",
+      "seconds": 1.691,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_agreements::test_owner_issues_typed_values_for_exact_source_and_reads_frozen_copy",
+      "status": "passed",
+      "seconds": 1.77,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_agreements::test_owner_paused_program_preserves_readable_issued_copy_but_disables_new_issue",
+      "status": "passed",
+      "seconds": 1.678,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_finance::test_owner_export_hash_completion_after_navigation_cannot_restore_private_download",
+      "status": "passed",
+      "seconds": 1.623,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_finance::test_owner_export_is_durable_hash_checked_download_and_cleared_on_navigation",
+      "status": "passed",
+      "seconds": 2.221,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_finance::test_owner_export_with_bad_hash_never_creates_a_download",
+      "status": "passed",
+      "seconds": 2.15,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_finance::test_owner_finance_denial_clears_private_references_and_pending_payment",
+      "status": "passed",
+      "seconds": 1.749,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_finance::test_owner_partial_payment_requires_actual_settlement_and_retries_same_key",
+      "status": "passed",
+      "seconds": 2.076,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_finance::test_owner_reversal_adjustment_and_reconciliation_use_separate_evidence",
+      "status": "passed",
+      "seconds": 2.495,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_forecasts::test_owner_forecast_separates_spend_exposure_and_lower_caps_with_program_scope[320-light]",
+      "status": "passed",
+      "seconds": 1.839,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_forecasts::test_owner_forecast_separates_spend_exposure_and_lower_caps_with_program_scope[390-dark]",
+      "status": "passed",
+      "seconds": 1.614,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_compare_access_denial_removes_unsaved_private_source",
+      "status": "passed",
+      "seconds": 1.689,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_displays_exact_missing_review_gates_after_changed_clearance",
+      "status": "passed",
+      "seconds": 3.461,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_editor_saves_typed_immutable_revision_without_approval",
+      "status": "passed",
+      "seconds": 2.014,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_late_unsaved_comparison_does_not_replace_a_newer_edit_or_route",
+      "status": "passed",
+      "seconds": 2.039,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_legal_review_precedes_deliberate_revision_editing",
+      "status": "passed",
+      "seconds": 2.342,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_new_template_uses_declared_private_variable_and_mandatory_scopes",
+      "status": "passed",
+      "seconds": 3.02,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_publication_context_never_borrows_another_program_clearance",
+      "status": "passed",
+      "seconds": 1.574,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_resolves_historical_comment_and_compares_readonly_old_version",
+      "status": "passed",
+      "seconds": 2.306,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_review_request_and_retirement_never_fabricate_approval",
+      "status": "passed",
+      "seconds": 1.835,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_legal::test_owner_stale_save_retains_unsaved_text_and_compares_without_submitting_it",
+      "status": "passed",
+      "seconds": 1.712,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_referrals::test_owner_contact_correction_requires_fresh_permission_and_deletion_is_explicit",
+      "status": "passed",
+      "seconds": 1.798,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_referrals::test_owner_denied_review_clears_private_lead_and_paper_attribution_is_explicit",
+      "status": "passed",
+      "seconds": 1.875,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_referrals::test_owner_lead_review_uses_revision_and_suppresses_withdrawn_contacts",
+      "status": "passed",
+      "seconds": 1.816,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_referrals::test_owner_new_submission_hides_previous_confirmation_until_its_own_response",
+      "status": "passed",
+      "seconds": 1.95,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_referrals::test_owner_private_lead_response_after_navigation_cannot_reappear",
+      "status": "passed",
+      "seconds": 1.916,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_referrals::test_owner_sale_and_award_are_separate_and_submit_only_the_matching_source",
+      "status": "passed",
+      "seconds": 2.334,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_referrals::test_owner_web_attribution_uses_exact_receipt_and_explicit_checks",
+      "status": "passed",
+      "seconds": 1.957,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_concealment_during_hashing_cannot_restore_a_private_download",
+      "status": "passed",
+      "seconds": 2.032,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_corrupt_package_exposes_no_download_or_decision_form",
+      "status": "passed",
+      "seconds": 2.247,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_creates_bounded_named_package_without_approval",
+      "status": "passed",
+      "seconds": 1.958,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_encrypted_feedback_uncertain_retry_reuses_decrypted_bytes_without_resending_password",
+      "status": "passed",
+      "seconds": 2.126,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_encryption_never_sends_passphrase_and_concealment_cancels_pending_result",
+      "status": "passed",
+      "seconds": 1.916,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_feedback_import_is_bounded_separate_from_source_and_approval",
+      "status": "passed",
+      "seconds": 1.708,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_late_attachment_read_never_posts_after_navigation",
+      "status": "passed",
+      "seconds": 1.886,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_private_download_is_revoked_on_route_and_signout",
+      "status": "passed",
+      "seconds": 1.685,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_records_only_an_explicit_granted_exact_hash_decision",
+      "status": "passed",
+      "seconds": 1.64,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_uncertain_decision_retry_keeps_exact_command_key_until_edit",
+      "status": "passed",
+      "seconds": 1.945,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_review::test_owner_verifies_a_package_at_the_eight_mib_archive_boundary",
+      "status": "passed",
+      "seconds": 2.922,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_access_feedback_occupies_its_own_space_above_the_record",
+      "status": "passed",
+      "seconds": 1.697,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_closing_private_access_clears_ephemeral_handoff",
+      "status": "passed",
+      "seconds": 1.796,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_locked_owner_navigation_stays_hidden_after_desktop_resize",
+      "status": "passed",
+      "seconds": 1.914,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_mixed_program_clearance_identifies_each_program",
+      "status": "passed",
+      "seconds": 1.683,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_owner_accounts_and_payments_begin_as_review_not_mutation_forms",
+      "status": "passed",
+      "seconds": 2.558,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_owner_accounts_start_with_a_record_in_short_phone_view[no-preference]",
+      "status": "passed",
+      "seconds": 2.018,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_owner_accounts_start_with_a_record_in_short_phone_view[reduce]",
+      "status": "passed",
+      "seconds": 1.85,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_owner_finance_detail_keeps_parent_and_browser_back_focus",
+      "status": "passed",
+      "seconds": 2.519,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_owner_lands_on_review_work_before_program_setup[1440]",
+      "status": "passed",
+      "seconds": 1.779,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_owner_lands_on_review_work_before_program_setup[390]",
+      "status": "passed",
+      "seconds": 1.939,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_owner_menu_breakpoint_preserves_a_visible_keyboard_target",
+      "status": "passed",
+      "seconds": 1.854,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_owner_workspace::test_owner_mobile_menu_navigates_with_parent_state_and_focus",
+      "status": "passed",
+      "seconds": 1.695,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_pwa::test_preparation_does_not_claim_offline_reload_when_worker_is_unavailable",
+      "status": "passed",
+      "seconds": 2.247,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_pwa::test_preparing_again_preserves_the_active_release_static_set",
+      "status": "passed",
+      "seconds": 1.023,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_pwa::test_sign_out_clears_another_open_tab_private_view",
+      "status": "passed",
+      "seconds": 1.58,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_pwa::test_static_worker_cold_reload_recovers_only_local_drafts_and_logout_clears_cache",
+      "status": "passed",
+      "seconds": 1.396,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_pwa::test_worker_migrates_only_its_own_static_cache_and_ignores_unknown_routes",
+      "status": "passed",
+      "seconds": 1.068,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_evidence::test_canonical_form_edit_changes_the_evidence_fingerprint",
+      "status": "passed",
+      "seconds": 0.011,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_evidence::test_capture_failure_still_closes_every_browser_resource",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_evidence::test_capture_theme_supports_a_theme_button_and_theme_select",
+      "status": "passed",
+      "seconds": 0.807,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_evidence::test_document_inventory_retains_every_explicit_capture_checkpoint",
+      "status": "passed",
+      "seconds": 0.004,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_evidence::test_finalizer_rejects_missing_stale_or_mismatched_native_run_provenance",
+      "status": "passed",
+      "seconds": 0.025,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_release_config::test_existing_nonnull_cluster_identity_is_not_reinserted_on_upgrade",
+      "status": "passed",
+      "seconds": 0.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_release_config::test_host_inventory_reads_the_export_once_without_guard_references",
+      "status": "passed",
+      "seconds": 0.002,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_release_config::test_host_preflight_uses_the_verified_release_compose_path",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_release_config::test_qa_upgrade_updates_only_release_image_and_preserves_private_credentials",
+      "status": "passed",
+      "seconds": 0.011,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_ui::test_qa_cold_reopen_keeps_live_drafts_and_caches_separate",
+      "status": "passed",
+      "seconds": 1.262,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_upgrade::test_old_live_worker_cannot_boot_live_api_at_new_qa_url[operator]",
+      "status": "passed",
+      "seconds": 1.942,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_qa_upgrade::test_old_live_worker_cannot_boot_live_api_at_new_qa_url[partner]",
+      "status": "passed",
+      "seconds": 1.668,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[False-1440-390-dark]",
+      "status": "passed",
+      "seconds": 1.166,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[False-1440-500-light]",
+      "status": "passed",
+      "seconds": 1.223,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[False-1440-900-dark]",
+      "status": "passed",
+      "seconds": 1.189,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[False-320-900-light]",
+      "status": "passed",
+      "seconds": 3.252,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[False-390-900-dark]",
+      "status": "passed",
+      "seconds": 1.271,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[False-768-900-light]",
+      "status": "passed",
+      "seconds": 1.152,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[False-844-390-dark]",
+      "status": "passed",
+      "seconds": 1.487,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[True-1440-390-dark]",
+      "status": "passed",
+      "seconds": 2.833,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[True-1440-500-light]",
+      "status": "passed",
+      "seconds": 1.732,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[True-1440-900-dark]",
+      "status": "passed",
+      "seconds": 2.136,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[True-320-900-light]",
+      "status": "passed",
+      "seconds": 2.15,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[True-390-900-dark]",
+      "status": "passed",
+      "seconds": 1.778,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[True-768-900-light]",
+      "status": "passed",
+      "seconds": 2.186,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_responsive_navigation::test_responsive_navigation_reaches_last_destination[True-844-390-dark]",
+      "status": "passed",
+      "seconds": 1.815,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_review_reader::test_offline_reader_verifies_and_clears_on_concealment_without_requests",
+      "status": "passed",
+      "seconds": 1.028,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_activity_delayed_command_preserves_navigation_and_expired_session_hides_records",
+      "status": "passed",
+      "seconds": 1.415,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_activity_lost_response_retries_same_key_and_locks_all_controls",
+      "status": "passed",
+      "seconds": 1.737,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_activity_revision_conflict_requires_explicit_refresh",
+      "status": "passed",
+      "seconds": 1.361,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_counteroffer_exact_retry_and_inert_history",
+      "status": "passed",
+      "seconds": 1.366,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_delayed_auth_does_not_replace_help_or_touch_removed_form",
+      "status": "passed",
+      "seconds": 1.414,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_delayed_counteroffer_does_not_replace_current_page",
+      "status": "passed",
+      "seconds": 1.453,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_export_expired_session_removes_private_view[earnings-Download statement CSV]",
+      "status": "passed",
+      "seconds": 1.942,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_export_expired_session_removes_private_view[profile-Download data copy]",
+      "status": "passed",
+      "seconds": 2.016,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_failed_enrollment_keeps_safe_error_visible_after_auth_form_reset[320]",
+      "status": "passed",
+      "seconds": 1.202,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_failed_enrollment_keeps_safe_error_visible_after_auth_form_reset[390]",
+      "status": "passed",
+      "seconds": 1.317,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_fee_history_survives_after_offer_closes[accepted]",
+      "status": "passed",
+      "seconds": 1.101,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_fee_history_survives_after_offer_closes[declined]",
+      "status": "passed",
+      "seconds": 1.61,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_issued_text_is_inert_and_acknowledgment_uses_exact_hash",
+      "status": "passed",
+      "seconds": 1.354,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_late_export_failure_preserves_current_page_and_focus[earnings-Download statement CSV]",
+      "status": "passed",
+      "seconds": 1.313,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_late_export_failure_preserves_current_page_and_focus[profile-Download data copy]",
+      "status": "passed",
+      "seconds": 1.665,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_private_sign_in_and_navigation_layout[1440-light]",
+      "status": "passed",
+      "seconds": 1.522,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_private_sign_in_and_navigation_layout[320-light]",
+      "status": "passed",
+      "seconds": 1.25,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_private_sign_in_and_navigation_layout[390-dark]",
+      "status": "passed",
+      "seconds": 1.821,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_referral_codes_policy_and_earned_awards_do_not_expose_customers_or_claim_payment[320-light]",
+      "status": "passed",
+      "seconds": 1.588,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_referral_codes_policy_and_earned_awards_do_not_expose_customers_or_claim_payment[390-dark]",
+      "status": "passed",
+      "seconds": 1.788,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_shell::test_partner_skip_link_preserves_unsaved_profile_edits",
+      "status": "passed",
+      "seconds": 1.224,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_delayed_statement_failure_does_not_replace_a_later_partner_page",
+      "status": "passed",
+      "seconds": 1.312,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_owner_can_page_history_and_keep_schedule_controls_available",
+      "status": "passed",
+      "seconds": 2.458,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_owner_rejects_changed_statement_bytes_before_creating_download",
+      "status": "passed",
+      "seconds": 1.957,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_owner_schedules_weekly_statement_and_downloads_exact_verified_snapshot[320-light]",
+      "status": "passed",
+      "seconds": 2.129,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_owner_schedules_weekly_statement_and_downloads_exact_verified_snapshot[390-dark]",
+      "status": "passed",
+      "seconds": 1.834,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_partner_can_page_older_private_statement_history",
+      "status": "passed",
+      "seconds": 1.899,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_partner_downloads_verified_weekly_statement_without_caching_private_balances[320-light]",
+      "status": "passed",
+      "seconds": 1.548,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_partner_downloads_verified_weekly_statement_without_caching_private_balances[390-dark]",
+      "status": "passed",
+      "seconds": 2.934,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_partner_rejects_changed_or_expired_weekly_statement_before_download[False]",
+      "status": "passed",
+      "seconds": 1.105,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_statements::test_partner_rejects_changed_or_expired_weekly_statement_before_download[True]",
+      "status": "passed",
+      "seconds": 1.087,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_visits::test_ambiguous_live_submission_retries_exact_record_without_editing",
+      "status": "passed",
+      "seconds": 1.175,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_visits::test_business_draft_survives_navigation_and_requires_explicit_send_and_logout_purges",
+      "status": "passed",
+      "seconds": 1.636,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_visits::test_pending_visit_freezes_fields_and_preserves_key_despite_late_input_events",
+      "status": "passed",
+      "seconds": 1.742,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_visits::test_specific_permission_sends_contact_only_online_and_never_to_drafts",
+      "status": "passed",
+      "seconds": 1.18,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_visits::test_visit_disabling_permission_clears_and_omits_contact",
+      "status": "passed",
+      "seconds": 1.237,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_explicit_gig_choice_preserves_command_and_exact_retry[accept-Accept offer]",
+      "status": "passed",
+      "seconds": 1.181,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_explicit_gig_choice_preserves_command_and_exact_retry[decline-Decline offer]",
+      "status": "passed",
+      "seconds": 2.988,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_grouped_visit_keeps_unavailable_no_material_outcome_and_business_only_submission",
+      "status": "passed",
+      "seconds": 1.147,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_late_navigation_cannot_take_focus_or_title_from_current_profile",
+      "status": "passed",
+      "seconds": 1.848,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_mobile_menu_reaches_all_areas_and_tracks_deep_parent_and_history",
+      "status": "passed",
+      "seconds": 2.49,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_resizing_to_desktop_moves_only_disappearing_menu_focus_to_current_destination",
+      "status": "passed",
+      "seconds": 1.406,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_resizing_to_mobile_keeps_focus_on_visible_menu_control",
+      "status": "passed",
+      "seconds": 1.263,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_state_specific_decisions_remain_available_with_distinct_retry_keys[accepted-labels0]",
+      "status": "passed",
+      "seconds": 2.414,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_state_specific_decisions_remain_available_with_distinct_retry_keys[changes_requested-labels1]",
+      "status": "passed",
+      "seconds": 1.811,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_partner_workspace_ux::test_state_specific_decisions_remain_available_with_distinct_retry_keys[payable-labels2]",
+      "status": "passed",
+      "seconds": 3.25,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_platform_backup::test_durable_selection_overrides_stale_prepared_candidate_manifest",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_platform_backup::test_recovery_archive_integrity_and_path_validation",
+      "status": "passed",
+      "seconds": 0.002,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_platform_backup::test_recovery_command_streams_input_without_accumulating_it",
+      "status": "passed",
+      "seconds": 0.615,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_platform_backup::test_recovery_subprocess_bounds_and_redacts_failure",
+      "status": "passed",
+      "seconds": 1.525,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_platform_backup::test_required_object_inventory_uses_same_snapshot_as_dump",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_platform_backup::test_stream_snapshot_copy_records_destination_identity",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_platform_rebuild::test_rebuild_docker_preflight_checks_containers_and_all_persistent_volumes",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_platform_rebuild::test_rebuild_refuses_existing_resources_and_dirty_destination",
+      "status": "passed",
+      "seconds": 0.003,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_platform_rebuild::test_rebuild_validates_exact_checkpoint_and_private_file_allowlist",
+      "status": "passed",
+      "seconds": 0.001,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[owner-1440-light-no-preference]",
+      "status": "passed",
+      "seconds": 2.371,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[owner-390-dark-reduce]",
+      "status": "passed",
+      "seconds": 2.641,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[owner-qa-1440-light-no-preference]",
+      "status": "passed",
+      "seconds": 2.194,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[owner-qa-390-dark-reduce]",
+      "status": "passed",
+      "seconds": 2.222,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[partner-1440-light-no-preference]",
+      "status": "passed",
+      "seconds": 1.383,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[partner-390-dark-reduce]",
+      "status": "passed",
+      "seconds": 2.07,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[partner-qa-1440-light-no-preference]",
+      "status": "passed",
+      "seconds": 1.451,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[partner-qa-390-dark-reduce]",
+      "status": "passed",
+      "seconds": 1.941,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[review-1440-light-no-preference]",
+      "status": "passed",
+      "seconds": 1.82,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[review-390-dark-reduce]",
+      "status": "passed",
+      "seconds": 3.167,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[work-1440-light-no-preference]",
+      "status": "passed",
+      "seconds": 2.341,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_portal_spacing_controls_focus_and_motion[work-390-dark-reduce]",
+      "status": "passed",
+      "seconds": 2.343,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_portal_polish::test_qa_tools_explain_access_and_disable_controls_during_requests",
+      "status": "passed",
+      "seconds": 1.864,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_print_estimate_workspace::test_async_slicer_job_narrows_the_estimate_and_never_blocks_submission",
+      "status": "passed",
+      "seconds": 1.857,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_print_estimate_workspace::test_browser_uploads_model_privately_once_and_submits_without_reupload",
+      "status": "passed",
+      "seconds": 3.645,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_print_estimate_workspace::test_failed_slicer_stays_private_and_the_request_still_submits",
+      "status": "passed",
+      "seconds": 1.647,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_print_estimate_workspace::test_private_estimate_session_upload_analysis_and_attachment_over_real_http",
+      "status": "passed",
+      "seconds": 1.144,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_print_model_estimate::test_3mf_selection_reports_ignored_embedded_settings_and_units",
+      "status": "passed",
+      "seconds": 0.975,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_print_model_estimate::test_hostile_3mf_fails_safely_and_the_request_can_still_be_submitted",
+      "status": "passed",
+      "seconds": 1.785,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_print_model_estimate::test_public_order_page_never_contains_internal_economics",
+      "status": "passed",
+      "seconds": 0.999,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_print_model_estimate::test_replacing_or_removing_the_model_clears_stale_geometry",
+      "status": "passed",
+      "seconds": 0.929,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_print_model_estimate::test_stl_selection_measures_geometry_locally_and_updates_the_planning_range",
+      "status": "passed",
+      "seconds": 1.295,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_catalogue_uses_wide_space_but_keeps_product_details_readable[dark-1920]",
+      "status": "passed",
+      "seconds": 0.248,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_catalogue_uses_wide_space_but_keeps_product_details_readable[dark-2560]",
+      "status": "passed",
+      "seconds": 0.274,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_catalogue_uses_wide_space_but_keeps_product_details_readable[dark-3440]",
+      "status": "passed",
+      "seconds": 0.277,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_catalogue_uses_wide_space_but_keeps_product_details_readable[light-1920]",
+      "status": "passed",
+      "seconds": 0.238,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_catalogue_uses_wide_space_but_keeps_product_details_readable[light-2560]",
+      "status": "passed",
+      "seconds": 0.571,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_catalogue_uses_wide_space_but_keeps_product_details_readable[light-3440]",
+      "status": "passed",
+      "seconds": 0.415,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_filter_and_reset_replay_previously_seen_tiles[/-#shop-grid .cat-tile]",
+      "status": "passed",
+      "seconds": 0.343,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_filter_and_reset_replay_previously_seen_tiles[/shop/-.catalogue-card]",
+      "status": "passed",
+      "seconds": 0.663,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_home_product_category_opens_a_pictured_collection",
+      "status": "passed",
+      "seconds": 0.229,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_invalid_product_does_not_build_a_different_default",
+      "status": "passed",
+      "seconds": 0.121,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_missing_private_preview_keeps_owner_rebuild_controls",
+      "status": "passed",
+      "seconds": 1.68,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_owner_promotes_private_customization_and_saves_a_reusable_safe_draft",
+      "status": "passed",
+      "seconds": 2.602,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_owner_publication_controls_show_pending_then_verified_withdrawal[1440-light]",
+      "status": "passed",
+      "seconds": 1.536,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_owner_publication_controls_show_pending_then_verified_withdrawal[390-dark]",
+      "status": "passed",
+      "seconds": 1.614,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_product_tiles_enter_individually_without_blocking_focus_or_reduced_motion[no-preference-False-/-#shop-grid .cat-tile]",
+      "status": "passed",
+      "seconds": 0.199,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_product_tiles_enter_individually_without_blocking_focus_or_reduced_motion[no-preference-False-/shop/-.catalogue-card]",
+      "status": "passed",
+      "seconds": 0.181,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_product_tiles_enter_individually_without_blocking_focus_or_reduced_motion[no-preference-True-/-#shop-grid .cat-tile]",
+      "status": "passed",
+      "seconds": 0.195,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_product_tiles_enter_individually_without_blocking_focus_or_reduced_motion[no-preference-True-/shop/-.catalogue-card]",
+      "status": "passed",
+      "seconds": 0.21,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_product_tiles_enter_individually_without_blocking_focus_or_reduced_motion[reduce-True-/-#shop-grid .cat-tile]",
+      "status": "passed",
+      "seconds": 0.19,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_product_tiles_enter_individually_without_blocking_focus_or_reduced_motion[reduce-True-/shop/-.catalogue-card]",
+      "status": "passed",
+      "seconds": 0.198,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_selected_product_edits_and_downloads_offline_without_remote_requests",
+      "status": "passed",
+      "seconds": 1.043,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_catalogue::test_shop_filters_and_deep_links_preserve_a_saved_draft",
+      "status": "passed",
+      "seconds": 3.487,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_operator_queue_exposes_next_action_before_opening_private_details[dark]",
+      "status": "passed",
+      "seconds": 2.513,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_operator_queue_exposes_next_action_before_opening_private_details[light]",
+      "status": "passed",
+      "seconds": 1.79,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_owner_primary_action_remains_readable_in_dark_theme[False]",
+      "status": "passed",
+      "seconds": 1.975,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_owner_primary_action_remains_readable_in_dark_theme[True]",
+      "status": "passed",
+      "seconds": 1.988,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_partner_earnings_separates_amount_owed_from_verified_settlement",
+      "status": "passed",
+      "seconds": 1.039,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_partner_overview_prioritizes_active_work_even_when_new_work_is_off[cancellation_requested-Await cancellation review-dark]",
+      "status": "passed",
+      "seconds": 1.083,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_partner_overview_prioritizes_active_work_even_when_new_work_is_off[cancellation_requested-Await cancellation review-light]",
+      "status": "passed",
+      "seconds": 1.09,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_partner_overview_prioritizes_active_work_even_when_new_work_is_off[changes_requested-Review requested changes-dark]",
+      "status": "passed",
+      "seconds": 2.177,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_partner_overview_prioritizes_active_work_even_when_new_work_is_off[changes_requested-Review requested changes-light]",
+      "status": "passed",
+      "seconds": 1.817,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_partner_overview_prioritizes_active_work_even_when_new_work_is_off[disputed-Contact owner about dispute-dark]",
+      "status": "passed",
+      "seconds": 1.118,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_product_counter_workspaces::test_partner_overview_prioritizes_active_work_even_when_new_work_is_off[disputed-Contact owner about dispute-light]",
+      "status": "passed",
+      "seconds": 1.133,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_public_site::test_approved_original_projects_lead_the_portfolio",
+      "status": "passed",
+      "seconds": 2.272,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_public_site::test_designed_and_published_work_is_readable_without_decorative_images",
+      "status": "passed",
+      "seconds": 1.038,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_public_site::test_mobile_menu_keyboard_and_no_horizontal_overflow",
+      "status": "passed",
+      "seconds": 1.283,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_public_site::test_public_pages_render_theme_and_navigation",
+      "status": "passed",
+      "seconds": 0.753,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_public_site::test_reduced_motion_preference_disables_motion",
+      "status": "passed",
+      "seconds": 2.168,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_catalog_prefill_is_allowlisted_and_preserves_existing_draft",
+      "status": "passed",
+      "seconds": 1.107,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_catalog_request_preserves_product_and_service_context",
+      "status": "passed",
+      "seconds": 0.604,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_home_uses_wide_viewports_without_stretching_filtered_cards[1920-4-dark]",
+      "status": "passed",
+      "seconds": 1.335,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_home_uses_wide_viewports_without_stretching_filtered_cards[1920-4-light]",
+      "status": "passed",
+      "seconds": 1.069,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_home_uses_wide_viewports_without_stretching_filtered_cards[2560-6-dark]",
+      "status": "passed",
+      "seconds": 1.558,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_home_uses_wide_viewports_without_stretching_filtered_cards[2560-6-light]",
+      "status": "passed",
+      "seconds": 1.983,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_home_uses_wide_viewports_without_stretching_filtered_cards[3440-8-dark]",
+      "status": "passed",
+      "seconds": 3.977,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_home_uses_wide_viewports_without_stretching_filtered_cards[3440-8-light]",
+      "status": "passed",
+      "seconds": 2.676,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_shop_filter_search_empty_recovery_and_real_paths",
+      "status": "passed",
+      "seconds": 2.447,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_storefront_shopping_paths_and_readability[viewport0-dark]",
+      "status": "passed",
+      "seconds": 1.471,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_storefront_shopping_paths_and_readability[viewport0-light]",
+      "status": "passed",
+      "seconds": 1.044,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_storefront_shopping_paths_and_readability[viewport1-dark]",
+      "status": "passed",
+      "seconds": 1.144,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_storefront_shopping_paths_and_readability[viewport1-light]",
+      "status": "passed",
+      "seconds": 1.355,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_storefront_shopping_paths_and_readability[viewport2-dark]",
+      "status": "passed",
+      "seconds": 1.217,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_storefront_shopping_paths_and_readability[viewport2-light]",
+      "status": "passed",
+      "seconds": 1.813,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_storefront_shopping_paths_and_readability[viewport3-dark]",
+      "status": "passed",
+      "seconds": 1.333,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_shop::test_storefront_shopping_paths_and_readability[viewport3-light]",
+      "status": "passed",
+      "seconds": 1.092,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_stack_automation::test_cloud_preview_never_executes_and_operations_requires_protection",
+      "status": "passed",
+      "seconds": 0.002,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_stack_automation::test_fresh_setup_applies_all_migrations_and_never_starts_writers_or_tunnel",
+      "status": "skipped",
+      "seconds": 0.0,
+      "reason": "Fresh-host apply contract targets Linux",
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_stack_automation::test_inventory_covers_every_runtime_and_every_source_exists",
+      "status": "passed",
+      "seconds": 0.002,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_stack_automation::test_partner_cloud_release_defaults_to_preview_and_requires_its_exact_link",
+      "status": "passed",
+      "seconds": 0.017,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_stack_automation::test_status_units_use_matching_private_config_and_refuse_injected_names",
+      "status": "passed",
+      "seconds": 0.002,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_status::test_functional_status_expires_in_open_tab_when_refresh_fails[api]",
+      "status": "passed",
+      "seconds": 15.902,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_status::test_functional_status_expires_in_open_tab_when_refresh_fails[control]",
+      "status": "passed",
+      "seconds": 15.789,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_status::test_functional_status_expires_in_open_tab_when_refresh_fails[functional]",
+      "status": "passed",
+      "seconds": 16.244,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_status::test_independent_status_is_responsive_and_expires_green_evidence",
+      "status": "passed",
+      "seconds": 1.792,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_supabase_backend::test_full_request_lifecycle_persists_to_supabase_and_gates_uploads",
+      "status": "passed",
+      "seconds": 1.598,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_supabase_backend::test_health_reports_supabase_configured",
+      "status": "passed",
+      "seconds": 1.023,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_supabase_backend::test_honeypot_field_is_silently_ignored_without_touching_supabase",
+      "status": "passed",
+      "seconds": 1.026,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_mobile_profile_and_theme[dark]",
+      "status": "passed",
+      "seconds": 0.756,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_mobile_profile_and_theme[light]",
+      "status": "passed",
+      "seconds": 1.36,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_physical_endpoint_controls_change_actual_exported_dimensions",
+      "status": "passed",
+      "seconds": 1.91,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Blossom-smooth-solid]",
+      "status": "passed",
+      "seconds": 1.193,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Cell relief-cells-solid]",
+      "status": "passed",
+      "seconds": 1.866,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Classic urn-smooth-solid]",
+      "status": "passed",
+      "seconds": 1.123,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Faceted rose-smooth-solid]",
+      "status": "passed",
+      "seconds": 1.504,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Hollow faceted planter-smooth-hollow]",
+      "status": "passed",
+      "seconds": 1.21,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Layered scales-scales-solid]",
+      "status": "passed",
+      "seconds": 1.628,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Organic multiscale-fractal-solid]",
+      "status": "passed",
+      "seconds": 1.18,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Twisted ripple-ripple-solid]",
+      "status": "passed",
+      "seconds": 1.624,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Wind-shaped dunes-dune-solid]",
+      "status": "passed",
+      "seconds": 2.071,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_presets_export_offline[Zigzag crystal-zigzag-solid]",
+      "status": "passed",
+      "seconds": 1.1,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_vase::test_vase_profile_keyboard_pointer_draft_and_handoff",
+      "status": "passed",
+      "seconds": 3.502,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_dark_palette_contrast_and_system_override_parity[/]",
+      "status": "passed",
+      "seconds": 1.145,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_dark_palette_contrast_and_system_override_parity[/order.html]",
+      "status": "passed",
+      "seconds": 0.709,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_shared_inquiry_entry_and_mobile_menu",
+      "status": "passed",
+      "seconds": 1.662,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_shared_visual_system_across_routes[1440-dark]",
+      "status": "passed",
+      "seconds": 6.286,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_shared_visual_system_across_routes[1440-light]",
+      "status": "passed",
+      "seconds": 5.373,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_shared_visual_system_across_routes[2560-dark]",
+      "status": "passed",
+      "seconds": 7.567,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_shared_visual_system_across_routes[2560-light]",
+      "status": "passed",
+      "seconds": 6.0,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_shared_visual_system_across_routes[390-dark]",
+      "status": "passed",
+      "seconds": 5.995,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_shared_visual_system_across_routes[390-light]",
+      "status": "passed",
+      "seconds": 5.255,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_storefront_components_follow_shared_radius_roles[2560-dark]",
+      "status": "passed",
+      "seconds": 3.037,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_storefront_components_follow_shared_radius_roles[2560-light]",
+      "status": "passed",
+      "seconds": 1.83,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_storefront_components_follow_shared_radius_roles[390-dark]",
+      "status": "passed",
+      "seconds": 1.618,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_visual_consistency::test_storefront_components_follow_shared_radius_roles[390-light]",
+      "status": "passed",
+      "seconds": 1.815,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_work_communications::test_communication_origin_auth_and_message_field_validation",
+      "status": "passed",
+      "seconds": 1.26,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_work_communications::test_detached_message_completion_preserves_a_newer_draft",
+      "status": "passed",
+      "seconds": 3.118,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_work_communications::test_job_sheet_comments_emails_private_models_and_reestimation[1440-light]",
+      "status": "passed",
+      "seconds": 2.748,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_work_communications::test_job_sheet_comments_emails_private_models_and_reestimation[390-dark]",
+      "status": "passed",
+      "seconds": 2.9,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_work_communications::test_operator_prepared_print_draft_accepts_models_and_planning_without_submission",
+      "status": "passed",
+      "seconds": 2.966,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_work_communications::test_zip_revision_keeps_part_exclusions_and_quantities_after_refresh",
+      "status": "passed",
+      "seconds": 2.772,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_workspace_task_hierarchy::test_workspace_tools_and_first_request_remain_visible[size0-light-]",
+      "status": "passed",
+      "seconds": 1.677,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_workspace_task_hierarchy::test_workspace_tools_and_first_request_remain_visible[size1-dark-]",
+      "status": "passed",
+      "seconds": 3.273,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_workspace_task_hierarchy::test_workspace_tools_and_first_request_remain_visible[size2-dark-]",
+      "status": "passed",
+      "seconds": 1.567,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_workspace_task_hierarchy::test_workspace_tools_and_first_request_remain_visible[size3-dark-monospace]",
+      "status": "passed",
+      "seconds": 1.584,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_zip_model_pack::test_pack_picker_fits_a_390_pixel_screen",
+      "status": "passed",
+      "seconds": 1.432,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_zip_model_pack::test_pack_picker_is_keyboard_operable",
+      "status": "passed",
+      "seconds": 0.942,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_zip_model_pack::test_pack_selection_travels_as_request_text_without_integrations",
+      "status": "passed",
+      "seconds": 1.159,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_zip_model_pack::test_private_pack_estimate_submits_and_the_operator_sees_only_selected_parts",
+      "status": "passed",
+      "seconds": 5.245,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_zip_model_pack::test_selection_and_quantity_change_the_planning_range_and_one_part_always_stays",
+      "status": "passed",
+      "seconds": 0.889,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_zip_model_pack::test_zip_pack_lists_parts_marks_the_bad_part_and_lists_ignored_files",
+      "status": "passed",
+      "seconds": 0.908,
+      "report": "christmas-final-browser.xml"
+    },
+    {
+      "id": "tests.e2e.test_zip_model_pack::test_zip_with_a_traversal_entry_fails_generically_and_still_submits",
+      "status": "passed",
+      "seconds": 2.177,
+      "report": "christmas-final-browser.xml"
+    }
+  ]
+}

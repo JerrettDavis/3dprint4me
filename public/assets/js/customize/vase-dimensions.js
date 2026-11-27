@@ -1,5 +1,5 @@
-import { compileVaseField } from './vase-field.js?v=3db4f0b250d4b958';
-import { validateVaseProfile, VASE_PROFILE_LIMITS } from './vase-shape.js?v=3db4f0b250d4b958';
+import { compileVaseField } from './vase-field.js?v=2d26a7ed8b2a0e84';
+import { validateVaseProfile, VASE_PROFILE_LIMITS } from './vase-shape.js?v=2d26a7ed8b2a0e84';
 
 const TAU = 2 * Math.PI;
 function dimension(settings, key, min, max) {

@@ -16,6 +16,16 @@ The finish step also updates both catalogs' image URLs with `?v=<first 16 image 
 
 To add a category, add its default recipe, media entry and home card. The coverage contract fails when a public generator without a photograph lacks a recipe. To add an alternate variant, add a unique URL-safe `id` and a `generator` pointing to an existing generator, plus partial `params`, `elevation` and `azimuth`; the same command writes a separate WebP. Add that image to the relevant gallery explicitly. Recipes must not contain sensitive keys. Run `node --test tests/unit/product-render-recipes.test.mjs tests/unit/product-media.test.mjs`, `npm test`, and `npm run screenshots`; inspect the render board and `screenshots/preview-board.png` at desktop and 390px.
 
+## Christmas suite media
+
+The Christmas suite adds six default images and 23 alternate starting-design
+images from actual local builder geometry. Gift boxes, scene kits and countdown
+displays use geometry-only assembled presentation builds; fit samples and tile-set
+outputs retain their printable layout. Renderings illustrate geometry and color,
+not physical fit or successful prints. Local media entries serve both browsing
+catalogues and the studio's starting-design cards, with the same image hash URLs.
+The ordinary recipe, mesh, studio-source and image-byte provenance checks apply.
+
 ## Historical media notes (superseded)
 
 The home shop (`public/index.html`) shows all ten public generators and four service starting points. `/customize/` uses `public/assets/js/customize/product-media.js` for the same generator images and descriptions. Browsing either page requires no geometry build, worker, WASM, credentials or external image host. The home markup stays static and works without JavaScript; unit contracts prevent drift against the public registry and Customize cards.

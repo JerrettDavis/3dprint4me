@@ -1,6 +1,6 @@
-import {cubeMechanics,minimumCornerGap} from '../fidget-topology.js?v=3db4f0b250d4b958';
-import {FIDGET_LICENSE} from '../fidget-license.js?v=3db4f0b250d4b958';
-import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=3db4f0b250d4b958';
+import {cubeMechanics,minimumCornerGap} from '../fidget-topology.js?v=2d26a7ed8b2a0e84';
+import {FIDGET_LICENSE} from '../fidget-license.js?v=2d26a7ed8b2a0e84';
+import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=2d26a7ed8b2a0e84';
 
 const isAssembly=p=>p.model_kind!=='fit';
 const hasWriting=p=>isAssembly(p)&&Array.from({length:8},(_,i)=>String(p[`block_${i+1}_symbol`]??'').trim()).some(Boolean);

@@ -1,0 +1,24 @@
+// Pure dimensions shared by browser rules, server provenance and the builder.
+export function giftBoxOutline(p) {
+  const w=p.inner_width_mm,l=p.inner_length_mm;
+  const polygons=[[[-w/2,-l/2],[w/2,-l/2],[w/2,l/2],[-w/2,l/2]]];
+  if(p.shape==='evergreen') for(const [spread,y,top] of [[0.62,-0.45,0.35],[0.57,-0.05,0.58],[0.5,0.3,0.8]]) {
+    polygons.push([[-w*spread,l*y],[w*spread,l*y],[0,l*top]]);
+  }
+  if(p.shape==='stocking') {
+    polygons.push(Array.from({length:64},(_,i)=>{const a=i*Math.PI/32;return [w*0.4+w*0.35*Math.cos(a),-l*0.25+w*0.35*Math.sin(a)];}));
+    polygons.push([[-w*0.6,l*0.3],[w*0.6,l*0.3],[w*0.6,l*0.5],[-w*0.6,l*0.5]]);
+  }
+  return polygons;
+}
+
+export function giftBoxDimensions(p) {
+  const points=giftBoxOutline(p).flat(),wall=p.wall_mm;
+  const min=[0,1].map(i=>Math.min(...points.map(v=>v[i]))-wall);
+  const max=[0,1].map(i=>Math.max(...points.map(v=>v[i]))+wall);
+  const outer=max.map((v,i)=>v-min[i]);
+  return {cavity:[p.inner_width_mm,p.inner_length_mm,p.inner_height_mm],floor:2,
+    bodyHeight:p.inner_height_mm+2,skirtHeight:4,wall,clearance:p.lid_clearance_mm,
+    min,max,outer,lidX:outer[0]+4,layout:[outer[0]*2+4,outer[1]],
+    card:[54.6,86.2,0.8]};
+}
