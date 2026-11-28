@@ -44,23 +44,8 @@ export function headHeight(x, y, o) {
     const nr2 = nu * nu + nv * nv;
     if (nr2 < 1) height -= 0.075 * (1 - nr2) ** 0.45;
   }
-  if (y > -0.217 && y < -0.135) {
-    const width = 0.016 * (-0.135 - y) / 0.082;
-    if (Math.abs(x) < width) height -= 0.09;
-  }
-  const smile = 0.47 * o.smile_width_pct / 100;
-  if (Math.abs(x) < smile) {
-    const grin = grinHeight(x, o);
-    if (y < grin && y > grin - 0.075) {
-      const spacing = 2 * smile / o.tooth_count;
-      const index = Math.min(o.tooth_count - 1, Math.floor((x + smile) / spacing));
-      const toothX = -smile + (index + 0.5) * spacing;
-      const variation = 1 + 0.045 * Math.cos(index * 2.4);
-      const u = (x - toothX) / (spacing * 0.44), v = (y - grin + 0.0375) / (0.035 * variation);
-      const crown = Math.max(0, 1 - u ** 4 - v ** 4) ** 0.55;
-      height -= 0.105 - 0.098 * crown;
-    }
-  }
+  // The nose and grin are cut as smooth color regions from this continuous
+  // face. Avoid narrow discontinuous height steps that alias into comb teeth.
   return Math.max(0, Math.min(1, height));
 }
 

@@ -6,9 +6,13 @@ export function giftBoxOutline(p) {
     polygons.push([[-w*spread,l*y],[w*spread,l*y],[0,l*top]]);
   }
   if(p.shape==='stocking') {
-    polygons.push(Array.from({length:64},(_,i)=>{const a=i*Math.PI/32;return [w*0.4+w*0.35*Math.cos(a),-l*0.25+w*0.35*Math.sin(a)];}));
-    polygons.push([[-w*0.6,l*0.3],[w*0.6,l*0.3],[w*0.6,l*0.5],[-w*0.6,l*0.5]]);
+    // Keep the guaranteed rectangle; a generous rounded toe and smaller heel
+    // make the surrounding storage silhouette read as a sock, not a crossbar.
+    for(const [x,y,rx,ry] of [[w*.50,-l*.28,w*.36,l*.22],[-w*.46,-l*.30,w*.10,l*.18]])
+      polygons.push(Array.from({length:64},(_,i)=>{const a=i*Math.PI/32;return [x+rx*Math.cos(a),y+ry*Math.sin(a)];}));
+    polygons.push([[-w*.54,l*.30],[w*.54,l*.30],[w*.54,l*.52],[-w*.54,l*.52]]);
   }
+
   return polygons;
 }
 

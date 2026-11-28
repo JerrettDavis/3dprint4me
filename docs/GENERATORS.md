@@ -1032,3 +1032,9 @@ this is provenance, never model or pricing proof. Sensitive fields remain local.
 Generator-version updates hide old snapshots from discovery and never reinterpret
 them with a newer builder. Review breaking safety-schema changes before release.
 See [PRODUCT-CATALOGUE.md](PRODUCT-CATALOGUE.md) for the complete contract.
+
+## November 2026 offering fidelity audit
+
+The [107-view visual audit](visual-audits/2026-11-28/README.md) records independent per-view decisions and correction rounds. Geometry corrections include supported character expressions, clean material boundaries, rounded tooth crowns, uncluttered openwork and recognizable seasonal motifs. Raised colored decorations can begin above the bed when their aggregate physical piece is continuously backed by another material; component tests check the joined piece as well as material non-overlap.
+
+Named route designs use explicit U.S./Interstate profiles, while the default legacy badge preserves historical geometry. Wi-Fi and route QR reservations include four quiet modules. Gallery inspection views rigidly turn original parts or move an intact lid beside its box; they do not alter printable exports. The LED-tree underside inset shows the actual recess and cable channel without a light included. Fused skeleton output remains a flat-back figure. These images and offline slices do not replace physical fit, joint motion, strength or QR scan samples.

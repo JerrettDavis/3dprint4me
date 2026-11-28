@@ -6,6 +6,12 @@ export default function build(p,{wasm}) {
   const t=o=>{temps.push(o);return o;};
   const circle=r=>t(CrossSection.circle(r,96));
   const square=(w,h)=>t(CrossSection.square([w,h],true));
+  const ellipse=(rx,ry,angle=0)=>t(t(t(CrossSection.circle(1,64)).scale([rx,ry])).rotate(angle));
+  const bar=(a,b,w)=>{
+    const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const section=t(roundedRect(CrossSection,length+w,w,w/2-.001));
+    return move(t(section.rotate(Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI)),(a[0]+b[0])/2,(a[1]+b[1])/2);
+  };
   const move=(o,x=0,y=0,z=0)=>t(o.translate([x,y,z]));
   const union2=items=>t(CrossSection.union(items));
   const union3=items=>t(Manifold.union(items));
@@ -40,14 +46,28 @@ export default function build(p,{wasm}) {
         if(p.center==='star')decor.push(t(star(CrossSection,r,5,0.5)));
         else if(p.center==='snowflake') {
           decor.push(circle(2));
+          // A true sixfold crystal shares one spoke with its bearing axle.
+          // Its complete backed branches stay inside the existing motion sphere.
+          const phase=axis==='x'?0:90,width=Math.max(2.2,r*.075),twig=Math.max(1.5,r*.06);
           for(let arm=0;arm<6;arm++) {
-            const bar=t(roundedRect(CrossSection,2.2,r*1.8,1.09));
-            decor.push(t(bar.rotate(arm*60)));
+            const angle=phase+arm*60;
+            decor.push(t(bar([0,0],[r,0],width).rotate(angle)));
+            for(const distance of [.43,.66])for(const side of [-1,1]) {
+              const start=[r*distance,0],end=[r*(distance+.15),side*r*.16];
+              decor.push(t(bar(start,end,twig).rotate(angle)));
+            }
           }
         }else {
-          decor.push(move(square(r*1.3,r*1.1),0,-r*0.12));
-          const outer=Math.max(2.1,r*0.23),inner=outer-1.6;
-          for(const side of [-1,1])decor.push(move(t(circle(outer).subtract(circle(inner))),side*outer*0.8,r*0.5));
+          // A squat parcel, projecting lid and generous bow loops distinguish
+          // a wrapped present from the former little bag/tag silhouette.
+          decor.push(move(t(roundedRect(CrossSection,r*1.4,r*1.4,Math.min(1.5,r*.09))),0,-r*.18));
+          decor.push(move(t(roundedRect(CrossSection,r*1.52,r*.16,Math.min(.8,r*.04))),0,r*.43));
+          for(const side of [-1,1]) {
+            const outside=ellipse(r*.31,r*.235,side*24);
+            const inside=move(ellipse(Math.max(.5,r*.31-1.7),Math.max(.5,r*.235-1.7),side*24),0,r*.015);
+            decor.push(move(t(outside.subtract(inside)),side*r*.22,r*.70));
+          }
+          decor.push(move(circle(Math.max(1.6,r*.12)),0,r*.53));
         }
         outline=t(union2([axle,...decor]).intersect(circle(r)));
         centerOutline=outline;
@@ -88,7 +108,8 @@ export default function build(p,{wasm}) {
       // protects the bearing and all neighboring rings through full turns.
       const r=m.centerRadius;
       const emblem=p.center==='star'?t(star(CrossSection,r*0.58,5,0.5)):
-        p.center==='snowflake'?circle(Math.max(1.2,r*0.18)):square(r*0.3,r*0.65);
+        p.center==='snowflake'?circle(Math.max(1.2,r*0.18)):
+          union2([move(square(r*.16,r*1.4),0,-r*.18),move(square(r*1.4,r*.15),0,-r*.15),move(square(r*1.48,r*.10),0,r*.43),move(circle(Math.max(1.6,r*.12)),0,r*.53)]);
       const face=t(emblem.intersect(centerOutline));
       const emboss=t(move(t(face.extrude(1.2)),0,0,m.depth-0.1).intersect(move(t(Manifold.sphere(r,96)),0,0,m.z)));
       if(!emboss.isEmpty())bodies[bodies.length-1]=union3([bodies.at(-1),emboss]);

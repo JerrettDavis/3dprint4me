@@ -70,6 +70,9 @@ function sledding({ disc, ellipse, stroke, contour, box }) {
       stroke([[-16, 1.1], [-19.2, 1.7]], 1.2),
       disc(16, 1, 1.2), disc(19.2, 2.7, 0.82), disc(20, -0.8, 0.85)
     ],
+    // The rider is seen in profile: the dark plate shows through a single eye
+    // and a small smile, both within the backed, light-colored face.
+    snowCut: [disc(-3.7, 14.2, 0.68), stroke([[-4.5, 12.4], [-3.7, 12.1], [-3.0, 12.35]], 0.65)],
     accent: [
       disc(-8.5, 20.6, 1.4), box(-5.6, 17.3, 8.8, 2.3, -15),
       contour([-9.7, 17.9], [[-10.2, 22.1, -3, 22.5, -1.2, 16.3]]),
@@ -141,8 +144,8 @@ function snowflakeLace({ stroke, poly, cut }) {
       rays.push(stroke([point(tip, -reach), point(start), point(tip, reach)], start === 11 ? 2 : 2.3));
     }
     const vertices = [[30, 0], [34, 4.5], [42, 0], [34, -4.5]];
-    const window = [[32.6, 0], [34.3, 1.55], [37.2, 0], [34.3, -1.55]];
-    rays.push(cut(poly(vertices.map(([d, s]) => point(d, s))), poly(window.map(([d, s]) => point(d, s)))));
+    // Solid ray ends meet the ring cleanly without tiny trapped windows.
+    rays.push(poly(vertices.map(([d, s]) => point(d, s))));
   }
   const hexagon = radius => poly(Array.from({ length: 6 }, (_, i) => {
     const angle = Math.PI / 6 + i * Math.PI / 3;
@@ -163,7 +166,7 @@ function woodland({ stroke, poly, starAt }, deer) {
   return [
     ...deer.accent,
     stroke([[-39, -7.5], [-30, -7], [-22, -9.1], [-14, -8.5], [-5, -10.8], [8, -9.3], [17, -7.7], [26, -9.5], [39, -7.3]], 3.3),
-    fir(-27, -8.5, 15.5, 32), fir(25, -9.7, 15, 27), fir(33, -9.2, 10, 20),
+    fir(-27, -8.5, 15.5, 32), fir(25, -9.7, 15, 27),
     stroke([[-30, 27], [-21.8, 25.6]], 1.9), starAt(-20, 25.3, 4.6),
     stroke([[30, 28], [23.9, 24.1]], 1.85), starAt(22.8, 23.2, 3.9)
   ];
@@ -310,14 +313,14 @@ export default async function build(p, { wasm, font }) {
       add("Ornament", p.plate_color, hang(circle), BASE);
       const scene = scenes[p.scene](helpers);
       const motif = motifFor(scene);
-      const snow = cut(union([
+      const snow = cut(cut(union([
         cut(disc(0, 0, 37), disc(0, 0, 35.55)),
         ...(p.scene === "sledding" ? [] : [stroke([[-25, -9.5], [-19, -8.1], [-13, -8.6], [-7, -9.3],
           [0, -8.9], [8, -8.2], [15, -8.5], [22, -9.55], [25, -9.2]], 1.45)]),
         ...flurry(helpers), disc(-22, 10.1, 0.9), disc(24, 1, 0.9),
         disc(13, 29, 0.85), disc(-20, 23, 0.8), disc(-28, 11.5, 0.8),
         ...scene.snow
-      ]), motif);
+      ]), union(scene.snowCut ?? [])), motif);
       add("Snow and border", p.snow_color, scaled(snow), RELIEF, BASE);
       add("Scene", p.accent_color, scaled(motif), RELIEF, BASE);
     }

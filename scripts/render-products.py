@@ -45,23 +45,10 @@ def material(color):
     bump.inputs['Strength'].default_value = .12
     bump.inputs['Distance'].default_value = .00008
     mat.node_tree.links.new(noise.outputs['Fac'], bump.inputs['Height'])
-    # World-space 0.2 mm print layers: surface normals only, never export geometry.
-    position = nodes.new('ShaderNodeNewGeometry')
-    separate = nodes.new('ShaderNodeSeparateXYZ')
-    frequency = nodes.new('ShaderNodeMath')
-    frequency.operation = 'MULTIPLY'
-    frequency.inputs[1].default_value = 2 * math.pi / .0002
-    wave = nodes.new('ShaderNodeMath')
-    wave.operation = 'SINE'
-    layers = nodes.new('ShaderNodeBump')
-    layers.inputs['Strength'].default_value = .18
-    layers.inputs['Distance'].default_value = .000012
-    mat.node_tree.links.new(position.outputs['Position'], separate.inputs[0])
-    mat.node_tree.links.new(separate.outputs['Z'], frequency.inputs[0])
-    mat.node_tree.links.new(frequency.outputs[0], wave.inputs[0])
-    mat.node_tree.links.new(wave.outputs[0], layers.inputs['Height'])
-    mat.node_tree.links.new(bump.outputs['Normal'], layers.inputs['Normal'])
-    mat.node_tree.links.new(layers.outputs['Normal'], shader.inputs['Normal'])
+    # Displayed assemblies can rotate individual printed parts. A world-space
+    # layer shader would invent unrelated stripes on those faces and inlays.
+    # Keep only restrained polymer grain; all geometric detail comes from mesh.
+    mat.node_tree.links.new(bump.outputs['Normal'], shader.inputs['Normal'])
     return mat
 
 
@@ -160,3 +147,26 @@ for recipe in RECIPES['renders']:
     scene.render.image_settings.file_format = 'PNG'
     scene.render.filepath = str(WORK / f'{recipe["id"]}.png')
     bpy.ops.render.render(write_still=True)
+    if recipe.get('inspection') == 'underside-inset':
+        # A second camera records the real underside without cutting the model
+        # or inventing an emitter. The published inset is explicitly labeled.
+        for obj in scene.objects:
+            if obj.type == 'MESH' and obj.name.startswith('Plane'):
+                obj.hide_render = True
+        target = Vector((center.x, center.y, low.z + .001))
+        camera.location = target + Vector((math.cos(az)*.55, math.sin(az)*.55, -.84)) * size * 3
+        aim(camera, target)
+        camera.data.ortho_scale = max(high.x-low.x, high.y-low.y) * 1.2
+        scene.world.node_tree.nodes['Background'].inputs[1].default_value = .65
+        inspection_light = bpy.data.lights.new('Underside inspection softbox', 'AREA')
+        inspection_light.energy = 3 * (size / .2) ** 2
+        inspection_light.shape = 'DISK'
+        inspection_light.size = size * 2
+        inspection_lamp = bpy.data.objects.new('Underside inspection softbox', inspection_light)
+        scene.collection.objects.link(inspection_lamp)
+        inspection_lamp.location = target + Vector((.4, -.5, -1.2)) * size
+        aim(inspection_lamp, target)
+        scene.render.resolution_x = 600
+        scene.render.resolution_y = 600
+        scene.render.filepath = str(WORK / f'{recipe["id"]}-inspection.png')
+        bpy.ops.render.render(write_still=True)

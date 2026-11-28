@@ -1,6 +1,6 @@
-import { ModelAnalysisError, resolveModelLimits } from "./mesh.js?v=2ae09e45f99a7243";
-import { parseStl } from "./stl.js?v=2ae09e45f99a7243";
-import { parseThreeMf } from "./three-mf.js?v=2ae09e45f99a7243";
+import { ModelAnalysisError, resolveModelLimits } from "./mesh.js?v=6c2b187e9f41a781";
+import { parseStl } from "./stl.js?v=6c2b187e9f41a781";
+import { parseThreeMf } from "./three-mf.js?v=6c2b187e9f41a781";
 
 export const GEOMETRY_ANALYZER = Object.freeze({ engine: "3dprint4me-geometry", version: "1.0.0" });
 

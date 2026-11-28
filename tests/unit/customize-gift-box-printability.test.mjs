@@ -42,12 +42,15 @@ test('the gift-box rim grows on a self-supporting shoulder without filling the c
     const overrides=maximum?{inner_width_mm:shape==='present'?100:shape==='evergreen'?80:70,inner_length_mm:130,inner_height_mm:50,wall_mm:1.6}:{inner_width_mm:40,inner_length_mm:60,inner_height_mm:15,wall_mm:3.2};
     const checked=validateParams(definition,{shape,...overrides});assert.ok(checked.ok,checked.errors.join('; '));
     const p=checked.value,result=await build(p,{wasm});
-    const body=wasm.Manifold.union(result.solids.filter(s=>['Box body','Box wrapping bands'].includes(s.name)).map(s=>s.solid));
+    const body=wasm.Manifold.union(result.solids.filter(s=>s.name.startsWith('Box')).map(s=>s.solid));
     try {
       assertSelfSupporting(wasm,body,`${shape} rim`);
       assert.equal(body.boundingBox().max[2],p.inner_height_mm+2,'the shoulder must not alter the mating height');
-      const regions=result.solids.filter(s=>['Box body','Box wrapping bands'].includes(s.name)),interference=regions[0].solid.intersect(regions[1].solid);
-      try{assert.ok(Math.abs(interference.volume())<1e-5,'wrapping and body colors must remain disjoint');}finally{interference.delete();}
+      const regions=result.solids.filter(s=>s.name.startsWith('Box'));
+      for(let i=0;i<regions.length;i++)for(let j=i+1;j<regions.length;j++){
+        const interference=regions[i].solid.intersect(regions[j].solid);
+        try{assert.ok(Math.abs(interference.volume())<1e-5,'box material regions must remain disjoint');}finally{interference.delete();}
+      }
       const raw=wasm.Manifold.cube([p.inner_width_mm-.02,p.inner_length_mm-.02,p.inner_height_mm-.02],true),envelope=raw.translate([0,0,2+p.inner_height_mm/2]),overlap=body.intersect(envelope);
       try{assert.ok(Math.abs(overlap.volume())<1e-5,'the supporting shoulder must remain outside the promised storage volume');}
       finally{[raw,envelope,overlap].forEach(s=>s.delete());}

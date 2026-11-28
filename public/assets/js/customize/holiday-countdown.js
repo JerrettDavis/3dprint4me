@@ -1,4 +1,8 @@
 const rect=(x,y,w,h)=>[[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]];
+const roundedBoard=(w,h,r)=>Array.from({length:4},(_,corner)=>{
+  const angle=corner*Math.PI/2,cx=(corner===0||corner===3?1:-1)*(w/2-r),cy=(corner<2?1:-1)*(h/2-r);
+  return Array.from({length:13},(_,i)=>[cx+r*Math.cos(angle+i*Math.PI/24),h/2+cy+r*Math.sin(angle+i*Math.PI/24)]);
+}).flat();
 export function countdownLayout(p) {
   const size=p.tile_size_mm,gap=p.slot_clearance_mm,rail=1.6,days=Number(p.days);
   const pitchX=size+gap+4,pitchY=size+gap+7;
@@ -14,7 +18,7 @@ export function countdownLayout(p) {
     for(const [row,count]of rowCounts.entries())outline.push(rect(0,30+row*pitchY,rowWidth(count),pitchY+2));
     const topWidth=rowWidth(rowCounts.at(-1));
     outline.push([[-topWidth/2,topY],[topWidth/2,topY],[0,topY+size/2+16]]);
-  }else outline=[rect(0,(topY+size/2+6)/2,p.width_mm,topY+size/2+6)];
+  }else outline=[roundedBoard(p.width_mm,topY+size/2+6,4)];
   // The rounded crown remains part of the board's planar print footprint.
   const crestY=topY+size/2+(p.style==='tree'?11:11.5),crestRadius=p.style==='tree'?5:6;
   outline.push(Array.from({length:48},(_,i)=>[crestRadius*Math.cos(2*Math.PI*i/48),crestY+crestRadius*Math.sin(2*Math.PI*i/48)]));
@@ -59,6 +63,6 @@ export function countdownLayout(p) {
     free=next.filter((a,i)=>!next.some((b,j)=>i!==j&&a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h&&(a.x!==b.x||a.y!==b.y||a.w!==b.w||a.h!==b.h||j<i)));
   }
   return {parts,slots,outline,requiredWidth,fits,thickness,floor,tileThickness,markerThickness,slotRoof,rail,crestY,
-    slotSize:size+gap,releaseLift:1.2,pocketHeadroom:1.5,clipCapture:1,
+    mantelHeight:topY+size/2+6,slotSize:size+gap,releaseLift:1.2,pocketHeadroom:1.5,clipCapture:1,
     tileZ:floor+gap/3,markerZ:floor+tileThickness+2*gap/3};
 }

@@ -12,7 +12,7 @@ import { wifiPayload } from "../../../public/assets/js/customize/wifi.js";
 
 export const FORMAT = Object.freeze({ placard: [90, 120], keychain: [45, 60], card: [85.6, 54] });
 const EDGE = 3;              // minimum distance from the code to the tag edge (mm)
-const QUIET = 2;             // modules of base color kept clear around the code
+const QUIET = 4;             // modules of base color kept clear around the code
 const QUIET_PAD = 1;         // plus this much (mm), so the quiet zone never ends exactly at the tag edge
 const LOOP_R = 6, HOLE_R = 2.75, LOOP_OVERLAP = 3;   // 12 mm boss, 5.5 mm hole, 3 mm into the body
 const BAND = 15;             // placard text band height
@@ -177,7 +177,7 @@ export default async function build(p, { wasm, font = null, fonts = {} } = {}) {
     }
 
     // QR: size the margin square first. A border pulls the usable area in from the tag edge.
-    // Around the code it keeps max(EDGE, 2 modules + QUIET_PAD), so s + 2·max(EDGE, 2s/n + pad) <= L.
+    // Around the code it keeps max(EDGE, 4 modules + QUIET_PAD), so s + 2·max(EDGE, 4s/n + pad) <= L.
     // With a frame the code, its quiet zone, the gap and the frame must all fit: the frame's outer
     // edge keeps EDGE from the (pulled-in) area.
     const payload = wifiPayload({ ssid: p.ssid, password: p.password, security: p.security, hidden: p.hidden });

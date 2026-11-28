@@ -10,6 +10,7 @@ import { loadFont } from '../customizer/framework/fonts.js';
 import { productRenderInputHash } from './product-render-inputs.mjs';
 import { PRODUCTS } from '../public/assets/js/catalogue/products.js';
 import { catalogueRenderRecipes } from './catalogue-render-recipes.mjs';
+import { productRenderPose } from './product-render-poses.mjs';
 
 const root = new URL('../', import.meta.url);
 const recipes = JSON.parse(await readFile(new URL('product-render-recipes.json', import.meta.url)));
@@ -36,6 +37,6 @@ for (const recipe of recipes.renders) {
   const model = await buildPresentationModel({ ...generator, build }, checked.value, { wasm, font });
   // No parameters or model metadata are serialized, only colored triangles.
   const output = new URL(`.private/product-renders/${recipe.id}.json`, root);
-  await writeFile(output, JSON.stringify({ recipe, parts: model.parts }));
+  await writeFile(output, JSON.stringify({ recipe, parts: productRenderPose(model.parts,recipe.pose) }));
   console.log(`${recipe.id}: ${model.parts.length} parts → ${fileURLToPath(output)}`);
 }

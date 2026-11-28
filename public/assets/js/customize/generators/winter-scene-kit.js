@@ -1,6 +1,6 @@
-import {sceneKitLayout} from '../winter-scene-kit.js?v=2ae09e45f99a7243';
-import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=2ae09e45f99a7243';
-import {PRODUCT_MEDIA} from '../product-media.js?v=2ae09e45f99a7243';
+import {sceneKitLayout} from '../winter-scene-kit.js?v=6c2b187e9f41a781';
+import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=6c2b187e9f41a781';
+import {PRODUCT_MEDIA} from '../product-media.js?v=6c2b187e9f41a781';
 const option=(value,label)=>({value,label});
 const writing=p=>p.model_kind!=='fit'&&Boolean(p.name?.trim());
 export default {
@@ -22,7 +22,7 @@ export default {
     main_color:{type:'color',label:'Main pieces',default:'#9b5e3c',group:'colors',section:'colors'},
     detail_color:{type:'color',label:'Trees and wrapped gifts',default:'#245744',group:'colors',section:'colors'},
     snow_color:{type:'color',label:'Snow and roofs',default:'#f4f0e6',group:'colors',section:'colors'},
-    accent_color:{type:'color',label:'Sleigh basket',default:'#a72e3b',group:'colors',section:'colors',visibleWhen:p=>p.scene==='reindeer-sleigh'&&p.model_kind!=='fit'},
+    accent_color:{type:'color',label:'Sleigh and candy',default:'#a72e3b',group:'colors',section:'colors',visibleWhen:p=>['reindeer-sleigh','gingerbread-house'].includes(p.scene)&&p.model_kind!=='fit'},
     sign_color:{type:'color',label:'Sign writing',default:'#fff4da',group:'colors',section:'colors',visibleWhen:writing}
   },
   rules(p){

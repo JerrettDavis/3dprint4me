@@ -137,7 +137,11 @@ export default async function build(p, ctx) {
         for (const [name, cs, c] of [["Face", parts.main, p.face_color], ["Cheeks", parts.accent, p.cheek_color]]) {
           if (!cs) continue;
           const inlay = region(cs);
-          shell = t(shell.subtract(inlay));
+          // Extend the pocket cutter through the exterior instead of subtracting only
+// the clipped inlay. Shared outer triangles otherwise survive as coincident
+// orange sheets on the face and obscure the colored surface in previews.
+const pocket = t(prism(cs).subtract(skin));
+shell = t(shell.subtract(pocket));
           if (faceStyle === "inlay" && !glueIn) faceSolids.push({ name, solid: inlay, color: color(c) });
           if (glueIn) {
             const small = t(cs.offset(-PIECE_GAP, "Round", 2, 24));

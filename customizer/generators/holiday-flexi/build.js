@@ -6,6 +6,7 @@ export default function build(p,{wasm}) {
   const {Manifold,CrossSection}=wasm,l=flexiLayout(p),temps=[],solids=[];
   const t=o=>{if(!temps.includes(o))temps.push(o);return o;},s={wasm,t},L=p.length_mm,k=L/100;
   const ellipse=(x,y,rx,ry)=>t(t(t(CrossSection.circle(1,64)).scale([rx,ry])).translate([x,y]));
+  const rect=(x,y,w,h)=>t(t(CrossSection.square([w,h],true)).translate([x,y]));
   const beam=(a,b,w)=>capsule(s,a,b,w);
   const union2=items=>t(CrossSection.union(items));
   const union3=items=>t(Manifold.union(items));
@@ -22,13 +23,13 @@ export default function build(p,{wasm}) {
     const joints=l.joints.map(j=>jointPair(s,l.jointOptions,j.a,[1,0]));
     for(const [i,seg]of l.segments.entries()) {
       const cx=(seg.start+seg.end)/2,last=i===l.segments.length-1,f=i/(l.segments.length-1);
-      const structural=[],face=[],accent=[],trim=[],nose=[],raised=[];
+      const structural=[],face=[],accent=[],trim=[],nose=[],raised=[],reservedJoints=[];
       if(l.coupon)structural.push(prism(ellipse(cx,0,l.coreWidth/2,5),l.depth));
       else {
         const snow=p.character==='snowman',cookie=p.character==='gingerbread';
         const breadth=snow?L*(.18-.065*f):cookie?L*(.135-.025*f):L*(.135-.015*Math.sin(f*Math.PI));
         const start=l.segments[0].start,finish=l.segments.at(-1).end;
-        const torsoStart=cookie?Math.max(start,Math.min(L*.14,l.segments[0].end-2*k)):start;
+        const torsoStart=start;
         const left=i===0?start:l.joints[i-1].a[0]+l.centerRadius/2+p.clearance_mm/2;
         const right=last?finish:l.joints[i].a[0]+l.centerRadius/2-p.clearance_mm/2;
         // Fan the shell seams open beyond the joint center, retaining useful
@@ -36,11 +37,19 @@ export default function build(p,{wasm}) {
         // pair of nearly touching rigid walls.
         const ml=i>0?50*k*.075:0,mr=!last?50*k*.075:0;
         const cell=prism(t(CrossSection.ofPolygons([[left+ml,-50*k],[right-mr,-50*k],[right,0],[right-mr,50*k],[left+ml,50*k],[left,0]])),30*k);
-        let torso=t((snow?dome((left+right)/2,0,(right-left)/2,breadth,8.8*k)
-          :dome((torsoStart+finish)/2,0,(finish-torsoStart)/2,L*(cookie?.145:.135),cookie?6.5*k:8*k,{power:cookie?2.7:2,surface:(u,v)=>.6*k*Math.exp(-v*v*3)*Math.cos(u*3)})).intersect(cell));
+        const snowBreadth=Math.min(breadth,(right-left)*(i===0?.52:.40));
+        const torsoShape=snow?dome((left+right)/2,0,(right-left)/2,snowBreadth,8.8*k):cookie
+          ?dome((torsoStart+finish)/2,0,(finish-torsoStart)/2,L*.145,6.5*k,{power:2.7,surface:(u,v)=>.6*k*Math.exp(-v*v*3)*Math.cos(u*3)})
+          :union3([dome((start+finish)/2,0,(finish-start)/2,L*.108,7.4*k),dome(start+(finish-start)*.22,0,(finish-start)*.22,L*.148,8.2*k),dome(start+(finish-start)*.78,0,(finish-start)*.22,L*.145,8.8*k)]);
+        let torso=t(torsoShape.intersect(cell));
+        // Lift the central cookie pelvis above its two feet. The flat notch
+        // removes a third low toe while retaining broad upper thigh overlaps.
+        const pelvisFront=cookie&&i===0?Math.max(start,Math.min(L*.075,seg.end-2*k)):null;
+        const pelvisClip=pelvisFront!==null?prism(rect((pelvisFront+L)/2,0,L-pelvisFront,L),30*k):null;
+        if(pelvisClip)torso=t(torso.intersect(pelvisClip));
         // Preserve the exact joint's moving partner, expanded by the selected
         // gap. This lets full haunch/chest shells surround the mechanism.
-        const exclusions=[];
+        const exclusions=reservedJoints;
         const reserved=(j,angle,offset)=>t(t(t(jointLink(s,l.jointOptions,angle,p.clearance_mm+.03)).rotate([0,0,-90])).translate([j.a[0]+offset,0,0]));
         if(i>0)exclusions.push(reserved(l.joints[i-1],45,0));
         if(!last)exclusions.push(reserved(l.joints[i],-45,l.centerRadius));
@@ -50,7 +59,8 @@ export default function build(p,{wasm}) {
           // A full rounded pelvis joins both thighs to the lower torso.
           // Its root overlaps the shortened cookie body by several mm even
           // when a long model has a small or intermediate section count.
-          let hips=t(dome(torsoStart+2*k,0,5.5*k,7.5*k,6*k).intersect(cell));
+          let hips=t(dome(cx,0,Math.min(l.coreWidth*.49,7*k),10*k,6*k).intersect(cell));
+          hips=t(hips.intersect(pelvisClip));
           if(exclusions.length)hips=t(hips.subtract(union3(exclusions)));
           structural.push(hips);
         }
@@ -59,39 +69,52 @@ export default function build(p,{wasm}) {
         // and broad feet. All roots live inside their segment's core envelope.
         if(cookie&&(i===0||last))for(const side of [-1,1]) {
           const footX=L*.05;
-          const end=i===0?[footX,side*L*.125]:[cx-L*.075,side*L*.235];
+          const end=i===0?[footX,side*L*.105]:[cx-L*.055,side*L*.21];
           const start=i===0?[cx+Math.min(3*k,l.coreWidth*.15),side*L*.025]:[cx,side*L*.07];
           structural.push(limb(start,end,Math.min(l.coreWidth*.8,9*k),6.2*k));
           structural.push(dome(...end,i===0?5*k:5.5*k,5.2*k,5.5*k,{power:2.5,angle:i===0?0:side*35}));
-          trim.push(ellipse(end[0]+(i===0?2.2:2.5)*k,end[1]-side*2.4*k,1.3*k,4*k));
+          const dx=start[0]-end[0],dy=start[1]-end[1],distance=Math.hypot(dx,dy),cuff=[end[0]+dx*.24,end[1]+dy*.24],half=4.5*k;
+          trim.push(i===0?rect(footX+2*k,end[1],1.5*k,8.6*k):beam([cuff[0]-dy/distance*half,cuff[1]+dx/distance*half],[cuff[0]+dy/distance*half,cuff[1]-dx/distance*half],1.4*k));
         }
         if(!snow&&!cookie&&(i===0||last))for(const side of [-1,1]) {
           const legX=cx+(i===0?-1:1)*Math.min(1.5*k,l.coreWidth*.1),endY=side*L*(cookie?.205:.205);
-          structural.push(limb([cx,side*breadth*.35],[legX,endY],Math.min(l.coreWidth*.65,cookie?8*k:6.5*k),cookie?5.4*k:5.8*k));
+          const knee=[cx+(i===0?1:-1)*Math.min(k,l.coreWidth*.07),side*L*.145];
+          structural.push(limb([cx,side*breadth*.35],knee,Math.min(l.coreWidth*.65,6.5*k),5.8*k),limb(knee,[legX,endY],Math.min(l.coreWidth*.60,5.8*k),5.2*k));
           structural.push(dome(legX,endY,Math.min(l.coreWidth*.46,(cookie?6:4.8)*k),(cookie?5:4.5)*k,4.5*k,{power:2.7}));
-          const cuffY=endY-side*(cookie?3.5:0)*k;
-          (cookie?trim:face).push(ellipse(legX,cuffY,Math.min(l.coreWidth*.4,(cookie?4.5:4.1)*k),cookie?1.2*k:3*k));
+          face.push(rect(legX,endY+side*2.5*k,Math.min(l.coreWidth*.94,9.9*k),5.1*k));
         }
         if(snow&&i===Math.floor((l.segments.length-1)/2))for(const side of [-1,1]) {
-          const root=[cx,side*breadth*.6],tip=[cx,side*L*.225];
+          const root=[cx,side*snowBreadth*.75],tip=[cx,side*L*.25];
           structural.push(limb(root,tip,3.8*k,3.4*k));
-          for(const dx of [-1,1])structural.push(limb([cx,side*L*.175],[cx+dx*Math.min(3*k,l.coreWidth*.25),side*L*.215],2.8*k,2.7*k));
-          face.push(ellipse(cx,side*L*.18,1.7*k,5*k));
+          face.push(beam(root,tip,3.9*k));
+          for(const dx of [-1,1]) {
+            const branch=[cx+dx*Math.min(3.6*k,l.coreWidth*.25),side*L*.225];
+            structural.push(limb([cx,side*L*.185],branch,2.8*k,2.7*k));
+            face.push(beam([cx,side*L*.185],branch,2.9*k));
+          }
         }
         if(i===0&&!snow&&!cookie) {
           structural.push(dome(cx,-L*.105,Math.min(l.coreWidth*.42,4*k),6*k,4.8*k,{angle:-18}));
-          trim.push(ellipse(cx,-L*.12,2*k,3.7*k));
+        }
+        if(!snow&&!cookie&&i>0) {
+          // One long belly and a neck-connected bib, rather than a button on
+          // every cell. The rump remains brown. Clip color to sculpture below
+          // so the cream cannot thicken the captured mechanical joint roots.
+          const low=left+ml+2*k,high=right-mr-1.5*k;
+          if(last)trim.push(t(union2([ellipse(L*.60,0,L*.085,L*.09),rect(L*.66,0,L*.10,L*.12)]).intersect(rect((low+L)/2,0,L-low,L))));
+          else trim.push(ellipse((low+high)/2,0,(high-low)/2,Math.min(L*.072,(high-low)/4)));
         }
         // Raised cookie piping / coal buttons follow the curved upper skin.
         if(!last) {
           if(cookie) {
             for(const side of [-1,1])trim.push(beam([Math.max(seg.start+1,torsoStart),side*L*.085],[seg.end-1,side*L*.085],1.3*k));
-            accent.push(ellipse(cx,0,1.8*k,1.8*k));
+            if(i>0)accent.push(ellipse(cx,0,1.8*k,1.8*k));
           }else if(snow)for(const y of [-3,3])face.push(ellipse(cx,y*k,1.5*k,1.5*k));
         }
         if(last) {
           const headStart=snow?left+1.5*k:L*.7;
-          const hx=snow?(L+headStart)/2:L*(cookie?.85:.81),hy=0,rx=snow?(L-headStart)/2:L*(cookie?.15:.13);
+          const headEnd=snow?L*.91:L;
+          const hx=snow?(headEnd+headStart)/2:L*(cookie?.85:.81),hy=0,rx=snow?(headEnd-headStart)/2:L*(cookie?.15:.13);
           const ry=snow?Math.min(L*.145,rx*.9):L*(cookie?.155:.118);
           let neck=limb([snow?seg.start+1:seg.end-1,0],[hx-3*k,0],snow?12*k:cookie?10*k:11*k,snow?7*k:6*k);
           if(snow) {neck=t(neck.intersect(cell));if(exclusions.length)neck=t(neck.subtract(union3(exclusions)));}
@@ -113,17 +136,30 @@ export default function build(p,{wasm}) {
             trim.push(ellipse(hx+rx*.23,ey+side*.45*k,(snow||cookie?.65:.42)*k,(snow||cookie?.65:.42)*k));
           }
           // Curved smile, not a rectangular mouth stripe.
-          const smile=[];
-          for(let j=0;j<14;j++) {
-            const v=-.52+j/13*1.04,y=v*ry;
-            smile.push(ellipse(hx-rx*(.52-.3*(v/.52)**2),y,.65*k,.75*k));
+          if(snow||cookie) {
+            const smile=[];
+            for(let j=0;j<14;j++) {
+              const v=-.52+j/13*1.04,y=v*ry;
+              smile.push(ellipse(hx-rx*(.52-.3*(v/.52)**2),y,.65*k,.75*k));
+            }
+            face.push(union2(smile));
+          }else {
+            // Stroke one smooth U with offset edges and two round endcaps.
+            // A narrow continuous strip reads as a smile rather than beads.
+            const half=2.7*k,drop=1.6*k,r=.4*k,base=hx-rx*.75,outer=[],inner=[];
+            for(let j=0;j<=32;j++) {
+              const y=-half+2*half*j/32,x=base+drop*(y/half)**2;
+              const slope=2*drop*y/(half*half),norm=Math.hypot(1,slope),dx=r/norm,dy=-r*slope/norm;
+              outer.push([x+dx,y+dy]);inner.push([x-dx,y-dy]);
+            }
+            const strip=t(CrossSection.ofPolygons([...outer,...inner.reverse()]));
+            face.push(union2([strip,ellipse(base+drop,-half,r,r),ellipse(base+drop,half,r,r)]));
           }
-          if(snow||cookie)face.push(union2(smile));
           if(!snow&&!cookie) {
             // A separate pear-shaped muzzle gives the face a real profile.
             structural.push(dome(hx-rx*.46,0,rx*.54,ry*.56,11.2*k,{power:1.6}));
             trim.push(ellipse(hx-rx*.46,0,rx*.54,ry*.56));
-            raised.push({kind:'nose',solid:dome(hx-rx*.59,0,3.0*k,3.3*k,16*k,{power:2.2})});
+            raised.push({kind:'nose',solid:dome(hx-rx*.44,0,3.0*k,3.3*k,16*k,{power:2.2})});
             for(const side of [-1,1]) {
               const ear=[L*.835,side*L*.155];
               structural.push(dome(...ear,7.4*k,3.7*k,4.7*k,{power:1.35,angle:side*50}));
@@ -138,13 +174,13 @@ export default function build(p,{wasm}) {
               structural.push(dome(L-1.5*k,side*L*.170,1.5*k,1.5*k,2.8*k));
               trim.push(ellipse(L-1.5*k,side*L*.170,1.5*k,1.5*k));
             }
-            raised.push({kind:'accent',solid:dome(L*.69,0,2.6*k,9.4*k,7.2*k)});
+            raised.push({kind:'accent',solid:dome(L*.68,0,2.1*k,9.4*k,7.2*k)});
             accent.push(ellipse(L*.70,-L*.065,2.5*k,5.3*k));
           }else if(snow) {
             // Rounded brim and crown keep the complete hat flat on its back.
-            structural.push(dome(L*.96,0,3.3*k,14*k,4.5*k,{power:3}),dome(L*.973,0,2.7*k,9*k,5.3*k,{power:4}));
-            face.push(ellipse(L*.966,0,3.4*k,13.7*k));
-            accent.push(ellipse(L*.96,0,1*k,9*k));
+            structural.push(dome(L*.915,0,2.5*k,15*k,4.8*k,{power:3}),dome(L*.9575,0,4.25*k,10*k,5.7*k,{power:4}));
+            face.push(rect(L*.96,0,L*.10,30*k),ellipse(L*.915,0,2.55*k,15.1*k));
+            accent.push(rect(L*.93,0,1.5*k,20*k));
             const carrot=dome(hx-rx*.26,0,rx*.3,2.4*k,11.2*k,{power:1.5});
             raised.push({kind:'nose',solid:carrot});
             const scarfX=hx-rx*.85;
@@ -152,6 +188,7 @@ export default function build(p,{wasm}) {
             structural.push(limb([scarfX+1*k,-3*k],[scarfX+2*k,-13*k],5*k,4*k));
             accent.push(ellipse(scarfX+2*k,-9*k,2.3*k,5*k));
           }else {
+            accent.push(ellipse(cx,0,1.8*k,1.8*k));
             trim.push(t(ellipse(hx,0,rx*.87,ry*.87).subtract(ellipse(hx,0,rx*.87-1.3*k,ry*.87-1.3*k))));
             raised.push({kind:'accent',solid:dome(L*.69,0,2.7*k,5.8*k,6.9*k,{power:2.8})});
           }
@@ -167,6 +204,7 @@ export default function build(p,{wasm}) {
           }
         }
       }
+      const decorativeSkin=!l.coupon&&p.character==='reindeer'?union3(structural):null;
       if(i>0) {
         structural.push(joints[i-1].distal);
         const b=l.joints[i-1].a[0]+l.centerRadius;
@@ -194,8 +232,12 @@ export default function build(p,{wasm}) {
       }
       const colors=[['face',p.face_color,face,1.14],['details icing',p.trim_color||'#f6dfb1',trim,1.10],['details',p.accent_color,accent,1.12]];
       for(const [name,color,shapes,lift]of colors)if(shapes.length) {
-        const template=t(plain.scale([1,1,lift]));
-        partition(name,color,t(prism(union2(shapes),20*k).intersect(template)));
+        const template=t((name==='details icing'&&decorativeSkin?decorativeSkin:plain).scale([1,1,lift]));
+        let detail=t(prism(union2(shapes),20*k).intersect(template));
+        // Lifting a shell also lifts its cutout roof. Reapply the original
+        // unscaled keep-out so the bib cannot intrude into a captured loop.
+        if(name==='details icing'&&decorativeSkin&&reservedJoints.length)detail=t(detail.subtract(union3(reservedJoints)));
+        partition(name,color,detail);
       }
       add(`Segment ${i+1} body`,p.body_color,body);
     }

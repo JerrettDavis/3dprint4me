@@ -12,6 +12,9 @@ export function catalogueRenderRecipes(products, { camera: preset = 'standard' }
   return products.map(p => validateProduct(p)).filter(p => p.status === 'published').flatMap(p => p.images.map((image, index) => ({
     id: `catalogue-${p.id}-r${p.revision}${index ? '-detail' : ''}`, generator: p.generatorId, params: p.params,
     elevation: preset === 'front' ? (index ? 35 : 10) : preset === 'overhead' ? (index ? 55 : 80) : Math.min(80, (camera[p.generatorId] ?? 35) + (index ? 25 : 0)), azimuth: index ? -90 : -65,
+    ...(index && (p.generatorId==='route-shield'||(p.generatorId==='gridfinity-base'&&p.params.style==='magnetic'))?{pose:'back'}:{}),
+    ...(index&&p.generatorId==='display-sign'&&p.params.output!=='sign'&&p.params.holder_card?{elevation:65,azimuth:-60}:{}),
+    ...(p.generatorId==='display-sign'&&p.params.output==='sign'?{elevation:index?80:55}:{}),
     output: image.src.replace('/assets/images/products/', '').split('?')[0],
     configurationSha256: createHash('sha256').update(JSON.stringify({ generatorId: p.generatorId, generatorVersion: p.generatorVersion, params: p.params,
       ...(preset !== 'standard' ? { renderCamera: preset } : {}) })).digest('hex'),

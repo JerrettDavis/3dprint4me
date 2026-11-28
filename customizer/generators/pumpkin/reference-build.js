@@ -17,7 +17,13 @@ export default function buildReference(p, ctx) {
       const bb = assembled.boundingBox();
       const mask = t(buildTopper(ctx.wasm,p.topper,{clearance:p.hat_clearance_mm,crownDiameter:p.cap_crown_mm,trim:true}));
       const trim = t(assembled.intersect(mask));
-      const main = t(assembled.subtract(mask));
+      let main = t(assembled.subtract(mask));
+      if (p.topper === 'witch') {
+        // Coincident trim boundaries can leave zero-volume sheets after the split.
+        // They are not printable material and create artifacts in previews.
+        const pieces = main.decompose().map(t);
+        main = t(ctx.wasm.Manifold.union(pieces.filter(piece => Math.abs(piece.volume()) > 1e-8)));
+      }
       const delta = ctx.presentation ? [0,0,0] : [p.export_parts === 'hat' ? 0 : 32 - bb.min[0], 0, -bb.min[2]];
       solids.push({ name: `Hat · ${p.topper}`, solid: main.translate(delta), color: p.hat_color });
       if (!trim.isEmpty()) solids.push({ name: `Hat trim · ${p.topper}`, solid: trim.translate(delta), color: p.hat_trim_color });

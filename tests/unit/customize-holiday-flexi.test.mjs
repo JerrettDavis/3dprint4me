@@ -85,9 +85,10 @@ test('flexi characters contain separate captured segments with selected clearanc
       for(let i=1;i<=3;i++) {
         const solid=wasm.Manifold.union(result.solids.filter(p=>p.name.startsWith(`Segment ${i} `)).map(p=>p.solid));groups.push(solid);
         const components=solid.decompose();try{
-          // Recombining disjoint conformal colors can create numerical sheets
-          // on shared triangles. They have no printable material volume.
-          assert.equal(components.filter(s=>Math.abs(s.volume())>1e-6).length,1,`${character} segment ${i}`);
+          // Signed negative components are voids, not detached physical parts.
+          // Bound numerical reunion cavities separately so real voids still fail.
+          assert.equal(components.filter(s=>s.volume()>1e-6).length,1,`${character} segment ${i}`);
+          assert.ok(components.reduce((sum,s)=>sum+Math.max(0,-s.volume()),0)<=1e-4,`${character} segment ${i}: unexpected enclosed cavity`);
         }finally{components.forEach(s=>s.delete());}
       }
       const minX=Math.min(...groups.map(s=>s.boundingBox().min[0])),maxX=Math.max(...groups.map(s=>s.boundingBox().max[0]));

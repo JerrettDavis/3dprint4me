@@ -6,7 +6,7 @@
       35
     ],
     "configurationSha256": null,
-    "imageSha256": "eb33eb8109f3f8857e90ef9508a13fb392840fa6c08695a78a225415e1e64da1"
+    "imageSha256": "13b846a6a11cd7aa3f59e381888bea03f00a99747141aac6804518aaf088e7d9"
   },
   "holiday-gift-box-evergreen": {
     "dimensionsMm": [
@@ -15,25 +15,25 @@
       35
     ],
     "configurationSha256": null,
-    "imageSha256": "f4676eb18d91e728b72612e2a73dd63fe0135c42c0e4db7c5427e469bf8a054f"
+    "imageSha256": "4ac125abad8b3f05b001fe47af2ad5ede46951f0810be077b02f09d0a703b30d"
   },
   "holiday-gift-box-stocking": {
     "dimensionsMm": [
-      93.348,
-      95.848,
+      97.898,
+      97.4,
       35
     ],
     "configurationSha256": null,
-    "imageSha256": "556608549cb3acc7fde2977505b6b99ffcfe07edf63d3e04ce2e39e2f80e7a9c"
+    "imageSha256": "2ae8daf9fcd58a29920e82b4a8f0bd39402dec82fa36fe205e3d6a027844f617"
   },
   "holiday-gift-box-gift-card": {
     "dimensionsMm": [
-      70.6,
+      149.6,
       95.6,
-      35
+      27
     ],
     "configurationSha256": null,
-    "imageSha256": "a76d5efe25cdf0481998cff44668b06b6af36b476796ac3cfb03da90a640cdcc"
+    "imageSha256": "ff843078a9d2a259a0aa9422b51eb8393e36ea70f9c5f7c1250b8db16024fabe"
   },
   "holiday-gift-box-fit-sample": {
     "dimensionsMm": [
@@ -42,16 +42,16 @@
       10
     ],
     "configurationSha256": null,
-    "imageSha256": "e4ebd697a7bb9314968ecc050983678227f0802be0f86b8e7aa82bc72f81b17f"
+    "imageSha256": "b66891ffd8afdb3cb7e4faaba3387378cf0355ba6df0a33ef2fde01378f7ad67"
   },
   "winter-scene-kit": {
     "dimensionsMm": [
       140,
       50.4,
-      85.602
+      85.979
     ],
     "configurationSha256": null,
-    "imageSha256": "c5e6beba27df90fb481555d2c4fe03d07c7432869b6e9db2570588c4c3936e6f"
+    "imageSha256": "3e012388e4c5bf20c0d2e8a8b420f94e7c5e701648f978bcbd8cc77a1b1a68ad"
   },
   "winter-scene-kit-gingerbread-house": {
     "dimensionsMm": [
@@ -60,7 +60,7 @@
       76.432
     ],
     "configurationSha256": null,
-    "imageSha256": "8c0eb3945004ad5ba6edf45d1f4f1162f650e1e34797fa8e7878538c129acf9f"
+    "imageSha256": "7402db2d6f73763ef9639a07f8681b37e6c7295465d0037bfb4d5e64bd30119d"
   },
   "winter-scene-kit-winter-village": {
     "dimensionsMm": [
@@ -69,7 +69,7 @@
       53.6
     ],
     "configurationSha256": null,
-    "imageSha256": "72f71885275fdffbff7b714dae0e6a12663d89e7c19bb90330a75a94eabfbc87"
+    "imageSha256": "df9129fa8e9fec93ff14f1e11e70bba01ab8d9133c5511668d7d8bbc186e2f18"
   },
   "winter-scene-kit-fit-sample": {
     "dimensionsMm": [
@@ -78,7 +78,7 @@
       16.4
     ],
     "configurationSha256": null,
-    "imageSha256": "196293523a0d936ad7a7ed2b6d87701a3467a23ac95e522df768a0804ccf3d35"
+    "imageSha256": "020f2bf4fd01863d7cc7b15117cfcc75133aecca81bef22d867cd30631f04773"
   },
   "christmas-tree": {
     "dimensionsMm": [
@@ -87,7 +87,7 @@
       120
     ],
     "configurationSha256": null,
-    "imageSha256": "65a7e221ccadab2136184534a69eca66357a1526edfe21362e19285ed64266d4"
+    "imageSha256": "e89c472d27f622b96d8ad2e2c65f7aba7cbb0d2e3c5c329b1ccc01adc339d22e"
   },
   "christmas-tree-spiral": {
     "dimensionsMm": [
@@ -96,7 +96,7 @@
       120
     ],
     "configurationSha256": null,
-    "imageSha256": "1b3f9776a50f7c9c20a01da4a9a290b932875986f62c1d5bbf5ce506cecd5cf0"
+    "imageSha256": "b7372aee06cbeea6d23034bc5216e0ef6756874325d256cb7601a85b78b67c2e"
   },
   "christmas-tree-ribbed": {
     "dimensionsMm": [
@@ -105,7 +105,7 @@
       120
     ],
     "configurationSha256": null,
-    "imageSha256": "65078d401be0e63f1168f6629287fa71b9d3a9ab8941a3ce73cc756d3cf16c6c"
+    "imageSha256": "6bdc79b426812bb8f1f3683804da504a623833edd16fff94bdfb2e665301ebc8"
   },
   "christmas-tree-led-tree": {
     "dimensionsMm": [
@@ -114,7 +114,7 @@
       120
     ],
     "configurationSha256": null,
-    "imageSha256": "f3574ba4ac7a1b4f45c81cd6545997e3f98c06c2b863d4d80da7d8ba3fb92b07"
+    "imageSha256": "2f90f844212bce461e812db0c92f983cee2b21b745e723e89ed3340f30e86678"
   },
   "holiday-countdown": {
     "dimensionsMm": [
@@ -123,7 +123,7 @@
       150
     ],
     "configurationSha256": null,
-    "imageSha256": "60715a3e78e2399f8a2b14030d5dbc562fd5dbeaf2e1c496c0a91dc80d93acc4"
+    "imageSha256": "d49193382318a613a0d57814157841d251896b50e034373659af0f66b6bc883b"
   },
   "holiday-countdown-mantel": {
     "dimensionsMm": [
@@ -132,7 +132,7 @@
       151.5
     ],
     "configurationSha256": null,
-    "imageSha256": "882f443e5bb8ef254f29af78099734fd4b587d6462ad4c3613ef7a9661df1a2c"
+    "imageSha256": "437f9bbaf5de6a54875c24e93031371029ebdd86e7172f07080137c34aa021f3"
   },
   "holiday-countdown-twelve-days": {
     "dimensionsMm": [
@@ -141,7 +141,7 @@
       126.75
     ],
     "configurationSha256": null,
-    "imageSha256": "3af2b4c0d61a02eb6b641902d7d5780ce19b98a0323c48b17494f82bbc32a230"
+    "imageSha256": "8fc0435f69dc7c6ec6d31ef3b92a3cc18c3c589080411bc60eab978754db114b"
   },
   "holiday-countdown-twenty-five-days": {
     "dimensionsMm": [
@@ -150,7 +150,7 @@
       150
     ],
     "configurationSha256": null,
-    "imageSha256": "b2f4de2bed97253ef68e323bea799f1d3d1e1185450766a666a721ff5bacf3f5"
+    "imageSha256": "281e33db91720d0844e34445b208dde99a32ca8c848d1963b4d647cad5330c07"
   },
   "holiday-countdown-fit-sample": {
     "dimensionsMm": [
@@ -159,7 +159,7 @@
       8.65
     ],
     "configurationSha256": null,
-    "imageSha256": "92bff1c4aa566cd0ccb21b2e7641fd02625ae2c45da839a2717fa4e93520c2cb"
+    "imageSha256": "8276e2b9ef481585985b9e35d11d48beb7ed792c4a7a0c108c7b6aab60dd8f9a"
   },
   "holiday-flexi": {
     "dimensionsMm": [
@@ -168,25 +168,25 @@
       16
     ],
     "configurationSha256": null,
-    "imageSha256": "b7d20505cad025e0574fc5868b0ae75c68741fa9938a1e5d16dbaf8c55e20c21"
+    "imageSha256": "98bd4b72e2572802b0a9ecb40e72d9cb5d0bb9f6d296a23e68b82e8223a7ae94"
   },
   "holiday-flexi-snowman": {
     "dimensionsMm": [
       100,
-      48.8,
-      11.2
+      53.8,
+      11.236
     ],
     "configurationSha256": null,
-    "imageSha256": "c6769b80f2374b4959b3e8bd4199e36fcf2415e477c138f6ed41365511dab987"
+    "imageSha256": "0ad65dcdc4bdd4b1f2548e94311934e0d18d9d9a43095de4652b564bc4ff3474"
   },
   "holiday-flexi-gingerbread": {
     "dimensionsMm": [
       100,
-      58.317,
+      53.317,
       9.556
     ],
     "configurationSha256": null,
-    "imageSha256": "f41173efefc931fb46b9ae2376fad8e0965ef06eaeefe270f539f3f91783c1b6"
+    "imageSha256": "3ed1e75abb8d5aa7b8671e9777eeeef4ffd7ab348590f5aa8cc42df5f981da53"
   },
   "holiday-flexi-fit-sample": {
     "dimensionsMm": [
@@ -195,7 +195,7 @@
       6.055
     ],
     "configurationSha256": null,
-    "imageSha256": "1ba65af3039bacdeecce894de448c0e7913d8fb32a0dd58f6a693788060d75ce"
+    "imageSha256": "a5ccda91911863f2d63ebae28b95dae27733318382b927f41bcf9387a77f16bc"
   },
   "holiday-spinner": {
     "dimensionsMm": [
@@ -204,7 +204,7 @@
       9.2
     ],
     "configurationSha256": null,
-    "imageSha256": "08679bbd15a34524601c590d32b1ff51e8ad875d541d91b2a32e553d3491af97"
+    "imageSha256": "dff80ea6c98b89434efd7d52cff672be47c891f531a2364d95480ddf1cd841dd"
   },
   "holiday-spinner-evergreen": {
     "dimensionsMm": [
@@ -213,7 +213,7 @@
       9.2
     ],
     "configurationSha256": null,
-    "imageSha256": "370d00748fb36e5eb1c671bfc3db17961c73458e0fa226610b265e516c19d34c"
+    "imageSha256": "da8b260b24e432fadf4598780be1cfb56ed6b153caedee6e1e5d85e3fca31a67"
   },
   "holiday-spinner-bauble": {
     "dimensionsMm": [
@@ -222,7 +222,7 @@
       9.2
     ],
     "configurationSha256": null,
-    "imageSha256": "7268908c9bae243d7d75fa2c3ca10413cdf5191aa3116792b6d874b0b2c9725a"
+    "imageSha256": "173ac0e7352d4d8cbe2f1dc11f1770b87ce59c94a07b8b3bacea8fabbab46a99"
   },
   "holiday-spinner-snowflake": {
     "dimensionsMm": [
@@ -231,7 +231,7 @@
       9.2
     ],
     "configurationSha256": null,
-    "imageSha256": "5d21871500eba1d69589be97f09dae473eba93f8eecceb18e033a2088ccdef11"
+    "imageSha256": "65c6035578b4a9a7ef2b124c62c9a56f063c5f78557cfcadf3f8b5f29ea0905a"
   },
   "holiday-spinner-gift": {
     "dimensionsMm": [
@@ -240,7 +240,7 @@
       9.2
     ],
     "configurationSha256": null,
-    "imageSha256": "5c9669da173314e0ae3160ad70956c640cede98892b86cd12fe540242c056ad5"
+    "imageSha256": "f568df50c6376653de224b49b381251f3b611e14be535bd8fdbb03ac3452974c"
   },
   "holiday-spinner-three-rings": {
     "dimensionsMm": [
@@ -249,7 +249,7 @@
       9.2
     ],
     "configurationSha256": null,
-    "imageSha256": "5786697eeb9e507ae08032e8d23d4ea0bee45369dc23ac82d26532eb1fb7af5a"
+    "imageSha256": "9bff5d2980b38980995513d08d31d3a9c009f00d0082617f69af187786fdb8fc"
   },
   "holiday-spinner-fit-sample": {
     "dimensionsMm": [
@@ -258,7 +258,7 @@
       8
     ],
     "configurationSha256": null,
-    "imageSha256": "a38a48160ce7dfb67da9a26eb467d1fb5fe435bbcf223d7a0cd400f715bc0185"
+    "imageSha256": "caf1e2d63904884f32d1fbb6a1b2d8a5eec03c67298dc6fcebda436072aeff0b"
   },
   "name-plate": {
     "dimensionsMm": [
@@ -267,7 +267,7 @@
       3
     ],
     "configurationSha256": null,
-    "imageSha256": "fbf08e448a1f42cd44e226032e8bac43d91c93056daadf0466aab919ae588c83"
+    "imageSha256": "0019bd013c6b497e4b8815032dd5a9062531282c049a9b7e96da40e515aa10c0"
   },
   "wifi-tag": {
     "dimensionsMm": [
@@ -276,7 +276,7 @@
       3
     ],
     "configurationSha256": null,
-    "imageSha256": "f6f2cce01c6d5371088afb15f7305e47366d45f9348c72abca3b8fe48089db24"
+    "imageSha256": "3eb71666a12f6b4982a71ff427ee074c7791c4ecd8930df2f8c01998141697d1"
   },
   "rating-card": {
     "dimensionsMm": [
@@ -285,7 +285,7 @@
       1.6
     ],
     "configurationSha256": null,
-    "imageSha256": "729c5e540332791fa068b80c554a3359bad2576266ec2e5b7ab6027921336d0a"
+    "imageSha256": "c40a8259ce138c08dd75fdaec9a3db97dcab99dbfa593495a2540f907e6f1cca"
   },
   "pumpkin": {
     "dimensionsMm": [
@@ -294,7 +294,7 @@
       57.353
     ],
     "configurationSha256": null,
-    "imageSha256": "11503130e06b2e39d871e1c5ea85d24033f9cd0845102658ca60b13251042d6a"
+    "imageSha256": "7d2533c0e2b193b39473a71c94a60e0a183d980880722146c952df7d0a987064"
   },
   "infinity-fidget": {
     "dimensionsMm": [
@@ -303,7 +303,7 @@
       20
     ],
     "configurationSha256": null,
-    "imageSha256": "bfbb7e9a881c1f979bf321dd7fe2a17b6023d97227d7f466419b3a5b18c8e14a"
+    "imageSha256": "b3ae05f85d1b9e7f613c99487ac344fa176fc782e1c2ef69dd6942cc7d093403"
   },
   "gridfinity-base": {
     "dimensionsMm": [
@@ -312,7 +312,7 @@
       4.75
     ],
     "configurationSha256": null,
-    "imageSha256": "b5d7da48b90d280d4ad82e19e84f72cb2737dfcb124a4a7f48418984d28bd3f6"
+    "imageSha256": "cd9b9076e454734a78e243255a12d6b11a96257ccb4599ed7bb5c6f61a0c57af"
   },
   "gridfinity-bin": {
     "dimensionsMm": [
@@ -321,7 +321,7 @@
       46
     ],
     "configurationSha256": null,
-    "imageSha256": "f2ebee60cc1f9a9e274f002ad9fea0fa9fc18b49bcf37a3cd04033494f9b28b4"
+    "imageSha256": "28fe8e9f99813712e8dd53fd0c8a5d46ad319818f34569512c29dd175be63c75"
   },
   "vase": {
     "dimensionsMm": [
@@ -330,7 +330,7 @@
       155
     ],
     "configurationSha256": null,
-    "imageSha256": "75fdce49de1893fbc96591fe21401717c6a74df47a1ec9548b7e8f13c8d3b88e"
+    "imageSha256": "30c14ca9efcf54e5033b8ee5df499d8c3a53bb85766ff80c4a9e7207a68627f3"
   },
   "skull-keychain": {
     "dimensionsMm": [
@@ -339,7 +339,7 @@
       14
     ],
     "configurationSha256": null,
-    "imageSha256": "866dfeadc96999bee7867ac2a57c96f5ed79c8ad4303bb706b202976fa39f948"
+    "imageSha256": "8f76420650b8574900076bec8b94d15cb42799c7b3d78ba83cbe61db16b9e7e3"
   },
   "skeleton-figure": {
     "dimensionsMm": [
@@ -348,7 +348,7 @@
       33.5
     ],
     "configurationSha256": null,
-    "imageSha256": "6cadf3f35740bae4720861eecad2f4abcf40a82353038f1e86644cea2558bacf"
+    "imageSha256": "659d14b53056b4b2a8c319efad83eec440cf79a2349b3fdd583399227b5d5bbd"
   },
   "holiday-ornament": {
     "dimensionsMm": [
@@ -357,7 +357,7 @@
       3.6
     ],
     "configurationSha256": null,
-    "imageSha256": "cd5e2767f474c1827e7585910ad3bffb90a7393feee61c59aaac8ea502bd321a"
+    "imageSha256": "35943b847e1bb233388f9a3385c5c508c4107580a729fa3708beb2e6075ba5b6"
   },
   "holiday-ornament-sledding": {
     "dimensionsMm": [
@@ -366,7 +366,7 @@
       3.6
     ],
     "configurationSha256": null,
-    "imageSha256": "3eb0631031af5ce00acc198f23091055d06872ba62630fb67a4f11e0b6bf47bd"
+    "imageSha256": "5d2053d31668d74b3d4547c7368feb208edc5f9f94acb5980a1c8f7491643089"
   },
   "holiday-ornament-reindeer": {
     "dimensionsMm": [
@@ -375,7 +375,7 @@
       3.6
     ],
     "configurationSha256": null,
-    "imageSha256": "ee05e56cc3abfe2bc03f8b2bdfe8ba3f634777d1597a5f8c95233051b7b54a15"
+    "imageSha256": "6a127101071519d1fa109b78b219b07d8d2e7da7a06d6094050cb2d6c6e72e3a"
   },
   "holiday-ornament-winter-tree": {
     "dimensionsMm": [
@@ -384,7 +384,7 @@
       3.6
     ],
     "configurationSha256": null,
-    "imageSha256": "48ccfd5729f0bb8c4e6bd7f9f17ccd086b74f863da173ae847f511ee77fc2ac4"
+    "imageSha256": "b346d7c4f086c84799ca247851783e4e8a59e0b5c268f62105e8619a1ca3e5f4"
   },
   "holiday-ornament-snowflake-lace": {
     "dimensionsMm": [
@@ -393,7 +393,7 @@
       3.6
     ],
     "configurationSha256": null,
-    "imageSha256": "c74bf05bfae99c39c6bb6373f7d038252674021f4f568d2b4e8e7c4a3b9f3dec"
+    "imageSha256": "efa0573d0be659f1c16ce12a83073a18f89cfe655ba50421cb98427fd5c50119"
   },
   "holiday-ornament-woodland-cutout": {
     "dimensionsMm": [
@@ -402,7 +402,7 @@
       3.6
     ],
     "configurationSha256": null,
-    "imageSha256": "276c4e0d0cfcc83c7d8af25e795d727cf8fb817764be7e753f62029a2a8c070c"
+    "imageSha256": "ed598afd1edee415e702eb81172227758567536be82f51bf19d7ba5d1980e96e"
   },
   "holiday-ornament-round-photo": {
     "dimensionsMm": [
@@ -411,7 +411,7 @@
       4
     ],
     "configurationSha256": null,
-    "imageSha256": "13ed3916ebe3d7d07c37fd0f7eccbb058be171e60d12212b683d48092f315d41"
+    "imageSha256": "5598b76c576aea8220ef39045665796a5564e29f4edac99e28862c529dae5897"
   },
   "holiday-ornament-square-photo": {
     "dimensionsMm": [
@@ -420,7 +420,7 @@
       4
     ],
     "configurationSha256": null,
-    "imageSha256": "1c07b1b2edd749edda563fa21b14e1b89fab2f96b3bc2f446c4f6317f15cecc7"
+    "imageSha256": "a27773826dc3ef304adae679cd055f88ddc0f586399da68cc195342a26a3c078"
   },
   "catalogue-vase-dune-r1": {
     "dimensionsMm": [
@@ -429,7 +429,7 @@
       155
     ],
     "configurationSha256": "50d6912a27b6877ed6670eb4b877d17e5bdd39e9c733576d7b0563be931f6489",
-    "imageSha256": "9b4d501b02ba25a1a60e7ef56182b8c2b974a608d137e0bd0cd9fcd22f7bf62d"
+    "imageSha256": "4ac152dcbfd023fc65d79ffc0057282aa65c12f55bd7f34ae9a7359a1c35c4f8"
   },
   "catalogue-vase-dune-r1-detail": {
     "dimensionsMm": [
@@ -438,7 +438,7 @@
       155
     ],
     "configurationSha256": "50d6912a27b6877ed6670eb4b877d17e5bdd39e9c733576d7b0563be931f6489",
-    "imageSha256": "ad29e18c598de1d2a487407239c32c94fc60df560af73b219a12aa43078605ce"
+    "imageSha256": "5e878655f4176d8c3950835c636b556610cbbc24fde81038ab5edba53a99a155"
   },
   "catalogue-vase-blossom-r1": {
     "dimensionsMm": [
@@ -447,7 +447,7 @@
       155
     ],
     "configurationSha256": "09b23f6f5a804b581eaa38639ebdca4e7d47fffcc15a9c3fbb9867b0f86d0ba0",
-    "imageSha256": "9459a5daa1ebb29504842f21cbc9bd7c4d73b609ade8ba3ae0941b1849a07902"
+    "imageSha256": "7bcd2dabc63bd9e0d77df046c83275a181d5c27c5d55b26f742f6ccc2d98f19b"
   },
   "catalogue-vase-blossom-r1-detail": {
     "dimensionsMm": [
@@ -456,7 +456,7 @@
       155
     ],
     "configurationSha256": "09b23f6f5a804b581eaa38639ebdca4e7d47fffcc15a9c3fbb9867b0f86d0ba0",
-    "imageSha256": "12de3bcaeec7e7d68c85e541d073786af27664fecbabb491cb9ae46ade7dc6f9"
+    "imageSha256": "6e0d0f183bdd3857a4061987559308e3754ea2d992967d6918ef16377372d47f"
   },
   "catalogue-vase-faceted-planter-r1": {
     "dimensionsMm": [
@@ -465,7 +465,7 @@
       90
     ],
     "configurationSha256": "6eea63e6a6a1bbe20e308c3db900206f1c05e9757633f9cd6e7452001965eb4b",
-    "imageSha256": "57a1d1ea5e119e6bc4df10fcfdc99195d5ad8962ca7b28b211e76bdf59181e3e"
+    "imageSha256": "23ac656e6327c5f8a6596c3619716074bfdcfc7bc5dd0c0c24aa3c50df6c1aac"
   },
   "catalogue-vase-faceted-planter-r1-detail": {
     "dimensionsMm": [
@@ -474,7 +474,7 @@
       90
     ],
     "configurationSha256": "6eea63e6a6a1bbe20e308c3db900206f1c05e9757633f9cd6e7452001965eb4b",
-    "imageSha256": "b1ca5584a935d6ea390fbc094822e67ce2ff6d169c9dc89ba085589555d91653"
+    "imageSha256": "176d4aa4a11ca0fc246e6548a23c4c39b2d236f774b8e7bd8847096f78ff8b88"
   },
   "catalogue-infinity-fidget-classic-r1": {
     "dimensionsMm": [
@@ -483,7 +483,7 @@
       20
     ],
     "configurationSha256": "67c08588119a179b914e6436ec46fa7516b426d84ff879d23c641a840e21c692",
-    "imageSha256": "2ea240e041c0aab3976c5149daace487397a90061100869dce38ca482689e2a8"
+    "imageSha256": "6f0383119b51acbb86ab50f561c2234c3cb44ce0f5cba560b693c0dc9780bc69"
   },
   "catalogue-infinity-fidget-classic-r1-detail": {
     "dimensionsMm": [
@@ -492,7 +492,7 @@
       20
     ],
     "configurationSha256": "67c08588119a179b914e6436ec46fa7516b426d84ff879d23c641a840e21c692",
-    "imageSha256": "47d86fdc722c7fc2ef8a461cd09cc17e27fac9a4081fd50fee91b7380db4cb2a"
+    "imageSha256": "e92aca45be92d085bce51e9b1de572543c4d550ea35b59822afb3e325f01881d"
   },
   "catalogue-infinity-fidget-knurled-r1": {
     "dimensionsMm": [
@@ -501,7 +501,7 @@
       20
     ],
     "configurationSha256": "9bbe4bd06263bba79e4992792c88e5f813d713aced6a81d6ef465d961d017f78",
-    "imageSha256": "110d97af1ff549141c798f0cbfb2e1dcf0658f985252c17a3792c964fa338f38"
+    "imageSha256": "00d3c08b3e7853105a05ad6973029c871260f4c71d4e931a359c98025a86837e"
   },
   "catalogue-infinity-fidget-knurled-r1-detail": {
     "dimensionsMm": [
@@ -510,7 +510,7 @@
       20
     ],
     "configurationSha256": "9bbe4bd06263bba79e4992792c88e5f813d713aced6a81d6ef465d961d017f78",
-    "imageSha256": "510d23dd36a574e775732d8aeb57ad7925f36ee75c2edcec7c67e2dc4a6f8003"
+    "imageSha256": "77cd31cebe27f82ef63cdec50b89c60c7fbdb72ff5bd04790eb74b53378f3d54"
   },
   "catalogue-infinity-fidget-spheres-r1": {
     "dimensionsMm": [
@@ -519,7 +519,7 @@
       20
     ],
     "configurationSha256": "ffa1d4ad7da7465b173fac681af5be22a434595d91b4734e78fd81756fc88185",
-    "imageSha256": "15f08fbda6929e6b56658c3ce3403500d39f1c2772ea051c32c947675c62c816"
+    "imageSha256": "694e2e8a7b1dada44f9a779fa761165b1683b7de2906cb029d3763093033baf1"
   },
   "catalogue-infinity-fidget-spheres-r1-detail": {
     "dimensionsMm": [
@@ -528,61 +528,61 @@
       20
     ],
     "configurationSha256": "ffa1d4ad7da7465b173fac681af5be22a434595d91b4734e78fd81756fc88185",
-    "imageSha256": "c05918b1ea1fe7f962225ef29b72832ccc3279259c3e5da5938352c1f39cae9a"
+    "imageSha256": "351b3a908ce731ee766d8ec357135087341b090c762c44bbf9ef9888884f4bd4"
   },
   "catalogue-route-shield-route-66-r1": {
     "dimensionsMm": [
-      80.0,
-      88,
+      80,
+      80,
       5.8
     ],
-    "configurationSha256": "f3b98578c1aa18b7d710439ea583ba5f0104b2a2e75867491798ea912e5f05b5",
-    "imageSha256": "3ec1d939e2718d7e13756510b1fadd62122cf6368601847525af2a997c7ad8ea"
+    "configurationSha256": "ab9b3d7221c748f0c54d2f1204a1487b36ef63fee1dd604caed849f4c2fd108c",
+    "imageSha256": "b8df42a2ea80451f1849c89a2ee4df3a1fc6f7eeeef697da2b35d030b8d2c93e"
   },
   "catalogue-route-shield-route-66-r1-detail": {
     "dimensionsMm": [
-      80.0,
-      88,
+      80,
+      80,
       5.8
     ],
-    "configurationSha256": "f3b98578c1aa18b7d710439ea583ba5f0104b2a2e75867491798ea912e5f05b5",
-    "imageSha256": "a32bd9f44b253b5e5341237b1ac54fccd47e2458ef5dade98a0457f8dad7a418"
+    "configurationSha256": "ab9b3d7221c748f0c54d2f1204a1487b36ef63fee1dd604caed849f4c2fd108c",
+    "imageSha256": "b291f7a99a4bf7ea21963f89baa491023e304e55938c8011b90505d760b8d63f"
   },
   "catalogue-route-shield-i-95-r1": {
     "dimensionsMm": [
-      80.0,
-      88,
+      80,
+      80,
       5.8
     ],
-    "configurationSha256": "6f0a7d7af8818bf3b1fc7ca8866b034c2b199eaec4b9259060dabf502e5c12f7",
-    "imageSha256": "c6010bf40f962814e9d2ab917e95de57f09c3d9af3ba45dbfe2fd704e2edada8"
+    "configurationSha256": "e6a50d490c636a8f604a61a5dd2503896ad0471c9f5825d12c2967925ec9abe6",
+    "imageSha256": "9f0904012ea47701a9342b7d0040d721ac5711a72c2d1d0a79e1104363761bc4"
   },
   "catalogue-route-shield-i-95-r1-detail": {
     "dimensionsMm": [
-      80.0,
-      88,
+      80,
+      80,
       5.8
     ],
-    "configurationSha256": "6f0a7d7af8818bf3b1fc7ca8866b034c2b199eaec4b9259060dabf502e5c12f7",
-    "imageSha256": "e7037d83de2cb5058c86bfb6126767c7cf86e4ab3fb6dd6f7e1d91a1950b0c2d"
+    "configurationSha256": "e6a50d490c636a8f604a61a5dd2503896ad0471c9f5825d12c2967925ec9abe6",
+    "imageSha256": "bf6da44046b80e14c0d681c624c1c5eca34ee5f23e7699ae3c5d3e205728d64f"
   },
   "catalogue-route-shield-us-101-r1": {
     "dimensionsMm": [
-      80.0,
-      88,
+      100,
+      80,
       5.8
     ],
-    "configurationSha256": "499a3b7ae3045835af3777b9f82ce3ef519e5858c7952de69bcfe200acd8c53a",
-    "imageSha256": "5656c4ae77206bad26097fe6d332435d096a91039222dd612fdabf2f97568804"
+    "configurationSha256": "fd91d6384d1537322aab06376783d4001bc19e4b42c77bdc7fdf4af55f107c5c",
+    "imageSha256": "9dcb6e88c0abc52bd93aee492f9b56ca15467ced595d6d636de0ee865d6e5c23"
   },
   "catalogue-route-shield-us-101-r1-detail": {
     "dimensionsMm": [
-      80.0,
-      88,
+      100,
+      80,
       5.8
     ],
-    "configurationSha256": "499a3b7ae3045835af3777b9f82ce3ef519e5858c7952de69bcfe200acd8c53a",
-    "imageSha256": "95afa73127b6e6424f4f6f63dc92607fbd8b72268a495b03a5190f86f8011000"
+    "configurationSha256": "fd91d6384d1537322aab06376783d4001bc19e4b42c77bdc7fdf4af55f107c5c",
+    "imageSha256": "de39c046a6c0d11708d4e4c7d6090b6e64a6be6d64b31adea184894d42b418be"
   },
   "catalogue-wifi-tag-placard-r1": {
     "dimensionsMm": [
@@ -591,7 +591,7 @@
       3
     ],
     "configurationSha256": "f0ede4d7668dd49dea4a5f391958d447483ed0c9269508efe776f1ab1d77c6c3",
-    "imageSha256": "4400dd5994f52359f50f78e055dedac2ca13ebe70f524fbac74d3947b2f3e465"
+    "imageSha256": "9514f28bce5a04d67aa4fefedc820bc09d1fa69703a26587e9810f45a503c884"
   },
   "catalogue-wifi-tag-placard-r1-detail": {
     "dimensionsMm": [
@@ -600,7 +600,7 @@
       3
     ],
     "configurationSha256": "f0ede4d7668dd49dea4a5f391958d447483ed0c9269508efe776f1ab1d77c6c3",
-    "imageSha256": "4d584d472f541ccdb372afbb10d30cf9c70084c391706173c21e1c912b4c1257"
+    "imageSha256": "4bbd659c0e90e55c33143324cf80230b4c995cb922d4ba7db4c8b7dcd1b7ec49"
   },
   "catalogue-wifi-tag-keychain-r1": {
     "dimensionsMm": [
@@ -609,7 +609,7 @@
       3
     ],
     "configurationSha256": "dcf82857feb92c045cc57b47583f46a1ffac6ddbf8e2ebe1a2098340c4d00385",
-    "imageSha256": "7456a4ba38e97bb2d4aee0f7f17e84c16ee08db0d65436e369e256a2bcafec20"
+    "imageSha256": "ab7e7fe6d76cdc34a46f3d89042ee6b22f24b47b21172a14232e6dfc3496e28c"
   },
   "catalogue-wifi-tag-keychain-r1-detail": {
     "dimensionsMm": [
@@ -618,7 +618,7 @@
       3
     ],
     "configurationSha256": "dcf82857feb92c045cc57b47583f46a1ffac6ddbf8e2ebe1a2098340c4d00385",
-    "imageSha256": "9af076176e298f027d4472591d25e5c70ec43ae41218adb79c77b40065adfd70"
+    "imageSha256": "bd8b7e09e0f2767e47618035c1312656671fff9e8e6b06b7fc66388542196b6e"
   },
   "catalogue-wifi-tag-card-r1": {
     "dimensionsMm": [
@@ -627,7 +627,7 @@
       3
     ],
     "configurationSha256": "3a65aa7cfda5df885e226b8210f9b918a752d52996faf123f71661aef2380afb",
-    "imageSha256": "aa9b0d828bdc087a1fc50486076cb2718ed1dbd50d16ba8e5a41af9c4eb727ce"
+    "imageSha256": "05bb952e4f485a5a0e08ac61697c508edb977ae9fb5d4b1fab2ed8b8362a4288"
   },
   "catalogue-wifi-tag-card-r1-detail": {
     "dimensionsMm": [
@@ -636,7 +636,7 @@
       3
     ],
     "configurationSha256": "3a65aa7cfda5df885e226b8210f9b918a752d52996faf123f71661aef2380afb",
-    "imageSha256": "50bcc01afeb9f21c12524eab91b332096e4ecfe7469b4f2bfcffe5e3ca767c9e"
+    "imageSha256": "5fcb3a47fc08c7bac9db730a5584450415220a8915019d6391830df0eea603b6"
   },
   "catalogue-rating-card-toilet-r1": {
     "dimensionsMm": [
@@ -645,7 +645,7 @@
       1.6
     ],
     "configurationSha256": "36a776cfe0b2f4525971b15f8a811f2178a6d887afcbeb111425ea10c9cb85cd",
-    "imageSha256": "df28419254f8a39064eff38204b473a9c1a28879308c46a570fe8e5bb6c9d4b8"
+    "imageSha256": "13222687131ae971d120208bf14de8bd8c312d4e93d912e261b4785153ca5ce7"
   },
   "catalogue-rating-card-toilet-r1-detail": {
     "dimensionsMm": [
@@ -654,7 +654,7 @@
       1.6
     ],
     "configurationSha256": "36a776cfe0b2f4525971b15f8a811f2178a6d887afcbeb111425ea10c9cb85cd",
-    "imageSha256": "1578efab6518631ffddcb61192d5bfd128bc3a38c3c38fe40a0cbebd34ebb8dd"
+    "imageSha256": "d95a0bf1d15dc78077fd69de30c3af2a267f05ab0672b4106a20dd9b1c59dd4c"
   },
   "catalogue-rating-card-mug-r1": {
     "dimensionsMm": [
@@ -663,7 +663,7 @@
       1.6
     ],
     "configurationSha256": "724816d15774c2852fa7e85608c9d4dea0949a36007b638a5815f620245d5ddb",
-    "imageSha256": "682ec83f0e78d666f1532f5ec31884a58152d837d8c01598d041e9a96ac5303c"
+    "imageSha256": "dc7b30dca38c16fdd3046e2e0099ec7a78822050fc69bd9de07c2bb050e70359"
   },
   "catalogue-rating-card-mug-r1-detail": {
     "dimensionsMm": [
@@ -672,7 +672,7 @@
       1.6
     ],
     "configurationSha256": "724816d15774c2852fa7e85608c9d4dea0949a36007b638a5815f620245d5ddb",
-    "imageSha256": "978b552973e0821282c775aefea69eb22272157802a7d29b6229d7322c56e5ca"
+    "imageSha256": "c0e6dc18c8af32f6d547803562cb583f593d1832553432869a1e08f9c6bef635"
   },
   "catalogue-rating-card-five-star-r1": {
     "dimensionsMm": [
@@ -681,7 +681,7 @@
       1.6
     ],
     "configurationSha256": "53304474cd54f104ff126d15ad76491d9c56ebdb9118dca9875234c260b9c2eb",
-    "imageSha256": "55f9095a489251a864f07cecc7d91182cab3ce1d7d20318161b86f09ac17a1a7"
+    "imageSha256": "48b9f888d4a787197853fb77cd103d30b42eaa6799543e72f16bd9cb0668c970"
   },
   "catalogue-rating-card-five-star-r1-detail": {
     "dimensionsMm": [
@@ -690,7 +690,7 @@
       1.6
     ],
     "configurationSha256": "53304474cd54f104ff126d15ad76491d9c56ebdb9118dca9875234c260b9c2eb",
-    "imageSha256": "11036a0f6940c773c4d8326c59123604090ef15375d59f72c13630b8ed2b053f"
+    "imageSha256": "bf84da425b41bcb8eab10a7fbc6c8553e7fae4c053fb79f1a6a1c69105ff4674"
   },
   "catalogue-name-plate-classic-r1": {
     "dimensionsMm": [
@@ -699,7 +699,7 @@
       3
     ],
     "configurationSha256": "668a69eff5d826b84016b6ee0e9dbcf644633b0c2d9fea6e537a73f7d2dee084",
-    "imageSha256": "dc65b7de41a671caffc0039527459484db28283097e540f8b12e24f5c3f429f3"
+    "imageSha256": "1cba5f7a9c7c3c05e0a1da225e202a13ec2942d05b0109d848e04596e7b4b5ba"
   },
   "catalogue-name-plate-classic-r1-detail": {
     "dimensionsMm": [
@@ -708,7 +708,7 @@
       3
     ],
     "configurationSha256": "668a69eff5d826b84016b6ee0e9dbcf644633b0c2d9fea6e537a73f7d2dee084",
-    "imageSha256": "763eda5b1b2c12b27484808b05e99d19d3e256f11e56027c39a3c6561a76cd6a"
+    "imageSha256": "f0cbb7cc23172b5d3bbaa4b0c60a6ba32265c7e1e1fe1d8c6303252beaa5e092"
   },
   "catalogue-name-plate-keychain-r1": {
     "dimensionsMm": [
@@ -717,7 +717,7 @@
       3
     ],
     "configurationSha256": "4d15965250b6f95bcbcf91951b7e631badf3b3f575c16594824ed76530fcc774",
-    "imageSha256": "91ce0d55ca9e70b91488797126905531512178d09588f55f108612439fccea34"
+    "imageSha256": "fad0cc0861ed5e1153cc6e73bcdb75da5d0e205e04c694deb1ce3c8ed4748476"
   },
   "catalogue-name-plate-keychain-r1-detail": {
     "dimensionsMm": [
@@ -726,7 +726,7 @@
       3
     ],
     "configurationSha256": "4d15965250b6f95bcbcf91951b7e631badf3b3f575c16594824ed76530fcc774",
-    "imageSha256": "4626b6bc27e24af8684dbdd860d4e74939aa0bd3e05d0daaed74eebfbcdb5af6"
+    "imageSha256": "a2405d1cb44a730f65d410f95512420310bf8e8cf50fc9cbd835f560bbc62813"
   },
   "catalogue-name-plate-office-r1": {
     "dimensionsMm": [
@@ -735,7 +735,7 @@
       4
     ],
     "configurationSha256": "4d6d90e132566804459595ca08639711119a378339f0e19580e06ea564e1839b",
-    "imageSha256": "4697d28a16b6b76279b490acf5c356420ec34fa0f207b06517a595b43ce257ec"
+    "imageSha256": "923c3130e1ac97c38ca94123074a3e8c3d99cd208297cdc9f3c51e1521a2854f"
   },
   "catalogue-name-plate-office-r1-detail": {
     "dimensionsMm": [
@@ -744,7 +744,7 @@
       4
     ],
     "configurationSha256": "4d6d90e132566804459595ca08639711119a378339f0e19580e06ea564e1839b",
-    "imageSha256": "4b42ad76a0a9b05777dbe6912b0fbe2ccf0e636b003fe4a01fbd01d49ff3d3e9"
+    "imageSha256": "bdd10022d4042a36477aace996344516918bf1ee1fc00e87420de6e3dba88454"
   },
   "catalogue-pumpkin-cute-r1": {
     "dimensionsMm": [
@@ -753,7 +753,7 @@
       75.58
     ],
     "configurationSha256": "575d9c3b4f2c4ee5930db1211054031cb33a4943c2f6f55793082bac48c53b8d",
-    "imageSha256": "1e81bd1a0537c44fd4997702373ff4eb6d6c86851a3b985024c2b2960779525d"
+    "imageSha256": "076cb97965b68b347a7a3fbee638807ff2338441f79dc35b77893886229ccbde"
   },
   "catalogue-pumpkin-cute-r1-detail": {
     "dimensionsMm": [
@@ -762,7 +762,7 @@
       75.58
     ],
     "configurationSha256": "575d9c3b4f2c4ee5930db1211054031cb33a4943c2f6f55793082bac48c53b8d",
-    "imageSha256": "0ab2e557a77553552c59ac177deca2dcecf47d50e17d388378332df111caf84e"
+    "imageSha256": "5a63f09940df5a948e9effc408fc79b3643f117f235b1af2592f0bdbd3d41868"
   },
   "catalogue-pumpkin-witch-r1": {
     "dimensionsMm": [
@@ -771,7 +771,7 @@
       57.353
     ],
     "configurationSha256": "b7a4c69be2c3e722e222187d01e85580a10f04194849405692a9c2284a8d8bd2",
-    "imageSha256": "a3da0f3c79e96d1ecde2850f3d10df0ec43fc44ae56e4505ceada4d5b410f469"
+    "imageSha256": "81725f0a3d48f9393d3912c8bb4b72a326d4e9277422db559b76696d02c50369"
   },
   "catalogue-pumpkin-witch-r1-detail": {
     "dimensionsMm": [
@@ -780,7 +780,7 @@
       57.353
     ],
     "configurationSha256": "b7a4c69be2c3e722e222187d01e85580a10f04194849405692a9c2284a8d8bd2",
-    "imageSha256": "8458768abc5e8efd1eea3b22d90f375ba7dcc769a338410d14a559c25b733c73"
+    "imageSha256": "64f8a7c7cb10935346d38f7182e6fe653bec5001bcaa8ea721c9b8dd261a81fa"
   },
   "catalogue-pumpkin-lattice-r1": {
     "dimensionsMm": [
@@ -789,7 +789,7 @@
       104.658
     ],
     "configurationSha256": "caec938568c03dfd18c2ff92612a13e782352acc8810daa2e0988ac0989e367f",
-    "imageSha256": "2c122929868e3f1ab94be83e45eab010f6bd8b9ff0e77eb0caaf32507bf5aaa2"
+    "imageSha256": "250885b3abadc9b44d4abd248e1043fec1e4682cf6d8556eb7f753d3dc34a7ec"
   },
   "catalogue-pumpkin-lattice-r1-detail": {
     "dimensionsMm": [
@@ -798,7 +798,7 @@
       104.658
     ],
     "configurationSha256": "caec938568c03dfd18c2ff92612a13e782352acc8810daa2e0988ac0989e367f",
-    "imageSha256": "89c6e9a242b53d84644f89a477b36563670e2dbb48ecc0d797a4b45a95ceb377"
+    "imageSha256": "d41adbe14e0dcbae8650fc1d75b59acc4858605654c55cdab6b2c41589afe9d8"
   },
   "catalogue-display-sign-starter-r1": {
     "dimensionsMm": [
@@ -807,7 +807,7 @@
       186.529
     ],
     "configurationSha256": "132848c0b4c22d32ac95909e88230bda860b1be9af289d26d2251521cb3d1412",
-    "imageSha256": "8ebba4e10f01aea582e7020740e305c53df910225ec2229a9cc65376e572d6c9"
+    "imageSha256": "cc4fe763256b7db425a9875299e4e0fe202a4e6fe92a14fe5c09ce26a26966d1"
   },
   "catalogue-display-sign-starter-r1-detail": {
     "dimensionsMm": [
@@ -816,7 +816,7 @@
       186.529
     ],
     "configurationSha256": "132848c0b4c22d32ac95909e88230bda860b1be9af289d26d2251521cb3d1412",
-    "imageSha256": "93c7aeb65755e1b645bb19a298daec30a53615b2be4932239fc7e80f0a5af4a3"
+    "imageSha256": "ec02a14c2c37ed19495e71081422dae3ce69461bca68d4f1caee981840cca21c"
   },
   "catalogue-display-sign-no-cards-r1": {
     "dimensionsMm": [
@@ -825,7 +825,7 @@
       186.529
     ],
     "configurationSha256": "080da0cf44d6959c26586f745ed7b2f815800f405c19545fcf064a120c341bde",
-    "imageSha256": "deb9f1a667ab3d9de9b436209e9375743e7f529c8d9e3fc7ea90c71167d424f6"
+    "imageSha256": "c15e22f9e762a4753dad41c656ac9f510730c1091a0ddea2a3ed0639822462dd"
   },
   "catalogue-display-sign-no-cards-r1-detail": {
     "dimensionsMm": [
@@ -834,25 +834,25 @@
       186.529
     ],
     "configurationSha256": "080da0cf44d6959c26586f745ed7b2f815800f405c19545fcf064a120c341bde",
-    "imageSha256": "41c67c1f27f48bb6420240220cde723546c8a490cc954e154533cdaaba9a55fc"
+    "imageSha256": "e3788d5c1c47c726bd8c0a73506656ce4aaae3a1a731ed4008416b270cfc4587"
   },
   "catalogue-display-sign-sign-only-r1": {
     "dimensionsMm": [
       190,
-      4.8,
-      150.0
+      150,
+      4.8
     ],
     "configurationSha256": "4487fffe51dfb4f2ce1f88c811acb6d6b13fb1e2e0180a392ce4f0200c64a8cc",
-    "imageSha256": "cabb95d4efd53e781c24286e356a6b8d1dc4b8a042015f488a63e54696c53a42"
+    "imageSha256": "9a634807e240897ad2b12a07aa7abb7d6982a1451d49ef5fb6cd8055852f8bc7"
   },
   "catalogue-display-sign-sign-only-r1-detail": {
     "dimensionsMm": [
       190,
-      4.8,
-      150.0
+      150,
+      4.8
     ],
     "configurationSha256": "4487fffe51dfb4f2ce1f88c811acb6d6b13fb1e2e0180a392ce4f0200c64a8cc",
-    "imageSha256": "5119ce736eb8f9ec61ca6f4ed9e9e0de8851f0729aa0683174e2fa798f33a236"
+    "imageSha256": "117f8bef7c4e84a772a7cf8e6ae68c90e576125da94828df21ffdc6f9776d56b"
   },
   "catalogue-gridfinity-base-standard-r1": {
     "dimensionsMm": [
@@ -861,7 +861,7 @@
       4.75
     ],
     "configurationSha256": "a395a39adf23d52ede3b328d11e8c2b0e2c57bd9e5e3afea919735af14d212be",
-    "imageSha256": "25aa1309e7d74ff39d3e26a1248b452d86e2a31979dd447f62cfa80dec5cd0e6"
+    "imageSha256": "330531ece2d38561d5d13292eb5af9731d135ce272dec69392bfda17ef793485"
   },
   "catalogue-gridfinity-base-standard-r1-detail": {
     "dimensionsMm": [
@@ -870,7 +870,7 @@
       4.75
     ],
     "configurationSha256": "a395a39adf23d52ede3b328d11e8c2b0e2c57bd9e5e3afea919735af14d212be",
-    "imageSha256": "aff5b873ad4c2ac87480ee354bd2af44c0a42a0b340662eeab698aa88a8c0393"
+    "imageSha256": "960e2becd5b68e2ff5e62e165d0a65cd1bd2aa8bff2b554c0f0b60c4abbe077f"
   },
   "catalogue-gridfinity-base-light-r1": {
     "dimensionsMm": [
@@ -879,7 +879,7 @@
       4.75
     ],
     "configurationSha256": "bd4685ed38d9f98d032ca7af46501a75c6a98e9b9cc8a3b1922a14e3873f185c",
-    "imageSha256": "1076de96ab0c329beb60da2bee415a4bdbd8346d0de91da85f45133fdf423e3d"
+    "imageSha256": "2f5fcb202beab13587fb09166f421141191b608c02951be4b5a74a7cd8c57848"
   },
   "catalogue-gridfinity-base-light-r1-detail": {
     "dimensionsMm": [
@@ -888,7 +888,7 @@
       4.75
     ],
     "configurationSha256": "bd4685ed38d9f98d032ca7af46501a75c6a98e9b9cc8a3b1922a14e3873f185c",
-    "imageSha256": "66492c80844cac7af4c37975712b8e1fdc11d5ae682e4ff072a7c9ef03eae359"
+    "imageSha256": "f6ea8af34a1439ec520f38664a19b016c5493a4bfb2d166d944f4afce16496cd"
   },
   "catalogue-gridfinity-base-magnetic-r1": {
     "dimensionsMm": [
@@ -897,7 +897,7 @@
       7.95
     ],
     "configurationSha256": "5448470bba10b1ac230829108adf398e5f85af30a300dbd6e245299d3c79d203",
-    "imageSha256": "1909c2a796d75c9b4829544c41812231b6cb64f3a374de297d9ecdeeafb25a5e"
+    "imageSha256": "f51470fb8813fe888cd459afc61e403802b77703f61d3174ad4ab3135a8f545f"
   },
   "catalogue-gridfinity-base-magnetic-r1-detail": {
     "dimensionsMm": [
@@ -906,7 +906,7 @@
       7.95
     ],
     "configurationSha256": "5448470bba10b1ac230829108adf398e5f85af30a300dbd6e245299d3c79d203",
-    "imageSha256": "a978f154daf279297aed2b3d3726b0d8da25b1278f1e39bcf35f68c1d9cb8a60"
+    "imageSha256": "c5b9976128e5d347ced5fcfcd434e655d49cced54649869459b2c08ba01d8f5d"
   },
   "catalogue-gridfinity-bin-standard-r1": {
     "dimensionsMm": [
@@ -915,7 +915,7 @@
       46
     ],
     "configurationSha256": "16d5e0e07af328ab3a9eb8e5680a6676f0a1da5a788b087bd72470e43f1b76d6",
-    "imageSha256": "39ff6c5fc92de64ff72b4ab21bb7377935884eb5ad810044752123263e903b2f"
+    "imageSha256": "776fc3385c9a2e3246b855f58ba55054cd5665b409b3286663f829c5f8feb631"
   },
   "catalogue-gridfinity-bin-standard-r1-detail": {
     "dimensionsMm": [
@@ -924,7 +924,7 @@
       46
     ],
     "configurationSha256": "16d5e0e07af328ab3a9eb8e5680a6676f0a1da5a788b087bd72470e43f1b76d6",
-    "imageSha256": "ed22f2ef66607ae227891e50d12371b8b4b7e6e1faab0841e374997bc7ea52a0"
+    "imageSha256": "6084596bcc1a76327315c566c5c0ce7ccb48644e2eff7cd36e85184de8ddc761"
   },
   "catalogue-gridfinity-bin-divided-r1": {
     "dimensionsMm": [
@@ -933,7 +933,7 @@
       46
     ],
     "configurationSha256": "e05fd4acb14e3273daa81825e6ea352d3326d707c103a3fb739be8ff9f41e6d8",
-    "imageSha256": "f47bd04e0bf2eb092d3ed3f5caa4fbaf60c75615a1436d505353351ecbafd4f6"
+    "imageSha256": "3f4c0d94abc086338ba2782b82f212fadd1bf396b7c3a36226f520240905de9a"
   },
   "catalogue-gridfinity-bin-divided-r1-detail": {
     "dimensionsMm": [
@@ -942,7 +942,7 @@
       46
     ],
     "configurationSha256": "e05fd4acb14e3273daa81825e6ea352d3326d707c103a3fb739be8ff9f41e6d8",
-    "imageSha256": "65d1a8c325fd64baa429ed61c5789f7025ed8346c92cea51a9e7d0727d021bbb"
+    "imageSha256": "8617d28765a41cb0a9cc4dccda7e97bf8801e8511aa35602e9e1d95b2f283313"
   },
   "catalogue-gridfinity-bin-labeled-r1": {
     "dimensionsMm": [
@@ -951,7 +951,7 @@
       46
     ],
     "configurationSha256": "3eeec62ab68a1bf9a3735ec29cfe55c9172ef495d20d62f945eee91ee4782e59",
-    "imageSha256": "6108dd8d750d146537214c49650fa6f007103529fb53aa2b39cc748e1e3b3b3d"
+    "imageSha256": "a042959523fa2abfb95b7dec4052d733b9ffdd58658871e3c777df54bf4c1aba"
   },
   "catalogue-gridfinity-bin-labeled-r1-detail": {
     "dimensionsMm": [
@@ -960,6 +960,6 @@
       46
     ],
     "configurationSha256": "3eeec62ab68a1bf9a3735ec29cfe55c9172ef495d20d62f945eee91ee4782e59",
-    "imageSha256": "5aac6de5504f4a2ff68afe2b3a8595b2269079f973750b29efe2db3bdb794375"
+    "imageSha256": "92ddeee69385c0dd9127979e3eb9ed47123e6283d54d8f3969518463cd3d4050"
   }
 }

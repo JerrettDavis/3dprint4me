@@ -1463,7 +1463,10 @@ def test_holiday_gift_box_offline_export_and_fit_sample(page: Page, base_url: st
         provenance = json.loads(archive.read("Metadata/customizer.json"))
         assert provenance["shape"] == shape
         assert provenance["name"] == "Noel"
-        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == 6  # Includes sculpted bow and wrapping.
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == (8 if shape == "stocking" else 6)  # Stocking also has two actual cream cuff regions.
+        if shape == "stocking":
+            assert b"Box stocking cuff" in archive.read("Metadata/model_settings.config")
+            assert b"Lid stocking cuff" in archive.read("Metadata/model_settings.config")
     page.get_by_role("radiogroup", name="Model to print choices").get_by_role("radio", name="Lid-fit sample", exact=True).click()
     wait_settled(page)
     page.get_by_role("button", name="Download my model", exact=True).click()
@@ -1477,7 +1480,7 @@ def test_holiday_gift_box_offline_export_and_fit_sample(page: Page, base_url: st
     page.context.set_offline(False)
 
 
-@pytest.mark.parametrize("scene,label,count", [("reindeer-sleigh", "Reindeer and sleigh", 11), ("gingerbread-house", "Gingerbread house", 8), ("winter-village", "Winter village", 22)])
+@pytest.mark.parametrize("scene,label,count", [("reindeer-sleigh", "Reindeer and sleigh", 11), ("gingerbread-house", "Gingerbread house", 16), ("winter-village", "Winter village", 22)])
 def test_winter_scene_kit_offline_print_layout_and_assembled_preview(page: Page, base_url: str, scene: str, label: str, count: int) -> None:
     import zipfile
     page.goto(f"{base_url}/customize/g/winter-scene-kit/")
@@ -2212,10 +2215,14 @@ def test_design_gallery_applies_a_design_and_undo_restores(page: Page, base_url:
     # The guided studio keeps the gallery compact until Browse is requested.
     expect(page.locator("#cz-designs-toggle")).to_have_attribute("aria-expanded", "false")
     page.locator("#cz-designs-toggle").click()
-    expect(page.locator("#cz-designs-current")).to_have_text("Based on Route 66.")
-    expect(page.locator("button.cz-design:not([data-design^='product-'])")).to_have_count(13)
+    expect(page.locator("#cz-designs-current")).to_have_text("Based on Original custom badge.")
+    expect(page.locator("button.cz-design:not([data-design^='product-'])")).to_have_count(14)
     expect(page.locator("button.cz-design[data-design^='product-']")).to_have_count(3)
-    expect(page.locator("button.cz-design[data-design='route-66']")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("button.cz-design[data-design='original']")).to_have_attribute("aria-pressed", "true")
+    page.locator("button.cz-design[data-design='route-66']").click()
+    expect(page.locator("#cz-shape")).to_have_value("us-route")
+    wait_settled(page)
+    page.locator("#cz-designs-toggle").click()
     page.locator("button.cz-design[data-design='i-95']").click()
     expect(page.locator("#cz-lower_text")).to_have_value("95")
     expect(page.locator("#cz-top_text")).to_have_value("INTERSTATE")

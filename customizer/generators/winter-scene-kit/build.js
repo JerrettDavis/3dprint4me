@@ -25,19 +25,24 @@ export default async function build(p,{wasm,font,presentation=false}) {
     for(const part of layout.parts) {
       const outline=t(CrossSection.union(part.polygons.map(polygon))),features=[];
       let solid=extrude(outline,part.present?.height||thickness);
-      const recesses=[],surfaceCuts=[];
-      let deerNose=null;
+      const recesses=[],surfaceCuts=[],icingSections=[],candySections=[];
+      const confection=p.scene==='gingerbread-house'&&Boolean(part.architecture);
+      let deerNose=null,icing=null,candy=null;
       if(part.architecture) {
         const a=part.architecture,{w,h,rise}=a,frame=Math.max(.8,Math.min(1.3,w*.025));
         const framed=(shape,inner)=>{
-          features.push(extrude(t(shape.subtract(inner)),1.8,thickness-.05));
+          const border=t(shape.subtract(inner));
+          features.push(extrude(border,1.8,thickness-.05));
+          if(confection)icingSections.push(border);
           recesses.push(extrude(inner,1.6,thickness-.8));
         };
         const window=(x,y,ww,hh)=>{
           const outer=rectangle(x,y,ww,hh),inner=rectangle(x,y,ww-2*frame,hh-2*frame);
           framed(outer,inner);
           // Real recessed panes and dimensional crossed glazing bars.
-          features.push(extrude(rectangle(x,y,frame*.8,hh-frame),1.25,thickness-.25),extrude(rectangle(x,y,ww-frame,frame*.8),1.25,thickness-.25));
+          const upright=rectangle(x,y,frame*.8,hh-frame),crossbar=rectangle(x,y,ww-frame,frame*.8);
+          features.push(extrude(upright,1.25,thickness-.25),extrude(crossbar,1.25,thickness-.25));
+          if(confection)icingSections.push(upright,crossbar,rectangle(x,y-hh/2-.3,ww+1.4,1.25),ellipse(x,y+hh/2,ww*.56,1.15));
           features.push(orb(x,y+hh/2,thickness+.65,ww*.56,1.15,1.1));
           features.push(extrude(rectangle(x,y-hh/2-.3,ww+1.4,1.25),1.85,thickness-.05));
         };
@@ -49,6 +54,13 @@ export default async function build(p,{wasm,font,presentation=false}) {
           const door=arch(doorW,doorH),inner=t(arch(doorW-2*frame,doorH-frame).translate([0,frame*.5]));
           framed(door,inner);
           features.push(orb(doorW*.22,doorH*.43,thickness-.15,.85,.85,.9));
+          if(confection){
+            candySections.push(ellipse(doorW*.22,doorH*.43,.9,.9));
+            for(const side of [-1,1]){
+              features.push(orb(side*w*.29,4.2,thickness-.1,2,2,1.9));
+              candySections.push(ellipse(side*w*.29,4.2,2,2));
+            }
+          }
           features.push(extrude(rectangle(0,1,doorW+3,2),1.8,thickness-.05));
         } else {
           const ww=Math.max(4,Math.min(w*.28,w-4)),hh=Math.max(5,h*.30);
@@ -62,13 +74,30 @@ export default async function build(p,{wasm,font,presentation=false}) {
           // A substantial scalloped icing fascia follows the gable pitch.
           for(const side of [-1,1]) {
             const dx=side*w/2,dy=-rise,len=Math.hypot(dx,dy),nx=-dy/len*.65,ny=dx/len*.65;
-            features.push(extrude(polygon([[-nx,h+rise-ny],[dx-nx,h-ny],[dx+nx,h+ny],[nx,h+rise+ny]]),1.05,thickness-.05));
+            const fascia=polygon([[-nx,h+rise-ny],[dx-nx,h-ny],[dx+nx,h+ny],[nx,h+rise+ny]]);
+            features.push(extrude(fascia,1.05,thickness-.05));
+            if(confection){
+              icingSections.push(fascia);
+              const count=Math.ceil(Math.hypot(w/2,rise)/2.8);
+              for(let i=0;i<=count;i++){
+                const u=i/count,x=side*w/2*u,y=h+rise*(1-u)-1.4;
+                features.push(orb(x,y,thickness-.15,1.15,1.15,1.3));
+                icingSections.push(ellipse(x,y,1.15,1.15));
+              }
+            }
           }
         }
         // Broad corner boards and staggered masonry below the windows give
         // every elevation a finished, readable form without microtexture.
-        for(const side of [-1,1])features.push(extrude(rectangle(side*(w/2-.8),h*.47,1.6,h*.94),1.1,thickness-.05));
-        for(let row=0;row<3;row++)for(let x=-w/2+2+(row%2)*3;x<w/2-2;x+=6) {
+        for(const side of [-1,1]){
+          const corner=rectangle(side*(w/2-.8),h*.47,1.6,h*.94);
+          features.push(extrude(corner,1.1,thickness-.05));
+          if(confection){
+            icingSections.push(corner);
+            for(let y=2.6;y<h-1;y+=4)candySections.push(rectangle(side*(w/2-.8),y,1.6,1.5));
+          }
+        }
+        if(!confection)for(let row=0;row<3;row++)for(let x=-w/2+2+(row%2)*3;x<w/2-2;x+=6) {
           if(a.front&&Math.abs(x)<w*.15)continue;
           recesses.push(extrude(rectangle(x,3+row*3,3.6,.65),.8,thickness-.35));
         }
@@ -98,13 +127,18 @@ export default async function build(p,{wasm,font,presentation=false}) {
       } else if(part.kind==='snow-base') {
         for(const x of [-W*.43,0,W*.43])features.push(orb(x,layout.baseDepth*.49,thickness-.45,W*.075,2.3,1.7));
       } else if(part.kind==='deer') {
+          for(const [a,b,w0,w1] of part.antlers){
+            const root=orb(a[0],a[1],thickness-.3,w0/2,w0/2,Math.min(1.6,w0*.6));
+            const tip=orb(b[0],b[1],thickness-.3,w1/2,w1/2,Math.min(1.6,w1*.6));
+            features.push(t(Manifold.hull([root,tip])));
+          }
           features.push(orb(-W*.023,W*.243,thickness-.4,W*.13,W*.072,W*.055));
           features.push(orb(-W*.087,W*.19,thickness-.3,W*.047,W*.076,W*.039));
           features.push(orb(W*.063,W*.277,thickness-.3,W*.047,W*.088,W*.038));
           features.push(orb(W*.091,W*.35,thickness-.3,W*.036,W*.083,W*.035));
           features.push(orb(W*.127,W*.408,thickness-.3,W*.046,W*.065,W*.042));
-          features.push(orb(W*.181,W*.379,thickness+W*.018,W*.045,W*.024,W*.026));
-          features.push(orb(W*.216,W*.381,thickness+W*.02,W*.014,W*.014,W*.023));
+          features.push(orb(W*.181,W*.379,thickness+W*.018,W*.041,W*.024,W*.026));
+          features.push(orb(W*.207,W*.385,thickness+W*.023,W*.015,W*.016,W*.026));
           for(const x of [-W*.085,W*.06]) {
             features.push(orb(x,W*.018,thickness+.1,W*.03,W*.017,2.3));
             recesses.push(extrude(rectangle(x,W*.013,.8,W*.02),20,thickness+1.2));
@@ -113,7 +147,7 @@ export default async function build(p,{wasm,font,presentation=false}) {
           recesses.push(extrude(ellipse(W*.149,W*.423,1.05,1.05),20,thickness+W*.023));
           recesses.push(extrude(polygon([[W*.102,W*.446],[W*.053,W*.477],[W*.073,W*.445]]),20,thickness-.6));
           recesses.push(extrude(polygon([[W*.151,W*.445],[W*.181,W*.463],[W*.171,W*.441]].reverse()),20,thickness-.6));
-          recesses.push(extrude(rectangle(W*.188,W*.368,W*.032,.8),20,thickness+W*.029));
+          recesses.push(extrude(rectangle(W*.182,W*.368,W*.02,.8),20,thickness+W*.029));
         } else if(part.kind==='sleigh-side') {
         features.push(orb(-W*.01,W*.175,thickness-.5,W*.17,W*.085,3.2));
         features.push(orb(-W*.135,W*.235,thickness-.1,W*.025,W*.027,2));
@@ -159,12 +193,24 @@ export default async function build(p,{wasm,font,presentation=false}) {
         solid=t(Manifold.compose(components.filter(component=>Math.abs(component.volume())>.001)));
       }
       if(part.kind==='deer') {
-        deerNose=t(solid.intersect(extrude(rectangle(W*.25,W*.38,W*.10,W*.08),30)));
+        deerNose=t(solid.intersect(orb(W*.207,W*.385,thickness+W*.023,W*.015,W*.016,W*.026)));
         solid=t(solid.subtract(deerNose));
         // The material cut can leave zero-volume coincident faces at the lip.
         // Preserve every real component; discard only numerical remnants.
         const components=solid.decompose().map(t);
         solid=t(Manifold.compose(components.filter(component=>Math.abs(component.volume())>1e-8)));
+      }
+      if(confection){
+        // Full-depth material masks give every icing/candy region a backed root.
+        // The actual panel is partitioned, with no coincident colored skins.
+        if(candySections.length){
+          candy=t(solid.intersect(extrude(t(CrossSection.union(candySections)),30)));
+          solid=t(solid.subtract(candy));
+        }
+        if(icingSections.length){
+          icing=t(solid.intersect(extrude(t(CrossSection.union(icingSections)),30)));
+          solid=t(solid.subtract(icing));
+        }
       }
       let sign=null;
       if(part===layout.parts[0]&&p.model_kind!=='fit'&&p.name?.trim()) {
@@ -187,6 +233,8 @@ export default async function build(p,{wasm,font,presentation=false}) {
       };
       const colors={main:p.main_color,detail:p.detail_color,snow:p.snow_color||'#f4f0e6',accent:p.accent_color||'#a72e3b'};
       solids.push({name:part.name,color:colors[part.color],solid:place(solid).translate([0,0,0])});
+      if(icing&&!icing.isEmpty())solids.push({name:`${part.name} icing`,color:colors.snow,solid:place(icing).translate([0,0,0])});
+      if(candy&&!candy.isEmpty())solids.push({name:`${part.name} candy`,color:colors.accent,solid:place(candy).translate([0,0,0])});
       if(deerNose)solids.push({name:'Reindeer nose',color:colors.accent,solid:place(deerNose).translate([0,0,0])});
       if(sign)solids.push({name:'Name sign',color:p.sign_color,solid:place(sign).translate([0,0,0])});
     }

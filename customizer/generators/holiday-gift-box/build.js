@@ -76,6 +76,14 @@ const shoulder=t(t(draft.intersect(prism(rimOutline,draftHeight,shoulderZ))).sub
 body=t(t(body.add(shoulder)).subtract(sideRibbon));
     }
     if(lettering) lid=t(lid.subtract(lettering));
+    let bodyCuff=null,lidCuff=null;
+    if(!coupon&&p.shape==='stocking'){
+      const low=p.inner_length_mm*.35,high=d.max[1]+1;
+      const cuff=t(square(d.outer[0]*2+4,high-low).translate([0,(high+low)/2]));
+      bodyCuff=t(body.intersect(prism(cuff,d.bodyHeight+1)));
+      lidCuff=t(lid.intersect(prism(cuff,2+d.skirtHeight)));
+      body=t(body.subtract(bodyCuff));lid=t(lid.subtract(lidCuff));
+    }
     const placed=solid=>{
       // Reflect the whole lid, not only the lettering. Turning the face-down
       // print over must restore the asymmetric cavity outline as well.
@@ -85,6 +93,8 @@ body=t(t(body.add(shoulder)).subtract(sideRibbon));
         :move(reflected,d.lidX,d.min[1]+d.max[1]);
     };
     add(coupon?'Box rim coupon':'Box body',p.body_color,body);
+    if(bodyCuff&&!bodyCuff.isEmpty())add('Box stocking cuff',p.name_color,bodyCuff);
+    if(lidCuff&&!lidCuff.isEmpty())add('Lid stocking cuff',p.name_color,placed(lidCuff));
     if(sideRibbon&&!sideRibbon.isEmpty())add('Box wrapping bands',p.detail_color,sideRibbon);
     add(coupon?'Lid rim coupon':'Lid',p.body_color,placed(lid));
     if(ribbon&&!ribbon.isEmpty())add('Lid ribbon',p.detail_color,placed(ribbon));

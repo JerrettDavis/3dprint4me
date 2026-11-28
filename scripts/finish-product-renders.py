@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 recipes = json.loads((ROOT / '.private/product-renders/recipes.json').read_text())
@@ -14,6 +14,14 @@ draw = ImageDraw.Draw(board)
 for index, recipe in enumerate(recipes['renders']):
     source = ROOT / f'.private/product-renders/{recipe["id"]}.png'
     image = Image.open(source).convert('RGB')
+    if recipe.get('inspection') == 'underside-inset':
+        inset = Image.open(ROOT / f'.private/product-renders/{recipe["id"]}-inspection.png').convert('RGB')
+        inset.thumbnail((325, 325), Image.Resampling.LANCZOS)
+        # Preserve the upright product while exposing its hidden decision feature.
+        image = image.resize((1200, 900), Image.Resampling.LANCZOS)
+        image.paste(inset, (855, 525))
+        label = ImageDraw.Draw(image)
+        label.text((867, 862), 'Underside recess · light not included', fill='#252525', font=ImageFont.load_default(size=16))
     output_name = recipe.get('output', f'{recipe["id"]}.webp')
     if not re.fullmatch(r'(?:catalogue/)?[a-z0-9-]+\.webp', output_name):
         raise ValueError('Invalid public render output path')

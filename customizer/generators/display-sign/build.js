@@ -265,7 +265,7 @@ export default async function build(p, { wasm, font = null, fonts = {}, imageCon
       warnings.push(`The model is ${Math.round(maxX - minX)} × ${Math.round(maxY - minY)} mm. That is larger than a typical ${BED_MM} mm print bed: choose "Sign only" or "Holder only" and order the other piece separately, or make it smaller.`);
     }
     for (const pl of placements) {
-      if (!presentation) { solids.push(pl); continue; }
+      if (!presentation || !holder) { solids.push(pl); continue; }
       t(pl.solid);
       const isHolder = pl.name.startsWith('Holder');
       const layout = holderLayout(p);

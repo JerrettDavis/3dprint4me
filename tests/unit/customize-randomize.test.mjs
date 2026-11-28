@@ -26,10 +26,21 @@ test("every generator offers designs, a default among them, in named groups", ()
 });
 function clampLike(g) { return validateParams(g, {}).value; }
 
-test("route shield offers interstates, with 66 first and the default", () => {
+test("route shield preserves the original default and offers explicit route shields and interstates", () => {
   const g = GENERATORS["route-shield"];
-  assert.equal(g.defaultDesign, "route-66");
-  assert.equal(g.designs[0].id, "route-66");
+  assert.equal(g.defaultDesign, "original");
+  assert.equal(g.designs[0].id, "original");
+  assert.equal(applyDesign(g, g.designs[0], {}).shape, "legacy");
+  assert.equal(g.designs.find(d => d.group === "Historic").id, "route-66");
+  const route66 = applyDesign(g, g.designs.find(d => d.id === "route-66"), {});
+  assert.equal(route66.shape, "us-route");
+  assert.equal(route66.top_text, "ROUTE");
+  assert.equal(route66.lower_text, "66");
+  assert.equal(route66.width_mm, 80);
+  assert.equal(route66.height_mm, 80);
+  assert.equal(route66.upper_color, "#ffffff");
+  assert.equal(route66.lower_color, "#ffffff");
+  assert.equal(route66.text_color, "#171717");
   assert.ok(g.designs.filter(d => d.group === "Interstates").length >= 5);
   assert.equal(applyDesign(g, g.designs.find(d => d.id === "i-95"), {}).lower_text, "95");
 });

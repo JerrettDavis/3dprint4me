@@ -20,8 +20,8 @@ test('architectural frames, roof snow and animal anatomy are dimensional export 
   for(const scene of ['gingerbread-house','reindeer-sleigh']) {
     const {value}=validateParams(definition,{scene}),result=await build(value,{wasm});
     try {
-      const part=pattern=>result.solids.find(s=>pattern.test(s.name))?.solid;
-      const depth=solid=>solid.boundingBox().max[2]-solid.boundingBox().min[2];
+      const part=pattern=>result.solids.filter(s=>pattern.test(s.name)).map(s=>s.solid);
+      const depth=solids=>Math.max(...solids.map(s=>s.boundingBox().max[2]))-Math.min(...solids.map(s=>s.boundingBox().min[2]));
       if(scene==='gingerbread-house') {
         assert.ok(depth(part(/front gable/))>=value.thickness_mm+1.5,'window and door frames must stand proud of recessed glazing');
         assert.ok(depth(part(/left roof/))>=value.thickness_mm+2,'snow cap must have a developed rounded profile');
@@ -110,12 +110,27 @@ test('endpoint exports keep complete backed pieces and clear assembled neighbors
     const checked=validateParams(definition,{scene,...endpoint});assert.ok(checked.ok,checked.errors.join('; '));
     const layout=sceneKitLayout(checked.value),print=await build(checked.value,{wasm}),display=await build(checked.value,{wasm,presentation:true});
     try {
-      assert.equal(print.solids.length,layout.parts.length+(scene==='reindeer-sleigh'?1:0));
+      assert.equal(print.solids.length,layout.parts.length+(scene==='reindeer-sleigh'?1:scene==='gingerbread-house'?8:0));
+      if(scene==='reindeer-sleigh'){
+        const deer=wasm.Manifold.union(print.solids.filter(part=>part.name==='Reindeer'||part.name==='Reindeer nose').map(part=>part.solid));
+        const components=deer.decompose();
+        try{assert.equal(components.filter(c=>c.volume()>1e-8).length,1);assert.ok(Math.abs(deer.boundingBox().min[2])<1e-6);}
+        finally{components.forEach(c=>c.delete());deer.delete();}
+      }
+      if(scene==='gingerbread-house')for(const panel of layout.parts.filter(part=>part.architecture)){
+        const colors=print.solids.filter(part=>part.name===panel.name||part.name.startsWith(panel.name+' '));
+        const joined=wasm.Manifold.union(colors.map(part=>part.solid)),components=joined.decompose();
+        try{assert.equal(joined.status(),'NoError');assert.ok(Math.abs(joined.boundingBox().min[2])<1e-6);assert.equal(components.filter(c=>Math.abs(c.volume())>1e-8).length,1,panel.name+' must remain one physical backed panel');}
+        finally{components.forEach(c=>c.delete());joined.delete();}
+      }
       for(let i=0;i<print.solids.length;i++) {
         const solid=print.solids[i].solid,b=solid.boundingBox(),name=`${scene}/${endpoint.width_mm}/${print.solids[i].name}`;
         assert.equal(solid.status(),'NoError',name);assert.ok(solid.volume()>1,name);
-        assert.ok(Math.abs(b.min[2])<1e-6,name);assert.ok(b.min[0]>=-1e-6&&b.min[1]>=-1e-6&&b.max[0]<=216&&b.max[1]<=216,name);
-        const components=solid.decompose();try{assert.equal(components.length,1,name);}finally{components.forEach(c=>c.delete());}
+        if(print.solids[i].name!=='Reindeer nose')assert.ok(Math.abs(b.min[2])<1e-6,name);assert.ok(b.min[0]>=-1e-6&&b.min[1]>=-1e-6&&b.max[0]<=216&&b.max[1]<=216,name);
+        const components=solid.decompose();try{
+          if(scene!=='gingerbread-house')assert.equal(components.length,1,name);
+          if(scene!=='gingerbread-house'&&print.solids[i].name!=='Reindeer nose')for(const component of components)assert.ok(Math.abs(component.boundingBox().min[2])<1e-6,`${name} material region needs a bed-backed root`);
+        }finally{components.forEach(c=>c.delete());}
         assert.ok(Math.abs(solid.volume()-display.solids[i].solid.volume())<1e-4,name);
         for(let j=i+1;j<display.solids.length;j++) {
           const overlap=display.solids[i].solid.intersect(display.solids[j].solid);
@@ -124,4 +139,12 @@ test('endpoint exports keep complete backed pieces and clear assembled neighbors
       }
     } finally {[...print.solids,...display.solids].forEach(s=>s.solid.delete());}
   }
+});
+
+test('the candy color is exposed for gingerbread and hidden for unrelated scenes and fit coupons',()=>{
+  const field=definition.schema.accent_color;
+  assert.equal(field.label,'Sleigh and candy');
+  for(const scene of ['gingerbread-house','reindeer-sleigh'])assert.equal(field.visibleWhen({scene,model_kind:'kit'}),true);
+  assert.equal(field.visibleWhen({scene:'winter-village',model_kind:'kit'}),false);
+  assert.equal(field.visibleWhen({scene:'gingerbread-house',model_kind:'fit'}),false);
 });

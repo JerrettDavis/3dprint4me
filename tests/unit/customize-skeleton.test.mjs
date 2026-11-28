@@ -119,12 +119,12 @@ test("chin, cavity depth and tooth count regenerate anatomy rather than scaling 
   const o = params(figure);
   assert.ok(headRadius(-0.4, { ...o, chin_fullness_pct: 115 }) > headRadius(-0.4, o));
   assert.ok(headHeight(0.247, -0.028, { ...o, eye_recess_pct: 25 }) < headHeight(0.247, -0.028, o) - 0.1);
-  let changed = 0;
-  for (let x = -0.3; x < 0.3; x += 0.003) {
-    const y = grinHeight(x, o) - 0.0375;
-    if (Math.abs(headHeight(x, y, o) - headHeight(x, y, { ...o, tooth_count: 12 })) > 0.025) changed++;
-  }
-  assert.ok(changed > 20, "different counts move the generated tooth crowns and gaps");
+  const s = scope(wasm);
+  try {
+    const a = skull(s, o).face, b = skull(s, { ...o, tooth_count: 12 }).face;
+    assert.ok(s.t(a.subtract(b)).volume() > 1, "tooth count must change the generated grin");
+    assert.ok(s.t(b.subtract(a)).volume() > 1, "different teeth change both sides of the partition");
+  } finally { s.done(true); }
 });
 
 test("sculpted jacket narrows at the adjustable waist and its shirt follows the chest", () => {
@@ -163,7 +163,7 @@ test("the coat has two separated side tails and the bow has thin bed-supported r
   } finally { s.done(true); }
 });
 
-test("socket inlays cover the generated eye cavities, and there is no painted mouth stripe", async () => {
+test("socket and grin inlays are real backed color partitions", async () => {
   const o = params(figure);
   await built(keychain, buildKeychain, { head_width_mm: o.head_width_mm, head_height_mm: o.head_height_mm, head_depth_mm: o.head_depth_mm, chin_fullness_pct: o.chin_fullness_pct, tooth_count: o.tooth_count, attachment: "none" }, ({ solids }) => {
     const s = scope(wasm), body = solids[0].solid, face = solids[1].solid;
@@ -181,7 +181,7 @@ test("socket inlays cover the generated eye cavities, and there is no painted mo
         }
       }
       const mouth = s.t(s.t(wasm.Manifold.cube([o.head_width_mm, o.head_height_mm * 0.1, o.head_depth_mm + 1], true)).translate([0, -o.head_height_mm * 0.36, o.head_depth_mm / 2]));
-      assert.ok(s.t(face.intersect(mouth)).isEmpty(), "teeth are sculpted, not an added dark line");
+      assert.ok(s.t(face.intersect(mouth)).volume() > 1, "the curved grin has a real dark material region");
     } finally { s.done(true); }
   });
 });

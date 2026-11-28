@@ -73,8 +73,18 @@ export default function build(p,{wasm,font,presentation=false}) {
         if(!coupon) {
           // Raised plaque molding and a star crown are outside every open track.
           const trim=t(square(p.width_mm-4,16).subtract(square(p.width_mm-10,10)));
-          const plaque=move(extrude(trim,1.6,l.thickness),0,10);
-          add('Plaque molding',p.marker_color,place(plaque,part));
+          let plaque=move(extrude(trim,1.6,l.thickness),0,10);
+          if(p.style==='mantel') {
+            // A slim, rounded gold perimeter finishes the rectangular display.
+            // Its inner edge stays within 2 mm of the board edge, outside the
+            // existing tracks; it never crosses a tile's lift-and-pull path.
+            const outer=t(roundedRect(CrossSection,p.width_mm-1.6,l.mantelHeight-1.6,3.2));
+            const inner=t(roundedRect(CrossSection,p.width_mm-4,l.mantelHeight-4,2));
+            const ring=t(outer.subtract(inner));
+            const perimeter=move(extrude(ring,1.2,l.thickness),0,l.mantelHeight/2);
+            plaque=union([plaque,perimeter]);
+          }
+          add(p.style==='mantel'?'Mantel perimeter molding':'Plaque molding',p.marker_color,place(plaque,part));
           const crown=move(t(star(CrossSection,4.8,5,0.52)),0,l.crestY);
           add('Seasonal crest',p.marker_color,place(extrude(crown,1.8,l.thickness),part));
         }

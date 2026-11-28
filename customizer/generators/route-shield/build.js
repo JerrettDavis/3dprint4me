@@ -6,6 +6,7 @@ import { qrCrossSection } from "../../framework/qr.js";
 import { qrModuleStatus } from "../../../public/assets/js/customize/qr.js";
 import { safeName } from "../../framework/model.js";
 import { OUTER, UPPER, LOWER, positiveContour } from "./template.js";
+import { shieldProfile } from "./profiles.js";
 
 const TEMPLATE_WIDTH = Math.max(...OUTER.map(p => p[0])) - Math.min(...OUTER.map(p => p[0]));
 const TEMPLATE_HEIGHT = Math.max(...OUTER.map(p => p[1])) - Math.min(...OUTER.map(p => p[1]));
@@ -48,22 +49,32 @@ const textFits = (cs, region, t) => cs.isEmpty() || t(cs.subtract(region)).area(
 // `t` registers a temporary for release when build() finishes.
 function buildLayout(wasm, options, ctx, t, notes) {
   const { CrossSection } = wasm;
-  const sx = options.width_mm / TEMPLATE_WIDTH;
-  const sy = options.height_mm / TEMPLATE_HEIGHT;
+  const profile = shieldProfile(options.shape);
+  const sx = options.width_mm / (profile ? 100 : TEMPLATE_WIDTH);
+  const sy = options.height_mm / (profile ? 100 : TEMPLATE_HEIGHT);
   const scale = Math.min(sx, sy);
   const height = options.height_mm;
-  const nominalWidth = scale * TEMPLATE_WIDTH;
-  const outerPts = scalePoints(OUTER, sx, sy);
-  const upperPts = scalePoints(UPPER, sx, sy);
-  const lowerPts = scalePoints(LOWER, sx, sy);
-  const upperB = bounds2(upperPts);
-  const lowerB = bounds2(lowerPts);
-
+  const nominalWidth = profile ? Math.min(options.width_mm,height) : scale * TEMPLATE_WIDTH;
+  const outerPts = scalePoints(profile?.outer ?? OUTER, sx, sy);
   const outer = t(CrossSection.ofPolygons([positiveContour(outerPts)]));
-  const upper = t(CrossSection.ofPolygons([positiveContour(upperPts)]));
-  const lower = t(CrossSection.ofPolygons([positiveContour(lowerPts)]));
+  let upper, lower, border = null;
+  if(options.shape === 'us-route') {
+    const inset = t(outer.offset(-Math.min(options.width_mm,height)*0.025));
+    border = t(outer.subtract(inset));
+    // U.S. route markers have one white field and a black perimeter. The
+    // optional ROUTE heading occupies its own band without a fake divider.
+    if(String(options.top_text ?? '').trim()) {
+      const band = t(t(CrossSection.square([options.width_mm*2,height],true)).translate([0,height*0.70]));
+      upper = t(inset.intersect(band)); lower = t(inset.subtract(upper));
+    } else { upper = t(CrossSection.union([])); lower = inset; }
+  } else {
+    upper = t(CrossSection.ofPolygons([positiveContour(scalePoints(profile?.upper ?? UPPER,sx,sy))]));
+    lower = t(CrossSection.ofPolygons([positiveContour(scalePoints(profile?.lower ?? LOWER,sx,sy))]));
+  }
+  const bound = cs => { const b=cs.bounds(); return cs.isEmpty()?{minX:0,maxX:0,minY:0,maxY:0}:{minX:b.min[0],maxX:b.max[0],minY:b.min[1],maxY:b.max[1]}; };
+  const upperB = bound(upper), lowerB = bound(lower);
   if (outer.isEmpty()) throw new Error("Shield outline became empty while building the 2D cross-section.");
-  if (upper.isEmpty()) throw new Error("Upper color field became empty while building the 2D cross-section.");
+  if (upper.isEmpty() && options.shape !== 'us-route') throw new Error("Upper color field became empty while building the 2D cross-section.");
   if (lower.isEmpty()) throw new Error("Lower color field became empty while building the 2D cross-section.");
   // Prevent accidental cutters from touching the perimeter.
   const safeBack = t(outer.offset(-Math.max(0.8, 0.65 * scale)));
@@ -106,7 +117,7 @@ function buildLayout(wasm, options, ctx, t, notes) {
     // QR_EDGE clearance on each side and above the bottom edge.
     const stemL = STEM_X[0] * sx, stemR = STEM_X[1] * sx;
     const bottomY = Math.min(...outerPts.map(p => p[1]));
-    const maxSize = (stemR - stemL) - 2 * QR_EDGE;
+    const maxSize = profile ? Math.min(options.width_mm*0.42,height*0.38) : (stemR - stemL) - 2 * QR_EDGE;
     const pct = options.qr_scale_pct ?? 100;
     const size = maxSize * pct / 100;
     let q;
@@ -118,8 +129,14 @@ function buildLayout(wasm, options, ctx, t, notes) {
     t(q.cs);
     // Centered in its slot in the stem (the slot is sized for 100%). The back is mirrored
     // left-right, so the unmirrored x is the negated stem center.
-    qr = { ...q, cs: t(q.cs.translate([-(stemL + stemR) / 2, bottomY + QR_EDGE + maxSize / 2])) };
-    qrTop = bottomY + QR_EDGE + maxSize;
+    const center = profile ? [0,-height*0.10] : [-(stemL + stemR) / 2,bottomY + QR_EDGE + maxSize / 2];
+    if(profile) {
+      const quiet = 4*q.module + 0.1;
+      const box = t(t(CrossSection.square([size+2*quiet,size+2*quiet],true)).translate(center));
+      if(t(box.subtract(safeBack)).area()>FIT_EPS) throw new Error('The back QR code and its four-module quiet zone do not fit this shield. Reduce QR code size or increase the shield.');
+    }
+    qr = { ...q, cs: t(q.cs.translate(center)) };
+    qrTop = profile ? center[1]+maxSize/2+4*q.module : bottomY + QR_EDGE + maxSize;
   }
   // Back text fills the space above the QR (or a fixed band when there is no QR).
   const textTop = qrOn ? height * BACK_TEXT_TOP : height * 0.17 + height * 0.36 / Math.max(1, lines.length) / 2;
@@ -133,7 +150,7 @@ function buildLayout(wasm, options, ctx, t, notes) {
     step,
     box: { w: Math.min(options.width_mm * BACK_TEXT_W, nominalWidth * 0.8), h: Math.min(nominalWidth * BACK_LINE_CAP, step * BACK_LINE_FILL) }
   };
-  return { scale, height, nominalWidth, outerPts, outer, upper, lower, safeBack, front, back };
+  return { scale, height, nominalWidth, profile, border, outerPts, outer, upper, lower, safeBack, front, back };
 }
 
 const pctOf = (o, key) => (o[`${key}_scale_pct`] ?? 100) / 100;
@@ -225,16 +242,20 @@ export default async function build(options, { wasm, font = null, fonts = {} } =
     const core = t(t(outer.extrude(options.base_thickness_mm - options.inlay_depth_mm)).translate([0, 0, options.inlay_depth_mm]));
     let body = t(Manifold.union([bottomSkin, core]));
 
-    // Fixed 3dprint4.me mark on the lower vertical edge.
+    // The legacy badge alone has a flat lower edge for its fixed maker mark.
+    // True road-shield contours end in a point; do not float branding beyond it.
+    let sideMark = null;
+    if(!layout.profile) {
     const ymin = Math.min(...outerPts.map(p => p[1]));
     const edgeSpan = options.width_mm * 0.44;
     const markHeight = Math.min(options.base_thickness_mm * 0.55, 3.2);
     // Branding geometry is deliberately independent of the customer-selected font.
     const markRaw = t(blockText(CrossSection, "3dprint4.me"));
     const markCS = t(t(fitCrossSection(markRaw, { maxWidth: edgeSpan, maxHeight: markHeight, centerX: 0, centerY: 0 })).mirror([1, 0]));
-    const sideMark = t(t(t(markCS.extrude(options.inlay_depth_mm)).rotate([-90, 0, 0])).translate([0, ymin, options.base_thickness_mm / 2]));
+    sideMark = t(t(t(markCS.extrude(options.inlay_depth_mm)).rotate([-90, 0, 0])).translate([0, ymin, options.base_thickness_mm / 2]));
     const sideCutter = t(t(t(markCS.extrude(options.inlay_depth_mm + 0.12)).rotate([-90, 0, 0])).translate([0, ymin - 0.06, options.base_thickness_mm / 2]));
     body = t(body.subtract(sideCutter));
+    }
 
     // Front stack. field_height_mm > 0 raises a color layer of that thickness above
     // the base top; < 0 recesses a layer of that thickness so its top sits |f| below
@@ -247,7 +268,7 @@ export default async function build(options, { wasm, font = null, fonts = {} } =
     const frontZ = T + fieldH; // top surface of the color layer
 
     if (fieldH < 0) {
-      const pocketParts = [upper, lower].map(cs => t(cs.extrude(2 * fieldThickness + 0.1)));
+      const pocketParts = [upper, lower, layout.border].filter(cs => cs && !cs.isEmpty()).map(cs => t(cs.extrude(2 * fieldThickness + 0.1)));
       const pocket = t(t(Manifold.union(pocketParts)).translate([0, 0, T - 2 * fieldThickness]));
       body = t(body.subtract(pocket));
     }
@@ -255,6 +276,7 @@ export default async function build(options, { wasm, font = null, fonts = {} } =
     // Results of translate()/union() below are not registered with `t`: they are the output.
     solids.push({ name: "Shield body", solid: body.translate([0, 0, 0]), color: options.base_color });
     const frontLayer = (label, fieldCS, textCS, fieldColor) => {
+      if(fieldCS.isEmpty()) return;
       const fieldZ = fieldH < 0 ? T + 2 * fieldH : T;
       let colorSolid = t(fieldCS.extrude(fieldThickness)).translate([0, 0, fieldZ]);
       if (textH < 0 && !textCS.isEmpty()) {
@@ -287,10 +309,14 @@ export default async function build(options, { wasm, font = null, fonts = {} } =
       solids.push({ name: "Lower heading", solid: t(headingText.extrude(Math.abs(textH))).translate([0, 0, z]), color: options.text_color });
     }
     frontLayer("Upper", upper, topText, options.upper_color);
+    if(layout.border) {
+      frontLayer("Route border",layout.border,t(CrossSection.union([])),options.text_color);
+      solids.find(s=>s.name==='Route border color field').name='Route border';
+    }
     // Named parts of the back inlay (one color, so they print as one filament).
     if (backTextCS) solids.push({ name: "Back text", solid: backTextCS.extrude(options.inlay_depth_mm), color: options.back_color });
     if (qrCS) solids.push({ name: "QR code", solid: qrCS.extrude(options.inlay_depth_mm), color: options.back_color });
-    solids.push({ name: "3dprint4.me mark", solid: sideMark.translate([0, 0, 0]), color: options.back_color });
+    if(sideMark) solids.push({ name: "3dprint4.me mark", solid: sideMark.translate([0, 0, 0]), color: options.back_color });
 
     ok = true;
     return {

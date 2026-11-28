@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "inputSha256": "eafadd58a52a554c05a1aa1b4323e48b6883d8db13c8f9860dde468054932fb3",
+  "inputSha256": "1ac8b6272182b0b41faf91233055bcf1fb1ec54fcd19217049d62a5db27882b8",
   "renders": [
     {
       "id": "holiday-gift-box",
@@ -12,8 +12,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "e2c73849fc863e1cb68009757f6580bd56df3881a390b4ee89fec602ab186220",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "eb33eb8109f3f8857e90ef9508a13fb392840fa6c08695a78a225415e1e64da1"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "13b846a6a11cd7aa3f59e381888bea03f00a99747141aac6804518aaf088e7d9"
     },
     {
       "id": "holiday-gift-box-evergreen",
@@ -29,8 +29,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "28b6b227e52148697bb8dca5182f81092d0a12493acbdbbeae64147315b33fa8",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "f4676eb18d91e728b72612e2a73dd63fe0135c42c0e4db7c5427e469bf8a054f"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "4ac125abad8b3f05b001fe47af2ad5ede46951f0810be077b02f09d0a703b30d"
     },
     {
       "id": "holiday-gift-box-stocking",
@@ -45,9 +45,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "fb7b339b248e068e654a2e533b734c5f4c9402c61269961ed6297cc860cbe5e6",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "556608549cb3acc7fde2977505b6b99ffcfe07edf63d3e04ce2e39e2f80e7a9c"
+      "meshSha256": "3a15f00dd12920a7cf8422df15e9acc9ecd1b71a17b2627847ec0340794be789",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "2ae8daf9fcd58a29920e82b4a8f0bd39402dec82fa36fe205e3d6a027844f617"
     },
     {
       "id": "holiday-gift-box-gift-card",
@@ -57,13 +57,14 @@
         "params": {
           "insert": "gift-card"
         },
-        "elevation": 55,
-        "azimuth": -65
+        "elevation": 60,
+        "azimuth": -65,
+        "pose": "open-box"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "7d0f4367b34b18241883e7b38d768c71ef13aaaf156aedf9665ea67e88d16d35",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "a76d5efe25cdf0481998cff44668b06b6af36b476796ac3cfb03da90a640cdcc"
+      "meshSha256": "2a775777fd7d937a1a6e7fdd514532b9a57b4c591c133757f22f8aa5ec2ca2c0",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "ff843078a9d2a259a0aa9422b51eb8393e36ea70f9c5f7c1250b8db16024fabe"
     },
     {
       "id": "holiday-gift-box-fit-sample",
@@ -78,8 +79,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "b6e024909c60e60cb337c06b542bbea9dab0155a0f96e18f53b41bbd8b22cd43",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "e4ebd697a7bb9314968ecc050983678227f0802be0f86b8e7aa82bc72f81b17f"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "b66891ffd8afdb3cb7e4faaba3387378cf0355ba6df0a33ef2fde01378f7ad67"
     },
     {
       "id": "winter-scene-kit",
@@ -90,9 +91,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "b7b535bfcc98849ffc42dab7b947d9918964dc0040a08a1c177ef5cdf0d2d345",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "c5e6beba27df90fb481555d2c4fe03d07c7432869b6e9db2570588c4c3936e6f"
+      "meshSha256": "d2ce4b442e5f92063eae1d7b6ea587ffcda438b61b531475bd82eda8a072129a",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "3e012388e4c5bf20c0d2e8a8b420f94e7c5e701648f978bcbd8cc77a1b1a68ad"
     },
     {
       "id": "winter-scene-kit-gingerbread-house",
@@ -106,9 +107,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "7c9768fba8b6a707cca8dcd8bcc404e35dcfd18d0104070d6bfcafd53a3ea28b",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "8c0eb3945004ad5ba6edf45d1f4f1162f650e1e34797fa8e7878538c129acf9f"
+      "meshSha256": "4950f2c66b48b0ebc52391738543fd4ba28c392072bd1442310ba3471bf87c37",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "7402db2d6f73763ef9639a07f8681b37e6c7295465d0037bfb4d5e64bd30119d"
     },
     {
       "id": "winter-scene-kit-winter-village",
@@ -123,8 +124,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "af053aa793b192212a83aaa2351a8b0e3a88cdb62b18cdebe745f919011feef6",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "72f71885275fdffbff7b714dae0e6a12663d89e7c19bb90330a75a94eabfbc87"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "df9129fa8e9fec93ff14f1e11e70bba01ab8d9133c5511668d7d8bbc186e2f18"
     },
     {
       "id": "winter-scene-kit-fit-sample",
@@ -139,8 +140,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "2ccd78b43f945272c8e4b91a5fa35154f42b785c0447c9e804222bedd6ab7ca4",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "196293523a0d936ad7a7ed2b6d87701a3467a23ac95e522df768a0804ccf3d35"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "020f2bf4fd01863d7cc7b15117cfcc75133aecca81bef22d867cd30631f04773"
     },
     {
       "id": "christmas-tree",
@@ -152,8 +153,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "9f57d0022303d49ca8d3b749877a89cf925c16beb6e64975656ba17bae58d3c2",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "65a7e221ccadab2136184534a69eca66357a1526edfe21362e19285ed64266d4"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "e89c472d27f622b96d8ad2e2c65f7aba7cbb0d2e3c5c329b1ccc01adc339d22e"
     },
     {
       "id": "christmas-tree-spiral",
@@ -168,8 +169,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "3fbfc0e18b531c3d28f50ff6085fcf93cc4eea2270c82e1624a26137f7421247",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "1b3f9776a50f7c9c20a01da4a9a290b932875986f62c1d5bbf5ce506cecd5cf0"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "b7372aee06cbeea6d23034bc5216e0ef6756874325d256cb7601a85b78b67c2e"
     },
     {
       "id": "christmas-tree-ribbed",
@@ -184,8 +185,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "c32091b80ab31b3630fcf7ab85628ca8e0ad9aa2d87a214b52cf03be4f617039",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "65078d401be0e63f1168f6629287fa71b9d3a9ab8941a3ce73cc756d3cf16c6c"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "6bdc79b426812bb8f1f3683804da504a623833edd16fff94bdfb2e665301ebc8"
     },
     {
       "id": "christmas-tree-led-tree",
@@ -197,12 +198,13 @@
           "lighting": "led"
         },
         "elevation": 22,
-        "azimuth": -65
+        "azimuth": -65,
+        "inspection": "underside-inset"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "5dec06c65b14c2bdaeba4cfc618566fb2391c8ff4052849813d8be61d73af529",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "f3574ba4ac7a1b4f45c81cd6545997e3f98c06c2b863d4d80da7d8ba3fb92b07"
+      "meshSha256": "0a9ee5b198d28c99cea7e5e3db39867d0698c4dd8d5ddcc94281dd6fdc6d3b8a",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "2f90f844212bce461e812db0c92f983cee2b21b745e723e89ed3340f30e86678"
     },
     {
       "id": "holiday-countdown",
@@ -214,8 +216,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "25315ecc440a63fb464b691755f33ea5f5f88a785f9a2010cf78d393aac20438",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "60715a3e78e2399f8a2b14030d5dbc562fd5dbeaf2e1c496c0a91dc80d93acc4"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "d49193382318a613a0d57814157841d251896b50e034373659af0f66b6bc883b"
     },
     {
       "id": "holiday-countdown-mantel",
@@ -229,9 +231,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "4af83345f7c32a7cc19ff0f8280375394c2b0fde4fbcd0327332aa181eeb9f31",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "882f443e5bb8ef254f29af78099734fd4b587d6462ad4c3613ef7a9661df1a2c"
+      "meshSha256": "61c994e4c69a57fb20aabbef06a66175127a72faa4467b841f0ebb7009935beb",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "437f9bbaf5de6a54875c24e93031371029ebdd86e7172f07080137c34aa021f3"
     },
     {
       "id": "holiday-countdown-twelve-days",
@@ -247,8 +249,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "884c04f98bdd59836629652de38d53b4cb63ad7c8d01babb3e032c0bf779b0a3",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "3af2b4c0d61a02eb6b641902d7d5780ce19b98a0323c48b17494f82bbc32a230"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "8fc0435f69dc7c6ec6d31ef3b92a3cc18c3c589080411bc60eab978754db114b"
     },
     {
       "id": "holiday-countdown-twenty-five-days",
@@ -265,8 +267,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "03dde3de4a1614d3ed44dc9e4bd30021bc83454cb8c07cbfc3264cf9a22884f8",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "b2f4de2bed97253ef68e323bea799f1d3d1e1185450766a666a721ff5bacf3f5"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "281e33db91720d0844e34445b208dde99a32ca8c848d1963b4d647cad5330c07"
     },
     {
       "id": "holiday-countdown-fit-sample",
@@ -281,8 +283,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "f344bb1d0dde2398d7cc9451e380037b8d908568be623dde8fde40da380512b1",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "92bff1c4aa566cd0ccb21b2e7641fd02625ae2c45da839a2717fa4e93520c2cb"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "8276e2b9ef481585985b9e35d11d48beb7ed792c4a7a0c108c7b6aab60dd8f9a"
     },
     {
       "id": "holiday-flexi",
@@ -293,9 +295,9 @@
         "azimuth": 180
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "f57c1673a5705697287cc7375dadb31389597522b00d4a6f39be64289b5010d6",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "b7d20505cad025e0574fc5868b0ae75c68741fa9938a1e5d16dbaf8c55e20c21"
+      "meshSha256": "cc2ea7f7b1acb09994551db9ec9942373769a53725cd60bef6215d72dd1509d5",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "98bd4b72e2572802b0a9ecb40e72d9cb5d0bb9f6d296a23e68b82e8223a7ae94"
     },
     {
       "id": "holiday-flexi-snowman",
@@ -311,9 +313,9 @@
         "azimuth": 180
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "755cb40444ab0fd5db090eb8cb9ae5e55bb341022a4c8d30286dbbba3d81c217",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "c6769b80f2374b4959b3e8bd4199e36fcf2415e477c138f6ed41365511dab987"
+      "meshSha256": "74ba8bfe9f8eee93c170b6522b70bf9f66e509198f3e4cc40d2bf39e27cffd3f",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "0ad65dcdc4bdd4b1f2548e94311934e0d18d9d9a43095de4652b564bc4ff3474"
     },
     {
       "id": "holiday-flexi-gingerbread",
@@ -330,9 +332,9 @@
         "azimuth": 180
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "5f35a439236ba6410e1e9266ae406431d8641ae91321ccfc8b6c1d14c9da6d58",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "f41173efefc931fb46b9ae2376fad8e0965ef06eaeefe270f539f3f91783c1b6"
+      "meshSha256": "cb753eb63196226463c2e5cd72f53e72f3c2d66bfe880d07285a719257ac5f0c",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "3ed1e75abb8d5aa7b8671e9777eeeef4ffd7ab348590f5aa8cc42df5f981da53"
     },
     {
       "id": "holiday-flexi-fit-sample",
@@ -347,8 +349,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "3582e0d7c92d576367bf315b574231221cc8602e5ff17ccfe348aff990591039",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "1ba65af3039bacdeecce894de448c0e7913d8fb32a0dd58f6a693788060d75ce"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "a5ccda91911863f2d63ebae28b95dae27733318382b927f41bcf9387a77f16bc"
     },
     {
       "id": "holiday-spinner",
@@ -360,8 +362,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "d1d2bde2fb406c722b859589d7ea04b6dceeceb557c4c5e45587273476bbd4d1",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "08679bbd15a34524601c590d32b1ff51e8ad875d541d91b2a32e553d3491af97"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "dff80ea6c98b89434efd7d52cff672be47c891f531a2364d95480ddf1cd841dd"
     },
     {
       "id": "holiday-spinner-evergreen",
@@ -377,8 +379,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "7d734d591c921b9fbcf0ed780fd941c80ca7c952a42ff9767a91c736fa4cf706",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "370d00748fb36e5eb1c671bfc3db17961c73458e0fa226610b265e516c19d34c"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "da8b260b24e432fadf4598780be1cfb56ed6b153caedee6e1e5d85e3fca31a67"
     },
     {
       "id": "holiday-spinner-bauble",
@@ -393,8 +395,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "378c5b5017c3ed1050242ec0a84e1064dd9da062b9907462cbc12c9222d15339",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "7268908c9bae243d7d75fa2c3ca10413cdf5191aa3116792b6d874b0b2c9725a"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "173ac0e7352d4d8cbe2f1dc11f1770b87ce59c94a07b8b3bacea8fabbab46a99"
     },
     {
       "id": "holiday-spinner-snowflake",
@@ -409,9 +411,9 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "3f0578802cd00fa669afe466ad9ab40006cf45d84dbcd59ec7f0e6e133e46e85",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "5d21871500eba1d69589be97f09dae473eba93f8eecceb18e033a2088ccdef11"
+      "meshSha256": "be189336e0e922b5af3d4537648c0cb2cbcc58f3dd9b70196601f82dd96b39eb",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "65c6035578b4a9a7ef2b124c62c9a56f063c5f78557cfcadf3f8b5f29ea0905a"
     },
     {
       "id": "holiday-spinner-gift",
@@ -425,9 +427,9 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "00096d808c4830ddf9031a515f0e12b75ce89643f446e166d475d478b30e7e7f",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "5c9669da173314e0ae3160ad70956c640cede98892b86cd12fe540242c056ad5"
+      "meshSha256": "ea5a2420647e95e11b5dbe837a7d734b2987da8eb3fa8d70d3ca837b867030e9",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "f568df50c6376653de224b49b381251f3b611e14be535bd8fdbb03ac3452974c"
     },
     {
       "id": "holiday-spinner-three-rings",
@@ -444,8 +446,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "26cee0c82143cac930d25cbbfb34fbec6da44254c049489a8fb40a6f5f64d17d",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "5786697eeb9e507ae08032e8d23d4ea0bee45369dc23ac82d26532eb1fb7af5a"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "9bff5d2980b38980995513d08d31d3a9c009f00d0082617f69af187786fdb8fc"
     },
     {
       "id": "holiday-spinner-fit-sample",
@@ -460,8 +462,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "ffc7c7e7c56d2098441100f4d473fca5c44e7b95eb61628c5aa63bc5d62e1912",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "a38a48160ce7dfb67da9a26eb467d1fb5fe435bbcf223d7a0cd400f715bc0185"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "caf1e2d63904884f32d1fbb6a1b2d8a5eec03c67298dc6fcebda436072aeff0b"
     },
     {
       "id": "name-plate",
@@ -473,8 +475,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "22a37c0111265c9b5315a4d0903f93286fa6f48fe0cece6d8f45b4d9d8ca2c25",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "fbf08e448a1f42cd44e226032e8bac43d91c93056daadf0466aab919ae588c83"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "0019bd013c6b497e4b8815032dd5a9062531282c049a9b7e96da40e515aa10c0"
     },
     {
       "id": "wifi-tag",
@@ -487,9 +489,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "980bd01a1bd3fd263aaf511c2c938d6c81d1dd48e56287a7ed9d7abb0dd2bc26",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "f6f2cce01c6d5371088afb15f7305e47366d45f9348c72abca3b8fe48089db24"
+      "meshSha256": "0d996844a65f57e33dab8c10727e2248b1444cf27c137a9f476d47f560567759",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "3eb71666a12f6b4982a71ff427ee074c7791c4ecd8930df2f8c01998141697d1"
     },
     {
       "id": "rating-card",
@@ -505,8 +507,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "eb1a103928711ab7c1d103ad760030856c774d0aee67f90aad5952b9a82db41f",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "729c5e540332791fa068b80c554a3359bad2576266ec2e5b7ab6027921336d0a"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "c40a8259ce138c08dd75fdaec9a3db97dcab99dbfa593495a2540f907e6f1cca"
     },
     {
       "id": "pumpkin",
@@ -517,9 +519,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "d0a08f688c7489698397cd0141057e23ecf90966be52c035dd5257e19a700bd1",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "11503130e06b2e39d871e1c5ea85d24033f9cd0845102658ca60b13251042d6a"
+      "meshSha256": "9636f28b6d45c082dfd7d937c6ff249c9eb42589666d7d49df1c34810065ddeb",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "7d2533c0e2b193b39473a71c94a60e0a183d980880722146c952df7d0a987064"
     },
     {
       "id": "infinity-fidget",
@@ -531,8 +533,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "04add00565a2212ccc0dbe6cc7373c39c1b4193b6ed5871ea1ac1fddb4c42897",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "bfbb7e9a881c1f979bf321dd7fe2a17b6023d97227d7f466419b3a5b18c8e14a"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "b3ae05f85d1b9e7f613c99487ac344fa176fc782e1c2ef69dd6942cc7d093403"
     },
     {
       "id": "gridfinity-base",
@@ -544,8 +546,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "5c5545bf866d01baccc730ee80d1c877b81771bd7fe411d7071f9a4e6c9d6592",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "b5d7da48b90d280d4ad82e19e84f72cb2737dfcb124a4a7f48418984d28bd3f6"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "cd9b9076e454734a78e243255a12d6b11a96257ccb4599ed7bb5c6f61a0c57af"
     },
     {
       "id": "gridfinity-bin",
@@ -557,8 +559,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "9e09114e4068bd4a880902342f7f7aa405f250ced590904e8e4134584e01e6ea",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "f2ebee60cc1f9a9e274f002ad9fea0fa9fc18b49bcf37a3cd04033494f9b28b4"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "28fe8e9f99813712e8dd53fd0c8a5d46ad319818f34569512c29dd175be63c75"
     },
     {
       "id": "vase",
@@ -572,8 +574,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "ed4efddadce3865a07fdceff39bbdcce9a4c388512251a9fdcaf883586f98c66",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "75fdce49de1893fbc96591fe21401717c6a74df47a1ec9548b7e8f13c8d3b88e"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "30c14ca9efcf54e5033b8ee5df499d8c3a53bb85766ff80c4a9e7207a68627f3"
     },
     {
       "id": "skull-keychain",
@@ -584,22 +586,22 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "a61041be3ca8aeacb8f93f92cb15c78e68fef000a848c43332a94f3e3cd59ad7",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "866dfeadc96999bee7867ac2a57c96f5ed79c8ad4303bb706b202976fa39f948"
+      "meshSha256": "7390e4d692ae24616a57e3ba7b6b83aada027866afd5bcc19af47fbc0686df96",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "8f76420650b8574900076bec8b94d15cb42799c7b3d78ba83cbe61db16b9e7e3"
     },
     {
       "id": "skeleton-figure",
       "recipe": {
         "id": "skeleton-figure",
         "params": {},
-        "elevation": 70,
+        "elevation": 65,
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "31977d1fb7babe6230d39bfb38f50df82d772c551e70d05b4491529a18773872",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "6cadf3f35740bae4720861eecad2f4abcf40a82353038f1e86644cea2558bacf"
+      "meshSha256": "01098bb45dcb25e4b677867b26f5b3fe35459fcb48704fb210422dd4724e7aaf",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "659d14b53056b4b2a8c319efad83eec440cf79a2349b3fdd583399227b5d5bbd"
     },
     {
       "id": "holiday-ornament",
@@ -611,8 +613,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "84de411b690dd7392c2067acb27b07fe814c33caa3047874b5ecc296e6ae1ab4",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "cd5e2767f474c1827e7585910ad3bffb90a7393feee61c59aaac8ea502bd321a"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "35943b847e1bb233388f9a3385c5c508c4107580a729fa3708beb2e6075ba5b6"
     },
     {
       "id": "holiday-ornament-sledding",
@@ -629,9 +631,9 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "340cbcdfe00c10cffdbbca1e9f06a38ebb3d314700b1b8d5ffe4f3680117ce10",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "3eb0631031af5ce00acc198f23091055d06872ba62630fb67a4f11e0b6bf47bd"
+      "meshSha256": "de7521f38f2a312b3a48e87920cecd2b169efbb0ef7eed079feb51c27d0ccf60",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "5d2053d31668d74b3d4547c7368feb208edc5f9f94acb5980a1c8f7491643089"
     },
     {
       "id": "holiday-ornament-reindeer",
@@ -649,8 +651,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "c2184c720159b95e52cdba80296b2500ef984627435d36ccddddefa7126e74b1",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "ee05e56cc3abfe2bc03f8b2bdfe8ba3f634777d1597a5f8c95233051b7b54a15"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "6a127101071519d1fa109b78b219b07d8d2e7da7a06d6094050cb2d6c6e72e3a"
     },
     {
       "id": "holiday-ornament-winter-tree",
@@ -668,8 +670,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "e2aa8f361c0249daa1fdc9b8ae6832aeb9eecbcec226b044a46aae4cf73d5c38",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "48ccfd5729f0bb8c4e6bd7f9f17ccd086b74f863da173ae847f511ee77fc2ac4"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "b346d7c4f086c84799ca247851783e4e8a59e0b5c268f62105e8619a1ca3e5f4"
     },
     {
       "id": "holiday-ornament-snowflake-lace",
@@ -686,9 +688,9 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "07089b451288939adccb139a782ed3db456ecbc996b9a2373da32b2736eb4407",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "c74bf05bfae99c39c6bb6373f7d038252674021f4f568d2b4e8e7c4a3b9f3dec"
+      "meshSha256": "78defbd11fe8f200e09d868bf64ac43a4225ae34fb5a304bc80fca942a3e9c4b",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "efa0573d0be659f1c16ce12a83073a18f89cfe655ba50421cb98427fd5c50119"
     },
     {
       "id": "holiday-ornament-woodland-cutout",
@@ -705,9 +707,9 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "910d9decbe142d042c0db758e05e796756eeef029bac4ed0d69ef58896e525ee",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "276c4e0d0cfcc83c7d8af25e795d727cf8fb817764be7e753f62029a2a8c070c"
+      "meshSha256": "1329d0e537a3e7c0509054607b07a069e4eb75cf240a9694ef545fab5e385fcd",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "ed598afd1edee415e702eb81172227758567536be82f51bf19d7ba5d1980e96e"
     },
     {
       "id": "holiday-ornament-round-photo",
@@ -725,8 +727,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "40eb04128df4e18c14ccdfc5b2029ff08dd2ee3f791a4113f449190391cff8f9",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "13ed3916ebe3d7d07c37fd0f7eccbb058be171e60d12212b683d48092f315d41"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "5598b76c576aea8220ef39045665796a5564e29f4edac99e28862c529dae5897"
     },
     {
       "id": "holiday-ornament-square-photo",
@@ -744,8 +746,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "78f25dc18c0eacf76c5c5c16bf96b06ffeb3ba85438deb3b016a2f246beac704",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "1c07b1b2edd749edda563fa21b14e1b89fab2f96b3bc2f446c4f6317f15cecc7"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "a27773826dc3ef304adae679cd055f88ddc0f586399da68cc195342a26a3c078"
     },
     {
       "id": "catalogue-vase-dune-r1",
@@ -799,8 +801,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "c44c0e21486f6e5ec462e17e704c237ad1d80a54896c41fbfbf4da2ca019cb4e",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "9b4d501b02ba25a1a60e7ef56182b8c2b974a608d137e0bd0cd9fcd22f7bf62d"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "4ac152dcbfd023fc65d79ffc0057282aa65c12f55bd7f34ae9a7359a1c35c4f8"
     },
     {
       "id": "catalogue-vase-dune-r1-detail",
@@ -854,8 +856,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "53171d9c21b6f1897a4e8bd9dd61c7dcdef7a2543a3bf9ceb4efff651d5d793a",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "ad29e18c598de1d2a487407239c32c94fc60df560af73b219a12aa43078605ce"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "5e878655f4176d8c3950835c636b556610cbbc24fde81038ab5edba53a99a155"
     },
     {
       "id": "catalogue-vase-blossom-r1",
@@ -901,8 +903,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "505ae34bf4c313b252603f563c2104a20d691da35676245ae7927dca433a46fc",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "9459a5daa1ebb29504842f21cbc9bd7c4d73b609ade8ba3ae0941b1849a07902"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "7bcd2dabc63bd9e0d77df046c83275a181d5c27c5d55b26f742f6ccc2d98f19b"
     },
     {
       "id": "catalogue-vase-blossom-r1-detail",
@@ -948,8 +950,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "68cedae868256e8b9fedbf79ebb48cdb46cbeaf91a64a5bc23801bbec9b132e6",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "12de3bcaeec7e7d68c85e541d073786af27664fecbabb491cb9ae46ade7dc6f9"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "6e0d0f183bdd3857a4061987559308e3754ea2d992967d6918ef16377372d47f"
     },
     {
       "id": "catalogue-vase-faceted-planter-r1",
@@ -995,8 +997,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "b504490c38ecd7d64003800619a9c6600e805a10a662210a52587a562f811a88",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "57a1d1ea5e119e6bc4df10fcfdc99195d5ad8962ca7b28b211e76bdf59181e3e"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "23ac656e6327c5f8a6596c3619716074bfdcfc7bc5dd0c0c24aa3c50df6c1aac"
     },
     {
       "id": "catalogue-vase-faceted-planter-r1-detail",
@@ -1042,8 +1044,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "a6c2e878d97501a709ae75dfdc1c3f0a3820e1856f5b7fd3e15bf8ac1b72a0bb",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "b1ca5584a935d6ea390fbc094822e67ce2ff6d169c9dc89ba085589555d91653"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "176d4aa4a11ca0fc246e6548a23c4c39b2d236f774b8e7bd8847096f78ff8b88"
     },
     {
       "id": "catalogue-infinity-fidget-classic-r1",
@@ -1096,8 +1098,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "77e5be86831a43dff8136a854fd5a9c2aae67a3e3eb4320abc72ca7ba9ece4de",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "2ea240e041c0aab3976c5149daace487397a90061100869dce38ca482689e2a8"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "6f0383119b51acbb86ab50f561c2234c3cb44ce0f5cba560b693c0dc9780bc69"
     },
     {
       "id": "catalogue-infinity-fidget-classic-r1-detail",
@@ -1150,8 +1152,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "d1ce0a4cf311bce3f189ea52efb903ced16aa433750aaca081a72fcd18d4af7a",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "47d86fdc722c7fc2ef8a461cd09cc17e27fac9a4081fd50fee91b7380db4cb2a"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "e92aca45be92d085bce51e9b1de572543c4d550ea35b59822afb3e325f01881d"
     },
     {
       "id": "catalogue-infinity-fidget-knurled-r1",
@@ -1204,8 +1206,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "ec9efb522f32089c1042404b38e351fd7c4f14b9a7d492a09b593fd7c7b331bc",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "110d97af1ff549141c798f0cbfb2e1dcf0658f985252c17a3792c964fa338f38"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "00d3c08b3e7853105a05ad6973029c871260f4c71d4e931a359c98025a86837e"
     },
     {
       "id": "catalogue-infinity-fidget-knurled-r1-detail",
@@ -1258,8 +1260,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "a95904fa0ed50b03cf8b51036329d4d3da5656608fcd8981290e796edc129b5d",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "510d23dd36a574e775732d8aeb57ad7925f36ee75c2edcec7c67e2dc4a6f8003"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "77cd31cebe27f82ef63cdec50b89c60c7fbdb72ff5bd04790eb74b53378f3d54"
     },
     {
       "id": "catalogue-infinity-fidget-spheres-r1",
@@ -1312,8 +1314,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "b0cb9cc36454f36430e7560453a5d2fe61cbe39d79b39512910c18126eed7d8a",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "15f08fbda6929e6b56658c3ce3403500d39f1c2772ea051c32c947675c62c816"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "694e2e8a7b1dada44f9a779fa761165b1683b7de2906cb029d3763093033baf1"
     },
     {
       "id": "catalogue-infinity-fidget-spheres-r1-detail",
@@ -1366,8 +1368,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "4e2a235e1bb5ec826e60e8c2e46501f6620c7535e41590f88223f476cd721069",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "c05918b1ea1fe7f962225ef29b72832ccc3279259c3e5da5938352c1f39cae9a"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "351b3a908ce731ee766d8ec357135087341b090c762c44bbf9ef9888884f4bd4"
     },
     {
       "id": "catalogue-route-shield-route-66-r1",
@@ -1375,6 +1377,7 @@
         "id": "catalogue-route-shield-route-66-r1",
         "generator": "route-shield",
         "params": {
+          "shape": "us-route",
           "top_text": "ROUTE",
           "lower_heading": "",
           "lower_text": "66",
@@ -1383,7 +1386,7 @@
           "top_font": "inherit",
           "lower_font": "inherit",
           "width_mm": 80,
-          "height_mm": 88,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1400,20 +1403,20 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#ef233c",
-          "lower_color": "#2797e8",
-          "text_color": "#ffffff",
+          "upper_color": "#ffffff",
+          "lower_color": "#ffffff",
+          "text_color": "#171717",
           "back_color": "#171717"
         },
         "elevation": 55,
         "azimuth": -65,
         "output": "catalogue/route-shield-route-66-r1.webp",
-        "configurationSha256": "f3b98578c1aa18b7d710439ea583ba5f0104b2a2e75867491798ea912e5f05b5"
+        "configurationSha256": "ab9b3d7221c748f0c54d2f1204a1487b36ef63fee1dd604caed849f4c2fd108c"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ce9c3480ce3e965337523715df52684223a9f9720877db2c0ad778a60b17c5a3",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "3ec1d939e2718d7e13756510b1fadd62122cf6368601847525af2a997c7ad8ea"
+      "meshSha256": "33fc5220ff8c431380df2825cf040357b5fadc7435e87b49df74906e63388ade",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "b8df42a2ea80451f1849c89a2ee4df3a1fc6f7eeeef697da2b35d030b8d2c93e"
     },
     {
       "id": "catalogue-route-shield-route-66-r1-detail",
@@ -1421,6 +1424,7 @@
         "id": "catalogue-route-shield-route-66-r1-detail",
         "generator": "route-shield",
         "params": {
+          "shape": "us-route",
           "top_text": "ROUTE",
           "lower_heading": "",
           "lower_text": "66",
@@ -1429,7 +1433,7 @@
           "top_font": "inherit",
           "lower_font": "inherit",
           "width_mm": 80,
-          "height_mm": 88,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1446,20 +1450,21 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#ef233c",
-          "lower_color": "#2797e8",
-          "text_color": "#ffffff",
+          "upper_color": "#ffffff",
+          "lower_color": "#ffffff",
+          "text_color": "#171717",
           "back_color": "#171717"
         },
         "elevation": 80,
         "azimuth": -90,
+        "pose": "back",
         "output": "catalogue/route-shield-route-66-r1-detail.webp",
-        "configurationSha256": "f3b98578c1aa18b7d710439ea583ba5f0104b2a2e75867491798ea912e5f05b5"
+        "configurationSha256": "ab9b3d7221c748f0c54d2f1204a1487b36ef63fee1dd604caed849f4c2fd108c"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "327cea04baa55739884f4d31f7e5f0d727b521c8695d72c8d772dd69c1fbcff1",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "a32bd9f44b253b5e5341237b1ac54fccd47e2458ef5dade98a0457f8dad7a418"
+      "meshSha256": "7cf6c28c2ae40caa18876483a7e3ecb738531bda22af8487a39c74f98e1c3141",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "b291f7a99a4bf7ea21963f89baa491023e304e55938c8011b90505d760b8d63f"
     },
     {
       "id": "catalogue-route-shield-i-95-r1",
@@ -1467,6 +1472,7 @@
         "id": "catalogue-route-shield-i-95-r1",
         "generator": "route-shield",
         "params": {
+          "shape": "interstate",
           "top_text": "INTERSTATE",
           "lower_heading": "",
           "lower_text": "95",
@@ -1475,7 +1481,7 @@
           "top_font": "inherit",
           "lower_font": "inherit",
           "width_mm": 80,
-          "height_mm": 88,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1492,20 +1498,20 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#ef233c",
-          "lower_color": "#2797e8",
+          "upper_color": "#d9261c",
+          "lower_color": "#003f87",
           "text_color": "#ffffff",
           "back_color": "#171717"
         },
         "elevation": 55,
         "azimuth": -65,
         "output": "catalogue/route-shield-i-95-r1.webp",
-        "configurationSha256": "6f0a7d7af8818bf3b1fc7ca8866b034c2b199eaec4b9259060dabf502e5c12f7"
+        "configurationSha256": "e6a50d490c636a8f604a61a5dd2503896ad0471c9f5825d12c2967925ec9abe6"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "c2a28906dc0f0a60e5efae62553f50fd474c052a7dea0d5fe9f4acaf9419753b",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "c6010bf40f962814e9d2ab917e95de57f09c3d9af3ba45dbfe2fd704e2edada8"
+      "meshSha256": "9d99f0270585400b83d6d0b929afaeb9ace50a6cf8d13c08b37f49dca264c872",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "9f0904012ea47701a9342b7d0040d721ac5711a72c2d1d0a79e1104363761bc4"
     },
     {
       "id": "catalogue-route-shield-i-95-r1-detail",
@@ -1513,6 +1519,7 @@
         "id": "catalogue-route-shield-i-95-r1-detail",
         "generator": "route-shield",
         "params": {
+          "shape": "interstate",
           "top_text": "INTERSTATE",
           "lower_heading": "",
           "lower_text": "95",
@@ -1521,7 +1528,7 @@
           "top_font": "inherit",
           "lower_font": "inherit",
           "width_mm": 80,
-          "height_mm": 88,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1538,20 +1545,21 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#ef233c",
-          "lower_color": "#2797e8",
+          "upper_color": "#d9261c",
+          "lower_color": "#003f87",
           "text_color": "#ffffff",
           "back_color": "#171717"
         },
         "elevation": 80,
         "azimuth": -90,
+        "pose": "back",
         "output": "catalogue/route-shield-i-95-r1-detail.webp",
-        "configurationSha256": "6f0a7d7af8818bf3b1fc7ca8866b034c2b199eaec4b9259060dabf502e5c12f7"
+        "configurationSha256": "e6a50d490c636a8f604a61a5dd2503896ad0471c9f5825d12c2967925ec9abe6"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "c60f4748c43a935b44f06f2b9c47f20177d10118f4c8560df184a9ab9fe39fde",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "e7037d83de2cb5058c86bfb6126767c7cf86e4ab3fb6dd6f7e1d91a1950b0c2d"
+      "meshSha256": "640d3d80c3cb308ff4dd8bd35d121d84e521ff9405243a6ed1ea355dd22c986b",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "bf6da44046b80e14c0d681c624c1c5eca34ee5f23e7699ae3c5d3e205728d64f"
     },
     {
       "id": "catalogue-route-shield-us-101-r1",
@@ -1559,15 +1567,16 @@
         "id": "catalogue-route-shield-us-101-r1",
         "generator": "route-shield",
         "params": {
-          "top_text": "US",
+          "shape": "us-route",
+          "top_text": "",
           "lower_heading": "",
           "lower_text": "101",
           "font": "overpass-black",
           "font_license_ack": false,
           "top_font": "inherit",
           "lower_font": "inherit",
-          "width_mm": 80,
-          "height_mm": 88,
+          "width_mm": 100,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1584,20 +1593,20 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#171717",
-          "lower_color": "#171717",
-          "text_color": "#ffffff",
+          "upper_color": "#ffffff",
+          "lower_color": "#ffffff",
+          "text_color": "#171717",
           "back_color": "#171717"
         },
         "elevation": 55,
         "azimuth": -65,
         "output": "catalogue/route-shield-us-101-r1.webp",
-        "configurationSha256": "499a3b7ae3045835af3777b9f82ce3ef519e5858c7952de69bcfe200acd8c53a"
+        "configurationSha256": "fd91d6384d1537322aab06376783d4001bc19e4b42c77bdc7fdf4af55f107c5c"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "08736f02a8eae3d7a1920fe1380c2d658c5912d8dd23b79da8f5cf8139a86056",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "5656c4ae77206bad26097fe6d332435d096a91039222dd612fdabf2f97568804"
+      "meshSha256": "1d93371af80a84a277c60326dc0ab7b5868880935a84f9d8bbb9dde81a641543",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "9dcb6e88c0abc52bd93aee492f9b56ca15467ced595d6d636de0ee865d6e5c23"
     },
     {
       "id": "catalogue-route-shield-us-101-r1-detail",
@@ -1605,15 +1614,16 @@
         "id": "catalogue-route-shield-us-101-r1-detail",
         "generator": "route-shield",
         "params": {
-          "top_text": "US",
+          "shape": "us-route",
+          "top_text": "",
           "lower_heading": "",
           "lower_text": "101",
           "font": "overpass-black",
           "font_license_ack": false,
           "top_font": "inherit",
           "lower_font": "inherit",
-          "width_mm": 80,
-          "height_mm": 88,
+          "width_mm": 100,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1630,20 +1640,21 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#171717",
-          "lower_color": "#171717",
-          "text_color": "#ffffff",
+          "upper_color": "#ffffff",
+          "lower_color": "#ffffff",
+          "text_color": "#171717",
           "back_color": "#171717"
         },
         "elevation": 80,
         "azimuth": -90,
+        "pose": "back",
         "output": "catalogue/route-shield-us-101-r1-detail.webp",
-        "configurationSha256": "499a3b7ae3045835af3777b9f82ce3ef519e5858c7952de69bcfe200acd8c53a"
+        "configurationSha256": "fd91d6384d1537322aab06376783d4001bc19e4b42c77bdc7fdf4af55f107c5c"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "0c36dbdf098098105994157ff5185cdc525f69ad45b6a2959cd07885e50bd4bc",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "95afa73127b6e6424f4f6f63dc92607fbd8b72268a495b03a5190f86f8011000"
+      "meshSha256": "a36ef2be1c9d911892b64c431b8b01080a7b247f2d3fa30efb6afe50a8e14b5c",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "de39c046a6c0d11708d4e4c7d6090b6e64a6be6d64b31adea184894d42b418be"
     },
     {
       "id": "catalogue-wifi-tag-placard-r1",
@@ -1688,9 +1699,9 @@
         "configurationSha256": "f0ede4d7668dd49dea4a5f391958d447483ed0c9269508efe776f1ab1d77c6c3"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "0470f9331f3a4eef2bf9838d380fbc041ca1346aac42e524330bf32005566ebb",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "4400dd5994f52359f50f78e055dedac2ca13ebe70f524fbac74d3947b2f3e465"
+      "meshSha256": "4534aa06d2ecc9ceb04b3f8f6373f61ed7b2f590cbf807c90db37bd38fef9c17",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "9514f28bce5a04d67aa4fefedc820bc09d1fa69703a26587e9810f45a503c884"
     },
     {
       "id": "catalogue-wifi-tag-placard-r1-detail",
@@ -1735,9 +1746,9 @@
         "configurationSha256": "f0ede4d7668dd49dea4a5f391958d447483ed0c9269508efe776f1ab1d77c6c3"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "d58b4649fe97c46eb077b944f93f75f96071065951be42b15666e1bad1598b75",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "4d584d472f541ccdb372afbb10d30cf9c70084c391706173c21e1c912b4c1257"
+      "meshSha256": "2fafc813e2c69040e48e71b8eb5fee5ef6882372e63bac9173cbdbb6a15dcb1a",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "4bbd659c0e90e55c33143324cf80230b4c995cb922d4ba7db4c8b7dcd1b7ec49"
     },
     {
       "id": "catalogue-wifi-tag-keychain-r1",
@@ -1782,9 +1793,9 @@
         "configurationSha256": "dcf82857feb92c045cc57b47583f46a1ffac6ddbf8e2ebe1a2098340c4d00385"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "f150aed406917de46ecff8e07e5fbe760c395d601afc627bcd7770a9e27ecc7d",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "7456a4ba38e97bb2d4aee0f7f17e84c16ee08db0d65436e369e256a2bcafec20"
+      "meshSha256": "8e0b0fb8488e915fbb2fd333a5fbd3e0dff967349c00ea6bedd0112348fa02e7",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "ab7e7fe6d76cdc34a46f3d89042ee6b22f24b47b21172a14232e6dfc3496e28c"
     },
     {
       "id": "catalogue-wifi-tag-keychain-r1-detail",
@@ -1829,9 +1840,9 @@
         "configurationSha256": "dcf82857feb92c045cc57b47583f46a1ffac6ddbf8e2ebe1a2098340c4d00385"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "65e9b0c2fef65246469c4d1d5cad97c2b09b42d2b9554bcc5700b7c213513106",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "9af076176e298f027d4472591d25e5c70ec43ae41218adb79c77b40065adfd70"
+      "meshSha256": "e19aa190cf72662c075b1b1bca3eceea53f9a2818ea270de6bc5338585f35d38",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "bd8b7e09e0f2767e47618035c1312656671fff9e8e6b06b7fc66388542196b6e"
     },
     {
       "id": "catalogue-wifi-tag-card-r1",
@@ -1876,9 +1887,9 @@
         "configurationSha256": "3a65aa7cfda5df885e226b8210f9b918a752d52996faf123f71661aef2380afb"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "50a39e3f7decfc7099b3754965826adf86a6c6f8d9a632c8f340ba02d2d1db7e",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "aa9b0d828bdc087a1fc50486076cb2718ed1dbd50d16ba8e5a41af9c4eb727ce"
+      "meshSha256": "a5c438fc5e076e875e629b89ecf062dcc0bcfc4e96446ce827c7b0718b2a1332",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "05bb952e4f485a5a0e08ac61697c508edb977ae9fb5d4b1fab2ed8b8362a4288"
     },
     {
       "id": "catalogue-wifi-tag-card-r1-detail",
@@ -1923,9 +1934,9 @@
         "configurationSha256": "3a65aa7cfda5df885e226b8210f9b918a752d52996faf123f71661aef2380afb"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "36fc7aa3ad3aa17772e55607cf5e832ea18cb587cc342a873b018457763b5ea8",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "50bcc01afeb9f21c12524eab91b332096e4ecfe7469b4f2bfcffe5e3ca767c9e"
+      "meshSha256": "5abd1346ad749c9bff4b5195c7c405d6c8fdda193167af213ce0b70cdff7492c",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "5fcb3a47fc08c7bac9db730a5584450415220a8915019d6391830df0eea603b6"
     },
     {
       "id": "catalogue-rating-card-toilet-r1",
@@ -1969,8 +1980,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "310ac3e39a640223b16800673b0075596315b56a151720c7bfece3cbd43d5495",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "df28419254f8a39064eff38204b473a9c1a28879308c46a570fe8e5bb6c9d4b8"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "13222687131ae971d120208bf14de8bd8c312d4e93d912e261b4785153ca5ce7"
     },
     {
       "id": "catalogue-rating-card-toilet-r1-detail",
@@ -2014,8 +2025,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "4d1d2a18ef9767af465305ffb98176d85840beb5199deaaaefc9d3e15bb0726e",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "1578efab6518631ffddcb61192d5bfd128bc3a38c3c38fe40a0cbebd34ebb8dd"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "d95a0bf1d15dc78077fd69de30c3af2a267f05ab0672b4106a20dd9b1c59dd4c"
     },
     {
       "id": "catalogue-rating-card-mug-r1",
@@ -2059,8 +2070,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "61075311db763c790eddd7e8ccd3ebc2195711a14c7cb91492f739a81355cd3f",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "682ec83f0e78d666f1532f5ec31884a58152d837d8c01598d041e9a96ac5303c"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "dc7b30dca38c16fdd3046e2e0099ec7a78822050fc69bd9de07c2bb050e70359"
     },
     {
       "id": "catalogue-rating-card-mug-r1-detail",
@@ -2104,8 +2115,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "de02682ea4d0790b02c7a1f390978379f2c3b448863d6b2816e46ded343df776",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "978b552973e0821282c775aefea69eb22272157802a7d29b6229d7322c56e5ca"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "c0e6dc18c8af32f6d547803562cb583f593d1832553432869a1e08f9c6bef635"
     },
     {
       "id": "catalogue-rating-card-five-star-r1",
@@ -2149,8 +2160,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "65e13e46b61e2f1c2d0693caacf55c8d877a5d13b7ec0f6ff01ad00418563ba3",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "55f9095a489251a864f07cecc7d91182cab3ce1d7d20318161b86f09ac17a1a7"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "48b9f888d4a787197853fb77cd103d30b42eaa6799543e72f16bd9cb0668c970"
     },
     {
       "id": "catalogue-rating-card-five-star-r1-detail",
@@ -2194,8 +2205,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "7b3ba88637090627aa1956c4e23424180aa23495b22955ac8880cd91b0585886",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "11036a0f6940c773c4d8326c59123604090ef15375d59f72c13630b8ed2b053f"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "bf84da425b41bcb8eab10a7fbc6c8553e7fae4c053fb79f1a6a1c69105ff4674"
     },
     {
       "id": "catalogue-name-plate-classic-r1",
@@ -2230,8 +2241,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "147212f362df66ca5133e3a3225c689665808aa9a76265d4bdcc653571a26461",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "dc65b7de41a671caffc0039527459484db28283097e540f8b12e24f5c3f429f3"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "1cba5f7a9c7c3c05e0a1da225e202a13ec2942d05b0109d848e04596e7b4b5ba"
     },
     {
       "id": "catalogue-name-plate-classic-r1-detail",
@@ -2266,8 +2277,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "b445805a2886d85fd1bc31a5484a89005a8e8694c8b22dd981e07a0e0e8c9c71",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "763eda5b1b2c12b27484808b05e99d19d3e256f11e56027c39a3c6561a76cd6a"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "f0cbb7cc23172b5d3bbaa4b0c60a6ba32265c7e1e1fe1d8c6303252beaa5e092"
     },
     {
       "id": "catalogue-name-plate-keychain-r1",
@@ -2302,8 +2313,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "d4972a95306f719bf011d7c58fca715314fbe836f25c65e4e25969246f0164fb",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "91ce0d55ca9e70b91488797126905531512178d09588f55f108612439fccea34"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "fad0cc0861ed5e1153cc6e73bcdb75da5d0e205e04c694deb1ce3c8ed4748476"
     },
     {
       "id": "catalogue-name-plate-keychain-r1-detail",
@@ -2338,8 +2349,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "057714276840923d88c6cf3c9bfd469d4ef7e5bb874c52b94474e8179e1730d6",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "4626b6bc27e24af8684dbdd860d4e74939aa0bd3e05d0daaed74eebfbcdb5af6"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "a2405d1cb44a730f65d410f95512420310bf8e8cf50fc9cbd835f560bbc62813"
     },
     {
       "id": "catalogue-name-plate-office-r1",
@@ -2374,8 +2385,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "7c462aad20dd727458d3dd66fcc8f729d6bbe99acc8ce4dab63b52a6065f78cf",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "4697d28a16b6b76279b490acf5c356420ec34fa0f207b06517a595b43ce257ec"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "923c3130e1ac97c38ca94123074a3e8c3d99cd208297cdc9f3c51e1521a2854f"
     },
     {
       "id": "catalogue-name-plate-office-r1-detail",
@@ -2410,8 +2421,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "4683a395d7442011e0cd40aa7760ffb7e270e78580323c8b98a091b7a35cba19",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "4b42ad76a0a9b05777dbe6912b0fbe2ccf0e636b003fe4a01fbd01d49ff3d3e9"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "bdd10022d4042a36477aace996344516918bf1ee1fc00e87420de6e3dba88454"
     },
     {
       "id": "catalogue-pumpkin-cute-r1",
@@ -2486,9 +2497,9 @@
         "configurationSha256": "575d9c3b4f2c4ee5930db1211054031cb33a4943c2f6f55793082bac48c53b8d"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "3c9e1fed59bc7d772bb7a179b429fe7936395c37a4e59bbeb88e05b9e2000fe7",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "1e81bd1a0537c44fd4997702373ff4eb6d6c86851a3b985024c2b2960779525d"
+      "meshSha256": "a9304b2ec3af8cba0b69a0b0253c93c11499f0d42df61976c2b6107f6f29012e",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "076cb97965b68b347a7a3fbee638807ff2338441f79dc35b77893886229ccbde"
     },
     {
       "id": "catalogue-pumpkin-cute-r1-detail",
@@ -2563,9 +2574,9 @@
         "configurationSha256": "575d9c3b4f2c4ee5930db1211054031cb33a4943c2f6f55793082bac48c53b8d"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "53542bebdfbf83e31c74b6ad486ab57b26de6af5f3e13776412c4c7d5a649c62",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "0ab2e557a77553552c59ac177deca2dcecf47d50e17d388378332df111caf84e"
+      "meshSha256": "ab2d17bb6e6d4c3c4210faff52914cb8c25fe9e0c53e063d6bdccf71f2baa46d",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "5a63f09940df5a948e9effc408fc79b3643f117f235b1af2592f0bdbd3d41868"
     },
     {
       "id": "catalogue-pumpkin-witch-r1",
@@ -2640,9 +2651,9 @@
         "configurationSha256": "b7a4c69be2c3e722e222187d01e85580a10f04194849405692a9c2284a8d8bd2"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "c7c2407ab587c1bd602ece408c75cef6d32968d607d139514b862a35c064f928",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "a3da0f3c79e96d1ecde2850f3d10df0ec43fc44ae56e4505ceada4d5b410f469"
+      "meshSha256": "c3f56b542fc93041bf3d78f57f860d24c182ba8302b35db3131f4e88af26988b",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "81725f0a3d48f9393d3912c8bb4b72a326d4e9277422db559b76696d02c50369"
     },
     {
       "id": "catalogue-pumpkin-witch-r1-detail",
@@ -2717,9 +2728,9 @@
         "configurationSha256": "b7a4c69be2c3e722e222187d01e85580a10f04194849405692a9c2284a8d8bd2"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "dabfe17ef215e7fd7acd0df5be5e3a464a4b0fb6e4e9f87b76596d06f0b271cb",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "8458768abc5e8efd1eea3b22d90f375ba7dcc769a338410d14a559c25b733c73"
+      "meshSha256": "a8a0f24dce5af6c9b6c27fbb5f7f53da72110d25b8aa04c098556b64fc6e30b9",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "64f8a7c7cb10935346d38f7182e6fe653bec5001bcaa8ea721c9b8dd261a81fa"
     },
     {
       "id": "catalogue-pumpkin-lattice-r1",
@@ -2795,8 +2806,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "40f3c4cee08bc0726b9265542d7da900503e81252d2943bed363fd1561277895",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "2c122929868e3f1ab94be83e45eab010f6bd8b9ff0e77eb0caaf32507bf5aaa2"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "250885b3abadc9b44d4abd248e1043fec1e4682cf6d8556eb7f753d3dc34a7ec"
     },
     {
       "id": "catalogue-pumpkin-lattice-r1-detail",
@@ -2872,8 +2883,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "66e107684293f2636827d63896f780d6e675e0c37b0b77ba71b2fa55aecc6858",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "89c6e9a242b53d84644f89a477b36563670e2dbb48ecc0d797a4b45a95ceb377"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "d41adbe14e0dcbae8650fc1d75b59acc4858605654c55cdab6b2c41589afe9d8"
     },
     {
       "id": "catalogue-display-sign-starter-r1",
@@ -3142,8 +3153,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "7e2e04f8033e49ec6d9378a7a929bbbc6bb24bc8fc773b9625e3be3591ef9b16",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "8ebba4e10f01aea582e7020740e305c53df910225ec2229a9cc65376e572d6c9"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "cc4fe763256b7db425a9875299e4e0fe202a4e6fe92a14fe5c09ce26a26966d1"
     },
     {
       "id": "catalogue-display-sign-starter-r1-detail",
@@ -3405,15 +3416,15 @@
           "h2_color": "2",
           "h2_font": "inherit"
         },
-        "elevation": 55,
-        "azimuth": -90,
+        "elevation": 65,
+        "azimuth": -60,
         "output": "catalogue/display-sign-starter-r1-detail.webp",
         "configurationSha256": "132848c0b4c22d32ac95909e88230bda860b1be9af289d26d2251521cb3d1412"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "94c649ce267d477840262de999551cb7aa5ac8800f6b96d2b8f66e0bc91a4b7f",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "93c7aeb65755e1b645bb19a298daec30a53615b2be4932239fc7e80f0a5af4a3"
+      "meshSha256": "fd60d381a6e1fff2afc693e5e545392f7296d430cfa0c7d4b44eb9b45e9c8a54",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "ec02a14c2c37ed19495e71081422dae3ce69461bca68d4f1caee981840cca21c"
     },
     {
       "id": "catalogue-display-sign-no-cards-r1",
@@ -3682,8 +3693,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "d69329b3e3440933dbd9ea2e506ac7ebcff59cabd0df5b1eff8be3aaff294df8",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "deb9f1a667ab3d9de9b436209e9375743e7f529c8d9e3fc7ea90c71167d424f6"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "c15e22f9e762a4753dad41c656ac9f510730c1091a0ddea2a3ed0639822462dd"
     },
     {
       "id": "catalogue-display-sign-no-cards-r1-detail",
@@ -3952,8 +3963,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "adba2ed75bf01f95bf319ae8f2aa704fe1f3c0cea26c41b774ee47fadda8200c",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "41c67c1f27f48bb6420240220cde723546c8a490cc954e154533cdaaba9a55fc"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "e3788d5c1c47c726bd8c0a73506656ce4aaae3a1a731ed4008416b270cfc4587"
     },
     {
       "id": "catalogue-display-sign-sign-only-r1",
@@ -4215,15 +4226,15 @@
           "h2_color": "2",
           "h2_font": "inherit"
         },
-        "elevation": 30,
+        "elevation": 55,
         "azimuth": -65,
         "output": "catalogue/display-sign-sign-only-r1.webp",
         "configurationSha256": "4487fffe51dfb4f2ce1f88c811acb6d6b13fb1e2e0180a392ce4f0200c64a8cc"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ef4b3a8d3e7b3d670a040ceade9b3265c443f9563a6ff1351803e56552fffe53",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "cabb95d4efd53e781c24286e356a6b8d1dc4b8a042015f488a63e54696c53a42"
+      "meshSha256": "bf207271bc09476281877ef4058606e3f8f9261ee96fb0e8585b5550e8c501a6",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "9a634807e240897ad2b12a07aa7abb7d6982a1451d49ef5fb6cd8055852f8bc7"
     },
     {
       "id": "catalogue-display-sign-sign-only-r1-detail",
@@ -4485,15 +4496,15 @@
           "h2_color": "2",
           "h2_font": "inherit"
         },
-        "elevation": 55,
+        "elevation": 80,
         "azimuth": -90,
         "output": "catalogue/display-sign-sign-only-r1-detail.webp",
         "configurationSha256": "4487fffe51dfb4f2ce1f88c811acb6d6b13fb1e2e0180a392ce4f0200c64a8cc"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ffe44021ec120b24b7c8c3a695d3eb46b0d9680be3e1b4fb5e052c47c4ac7cab",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "5119ce736eb8f9ec61ca6f4ed9e9e0de8851f0729aa0683174e2fa798f33a236"
+      "meshSha256": "fb593ccb4639be7cba9b5276be7a6edc24fef0f61dbaf00ad759a0974c1ed59b",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "117f8bef7c4e84a772a7cf8e6ae68c90e576125da94828df21ffdc6f9776d56b"
     },
     {
       "id": "catalogue-gridfinity-base-standard-r1",
@@ -4522,8 +4533,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "933adc90d306427ecae00c4c8f84d9ef0194abf89f7009f1392fce8d776c2ab7",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "25aa1309e7d74ff39d3e26a1248b452d86e2a31979dd447f62cfa80dec5cd0e6"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "330531ece2d38561d5d13292eb5af9731d135ce272dec69392bfda17ef793485"
     },
     {
       "id": "catalogue-gridfinity-base-standard-r1-detail",
@@ -4552,8 +4563,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "c437204eb8db11e0856c8e78a4b19dcae7cbbd48b0d6c7af59701e31444ce701",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "aff5b873ad4c2ac87480ee354bd2af44c0a42a0b340662eeab698aa88a8c0393"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "960e2becd5b68e2ff5e62e165d0a65cd1bd2aa8bff2b554c0f0b60c4abbe077f"
     },
     {
       "id": "catalogue-gridfinity-base-light-r1",
@@ -4582,8 +4593,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "71fd37b02810545835a094baa5c572adf053ed6eab11b626a2f0feb1362ef922",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "1076de96ab0c329beb60da2bee415a4bdbd8346d0de91da85f45133fdf423e3d"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "2f5fcb202beab13587fb09166f421141191b608c02951be4b5a74a7cd8c57848"
     },
     {
       "id": "catalogue-gridfinity-base-light-r1-detail",
@@ -4612,8 +4623,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "ab1b5570cae8051513b3f31df6bd105a1044482d587029786e95b3748eb9654f",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "66492c80844cac7af4c37975712b8e1fdc11d5ae682e4ff072a7c9ef03eae359"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "f6ea8af34a1439ec520f38664a19b016c5493a4bfb2d166d944f4afce16496cd"
     },
     {
       "id": "catalogue-gridfinity-base-magnetic-r1",
@@ -4642,8 +4653,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "99e580cedeb5117e37ce98448d6a6a979f2024f4b7f4c4a9c09c71cf280abf01",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "1909c2a796d75c9b4829544c41812231b6cb64f3a374de297d9ecdeeafb25a5e"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "f51470fb8813fe888cd459afc61e403802b77703f61d3174ad4ab3135a8f545f"
     },
     {
       "id": "catalogue-gridfinity-base-magnetic-r1-detail",
@@ -4667,13 +4678,14 @@
         },
         "elevation": 73,
         "azimuth": -90,
+        "pose": "back",
         "output": "catalogue/gridfinity-base-magnetic-r1-detail.webp",
         "configurationSha256": "5448470bba10b1ac230829108adf398e5f85af30a300dbd6e245299d3c79d203"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "a2ed19da840828267f8ec39719cbc40c71d47e19d690409be62711e9e4d48da7",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "a978f154daf279297aed2b3d3726b0d8da25b1278f1e39bcf35f68c1d9cb8a60"
+      "meshSha256": "b764773a3abf555aa4a99c55102b494e5fbbe4082e620d89220a03e9812141d1",
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "c5b9976128e5d347ced5fcfcd434e655d49cced54649869459b2c08ba01d8f5d"
     },
     {
       "id": "catalogue-gridfinity-bin-standard-r1",
@@ -4703,8 +4715,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "68b30a0cdddcc184e095e1f60b1c41ba92ada90c2c27037de45e4dfb68bf7370",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "39ff6c5fc92de64ff72b4ab21bb7377935884eb5ad810044752123263e903b2f"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "776fc3385c9a2e3246b855f58ba55054cd5665b409b3286663f829c5f8feb631"
     },
     {
       "id": "catalogue-gridfinity-bin-standard-r1-detail",
@@ -4734,8 +4746,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "fd5d15a787407ba917ecdd6700634ade561adbb488db4a41d9d4e2d3838f4a54",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "ed22f2ef66607ae227891e50d12371b8b4b7e6e1faab0841e374997bc7ea52a0"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "6084596bcc1a76327315c566c5c0ce7ccb48644e2eff7cd36e85184de8ddc761"
     },
     {
       "id": "catalogue-gridfinity-bin-divided-r1",
@@ -4765,8 +4777,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "9a5fa5fbd5c4fb7108f36640f0027186c8c69d0592d858544c446d1a86f98579",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "f47bd04e0bf2eb092d3ed3f5caa4fbaf60c75615a1436d505353351ecbafd4f6"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "3f4c0d94abc086338ba2782b82f212fadd1bf396b7c3a36226f520240905de9a"
     },
     {
       "id": "catalogue-gridfinity-bin-divided-r1-detail",
@@ -4796,8 +4808,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "42633577b546b76a58a82af28cc92961dd35e3e09297de974abcc1fc23a5c878",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "65d1a8c325fd64baa429ed61c5789f7025ed8346c92cea51a9e7d0727d021bbb"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "8617d28765a41cb0a9cc4dccda7e97bf8801e8511aa35602e9e1d95b2f283313"
     },
     {
       "id": "catalogue-gridfinity-bin-labeled-r1",
@@ -4827,8 +4839,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "cf3cff0dd436a22357a2d05b53fd2c20c8fca3097053b2624432b2f14aa75710",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "6108dd8d750d146537214c49650fa6f007103529fb53aa2b39cc748e1e3b3b3d"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "a042959523fa2abfb95b7dec4052d733b9ffdd58658871e3c777df54bf4c1aba"
     },
     {
       "id": "catalogue-gridfinity-bin-labeled-r1-detail",
@@ -4858,8 +4870,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "9c29c31876f526436dc1f76be70238809321b32b1db2361ca24979a5d2ee34e8",
-      "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "5aac6de5504f4a2ff68afe2b3a8595b2269079f973750b29efe2db3bdb794375"
+      "studioSha256": "9aa7599029c90270a6893e5fbea68888afa494df25ded230b95344f06062b04d",
+      "sha256": "92ddeee69385c0dd9127979e3eb9ed47123e6283d54d8f3969518463cd3d4050"
     }
   ]
 }

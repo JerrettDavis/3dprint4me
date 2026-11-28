@@ -3,6 +3,12 @@ const rect=(x,y,w,h)=>[[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]];
 const ellipse=(x,y,rx,ry,n=40)=>Array.from({length:n},(_,i)=>[x+rx*Math.cos(i*2*Math.PI/n),y+ry*Math.sin(i*2*Math.PI/n)]);
 const roundedBase=(w,h)=>{const r=w*.045;return [[w/2-r,h/2-r,0],[-w/2+r,h/2-r,90],[-w/2+r,-h/2+r,180],[w/2-r,-h/2+r,270]].flatMap(([x,y,start])=>Array.from({length:9},(_,i)=>[x+r*Math.cos((start+i*90/8)*Math.PI/180),y+r*Math.sin((start+i*90/8)*Math.PI/180)]));};
 const beam=(a,b,width)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),x=-dy/l*width/2,y=dx/l*width/2;return [[a[0]-x,a[1]-y],[b[0]-x,b[1]-y],[b[0]+x,b[1]+y],[a[0]+x,a[1]+y]];};
+// Tapered round-ended sweeps retain a broad, printable backed silhouette.
+const roundedBeam=(a,b,startWidth,endWidth=startWidth)=>{
+  const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+  return [...Array.from({length:13},(_,i)=>[a[0]+startWidth/2*Math.cos(angle+Math.PI/2+i*Math.PI/12),a[1]+startWidth/2*Math.sin(angle+Math.PI/2+i*Math.PI/12)]),
+    ...Array.from({length:13},(_,i)=>[b[0]+endWidth/2*Math.cos(angle-Math.PI/2+i*Math.PI/12),b[1]+endWidth/2*Math.sin(angle-Math.PI/2+i*Math.PI/12)])];
+};
 const bounds=polys=>{const points=polys.flat();return {min:[0,1].map(i=>Math.min(...points.map(v=>v[i]))),max:[0,1].map(i=>Math.max(...points.map(v=>v[i])))};};
 
 // MaxRects packing includes EVERY physical piece. Relief is clipped to these XY
@@ -109,7 +115,13 @@ export function sceneKitLayout(p) {
     }
   } else {
     const x=-W*.27;
-    const deer=upright('Reindeer',[
+    const antlers=[
+        [[.102,.451],[.077,.527],.025,.021],[[.077,.527],[.045,.59],.021,.014],
+        [[.083,.509],[.035,.53],.019,.012],[[.064,.555],[.018,.57],.017,.011],
+        [[.139,.45],[.178,.516],.025,.021],[[.178,.516],[.193,.572],.021,.014],
+        [[.166,.497],[.213,.513],.019,.012],[[.184,.54],[.224,.55],.017,.011]
+      ].map(([a,b,w0,w1])=>[a.map(v=>v*W),b.map(v=>v*W),w0*W,w1*W]);
+      const deer=upright('Reindeer',[
         ellipse(-W*.023,W*.243,W*.132,W*.074),ellipse(-W*.087,W*.19,W*.049,W*.078),
         ellipse(W*.063,W*.277,W*.049,W*.091),
         [[W*.025,W*.265],[W*.055,W*.365],[W*.10,W*.445],[W*.143,W*.421],[W*.116,W*.323],[W*.103,W*.224]],
@@ -121,19 +133,20 @@ export function sceneKitLayout(p) {
         [[W*.036,W*.225],[W*.074,W*.218],[W*.055,W*.109],[W*.073,W*.021],[W*.046,W*.016],[W*.032,W*.111]],
         ellipse(-W*.085,W*.018,W*.032,W*.018),ellipse(W*.06,W*.018,W*.032,W*.018),
         rect(-W*.085,W*.009,6,W*.018),rect(W*.06,W*.009,6,W*.018),
-        beam([W*.102,W*.451],[W*.077,W*.527],W*.025),beam([W*.077,W*.527],[W*.045,W*.59],W*.019),
-        beam([W*.083,W*.509],[W*.035,W*.53],W*.019),beam([W*.064,W*.555],[W*.018,W*.57],W*.017),
-        beam([W*.139,W*.45],[W*.178,W*.516],W*.025),beam([W*.178,W*.516],[W*.193,W*.572],W*.019),
-        beam([W*.166,W*.497],[W*.213,W*.513],W*.019),beam([W*.184,W*.54],[W*.224,W*.55],W*.017)
+        ...antlers.map(args=>roundedBeam(...args))
       ].map(points=>{
         const area=points.reduce((sum,[x,y],i)=>{const next=points[(i+1)%points.length];return sum+x*next[1]-next[0]*y;},0);
         return area<0?points.slice().reverse():points;
       }),x,0);
-      deer.kind='deer';mount(deer,x,0,[-W*.085,W*.06],6);
+      deer.kind='deer';deer.antlers=antlers;mount(deer,x,0,[-W*.085,W*.06],6);
     const sleighX=W*.24,runnerY=W*.062,seatHeight=W*.115,half=W*.165;
     for(const [suffix,y] of [['near',-runnerY],['far',runnerY]]) {
       const side=upright(`Sleigh ${suffix} side`,[
-        [[-half,0],[W*.13,0],[W*.205,W*.05],[W*.225,W*.11],[W*.21,W*.145],[W*.185,W*.15],[W*.175,W*.13],[W*.19,W*.115],[W*.187,W*.085],[W*.14,W*.046],[-half,W*.04]],
+        ...(()=>{
+          const points=[[-half,W*.014],[W*.13,W*.014],[W*.158,W*.035],
+            ...Array.from({length:10},(_,i)=>{const angle=(-80+i*25)*Math.PI/180;return [W*(.17+.04*Math.cos(angle)),W*(.10+.04*Math.sin(angle))];})];
+          return points.slice(1).map((point,i)=>roundedBeam(points[i],point,W*.028));
+        })(),
         [[-half,W*.09],[-half,W*.25],[-W*.13,W*.265],[-W*.10,W*.24],[-W*.09,W*.20],[W*.08,W*.165],[W*.135,W*.19],[W*.145,W*.21],[W*.17,W*.20],[W*.17,W*.16],[W*.13,W*.095]].reverse(),
         beam([-W*.11,W*.025],[-W*.11,W*.15],W*.035),beam([W*.1,W*.025],[W*.1,W*.14],W*.035)
       ],sleighX,y,'accent');

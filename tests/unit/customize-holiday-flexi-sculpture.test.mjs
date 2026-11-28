@@ -34,7 +34,13 @@ for(const character of ['reindeer','snowman','gingerbread'])test(`${character}: 
         for(let i=1;i<=body_segments;i++) {
           const group=wasm.Manifold.union(result.solids.filter(s=>s.name.startsWith(`Segment ${i} `)).map(s=>s.solid));groups.push(group);
           const components=group.decompose();
-          try {assert.equal(components.filter(s=>Math.abs(s.volume())>1e-6).length,1,`${label}: disconnected section ${i}`);}
+          try {
+            // A negative component is an enclosed void, not a detached piece.
+            // Float32 color-boundary reunions can leave microscopic cavities;
+            // retain a separate strict volume budget rather than count them as limbs.
+            assert.equal(components.filter(s=>s.volume()>1e-6).length,1,`${label}: disconnected section ${i}`);
+            assert.ok(components.reduce((sum,s)=>sum+Math.max(0,-s.volume()),0)<=1e-4,`${label}: unexpected enclosed cavity in section ${i}`);
+          }
           finally {components.forEach(s=>s.delete());}
         }
         for(let a=0;a<groups.length;a++)for(let b=a+1;b<groups.length;b++)
@@ -122,7 +128,10 @@ test('sculpted anatomy preserves bed contact, material separation and captured g
           const group=wasm.Manifold.union(parts.map(s=>s.solid));groups.push(group);
           assert.ok(Math.abs(group.boundingBox().min[2])<1e-5,'each segment starts flat on the bed');
           const components=group.decompose();
-          try {assert.equal(components.filter(s=>Math.abs(s.volume())>1e-6).length,1,`${character} ${p.length_mm}: connected segment ${i}`);}
+          try {
+            assert.equal(components.filter(s=>s.volume()>1e-6).length,1,`${character} ${p.length_mm}: connected segment ${i}`);
+            assert.ok(components.reduce((sum,s)=>sum+Math.max(0,-s.volume()),0)<=1e-4,'only microscopic negative numerical cavities are permitted');
+          }
           finally {components.forEach(s=>s.delete());}
           for(let a=0;a<parts.length;a++)for(let b=a+1;b<parts.length;b++) {
             const intersection=parts[a].solid.intersect(parts[b].solid);
@@ -157,23 +166,30 @@ test('full reindeer shells permit a small independent bend instead of locking th
 
 test('face and icing have raised surfaces instead of sharing curved exterior top facets with the body',async()=>{
   const wasm=await loadEngine(),p=validateParams(definition,{}).value,result=build(p,{wasm});
-  const upperVertices=solid=>{
-    const m=solid.getMesh(),vertices=new Set();
+  const upwardFacets=solid=>{
+    const m=solid.getMesh(),facets=new Set();
     for(let i=0;i<m.triVerts.length;i+=3) {
       const pts=[0,1,2].map(j=>Array.from(m.vertProperties.slice(m.triVerts[i+j]*m.numProp,m.triVerts[i+j]*m.numProp+3)));
       const a=pts[1].map((v,j)=>v-pts[0][j]),b=pts[2].map((v,j)=>v-pts[0][j]);
       const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],area=Math.hypot(...n);
+      // Shared boundary edges at three-material junctions are valid. Detect
+      // duplicate same-facing exterior facets, not merely their shared vertices.
       // Ignore vertical pocket walls, the bed and degenerate Boolean sheets.
-      if(area>1e-7&&n[2]/area>.3)for(const pt of pts)if(pt[2]>2)vertices.add(pt.map(v=>Math.round(v*10000)).join(','));
+      if(area>1e-7&&n[2]/area>.3&&pts.every(pt=>pt[2]>2))facets.add(pts.map(pt=>pt.map(v=>Math.round(v*10000)).join(',')).sort().join('|'));
     }
-    return vertices;
+    return facets;
   };
+  const assertSeparate=(a,b)=>assert.equal([...b].filter(facet=>a.has(facet)).length,0,'duplicate same-facing upward facets cause exterior tearing');
   try {
-    const body=upperVertices(result.solids.find(s=>s.name==='Segment 3 body').solid);
+    // Positive control: the classifier must reject real duplicate upward faces.
+    const raw=wasm.Manifold.cube([4,4,1],true),surface=raw.translate([0,0,4]),duplicate=surface.translate([0,0,0]);
+    try {assert.throws(()=>assertSeparate(upwardFacets(surface),upwardFacets(duplicate)),/duplicate same-facing upward facets/);}
+    finally {[raw,surface,duplicate].forEach(s=>s.delete());}
+    const body=upwardFacets(result.solids.find(s=>s.name==='Segment 3 body').solid);
     for(const name of ['Segment 3 face','Segment 3 details icing']) {
-      const region=upperVertices(result.solids.find(s=>s.name===name).solid);
+      const region=upwardFacets(result.solids.find(s=>s.name===name).solid);
       assert.ok(region.size>20,'detail has a substantial curved exterior');
-      assert.equal([...region].filter(v=>body.has(v)).length,0,'flush curved color cuts caused visible tearing in exported models');
+      assertSeparate(body,region);
     }
   } finally {result.solids.forEach(s=>s.solid.delete());}
 });

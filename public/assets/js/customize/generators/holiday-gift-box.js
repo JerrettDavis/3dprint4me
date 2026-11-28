@@ -1,7 +1,7 @@
-import {giftBoxDimensions} from '../holiday-gift-box.js?v=2ae09e45f99a7243';
-import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=2ae09e45f99a7243';
+import {giftBoxDimensions} from '../holiday-gift-box.js?v=6c2b187e9f41a781';
+import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=6c2b187e9f41a781';
 
-import {PRODUCT_MEDIA} from '../product-media.js?v=2ae09e45f99a7243';
+import {PRODUCT_MEDIA} from '../product-media.js?v=6c2b187e9f41a781';
 const option=(value,label)=>({value,label});
 const number=(label,defaultValue,min,max,step,section='size')=>({type:'number',label,default:defaultValue,min,max,step,unit:'mm',group:section,section,randomize:false});
 const writing=p=>Boolean(p.name?.trim())&&p.model_kind!=='fit';
@@ -26,7 +26,7 @@ export default {
     ...Object.fromEntries(Object.entries(fontSchema('text',writing)).map(([k,v])=>[k,{...v,section:'design'}])),
     body_color:{type:'color',label:'Box and lid',default:'#8b2942',group:'colors',section:'colors'},
     detail_color:{type:'color',label:'Ribbon',default:'#e5b85c',group:'colors',section:'colors'},
-    name_color:{type:'color',label:'Name',default:'#fff4da',group:'colors',section:'colors',visibleWhen:writing}
+    name_color:{type:'color',label:'Lettering & cuff',default:'#fff4da',group:'colors',section:'colors',visibleWhen:p=>writing(p)||(p.shape==='stocking'&&p.model_kind!=='fit')}
   },
   rules(p){
     const fieldErrors={},font=fontRule(p,writing(p));

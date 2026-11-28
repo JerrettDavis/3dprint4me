@@ -1,4 +1,4 @@
-import { formatBytes } from "./files.js?v=2ae09e45f99a7243";
+import { formatBytes } from "./files.js?v=6c2b187e9f41a781";
 
 export function createOrderView({ document, window, form, formatEstimate }) {
   const elements = {

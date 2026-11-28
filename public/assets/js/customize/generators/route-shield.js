@@ -8,8 +8,8 @@
 //                    < 0  text is cut |t| into the color's top surface
 // Back/bottom inlays (inlay_depth_mm) are always inset and never protrude.
 
-import { fontSchema, fontRule, locationFontField, FONT_SPEC, FONT_ACK_KEY } from "../fonts.js?v=2ae09e45f99a7243";
-import { qrScaleField } from "../qr.js?v=2ae09e45f99a7243";
+import { fontSchema, fontRule, locationFontField, FONT_SPEC, FONT_ACK_KEY } from "../fonts.js?v=6c2b187e9f41a781";
+import { qrScaleField } from "../qr.js?v=6c2b187e9f41a781";
 
 const STEP = 0.2;
 const MIN_WEB = 0.8;       // solid base left between the front pocket and the back inlay
@@ -115,10 +115,12 @@ const FOCUS = [
 
 // Ready-made designs, offered before customizing (see docs/GENERATORS.md). Each is a partial
 // parameter set over the defaults, so every one is also a complete, buildable shield.
-const interstate = (number, route) => ({ top_text: "INTERSTATE", lower_text: String(number), back_text: route, top_scale_pct: 80 });
+const interstate = (number, route) => ({ shape: "interstate", width_mm: 80, height_mm: 80, upper_color: "#d9261c", lower_color: "#003f87", top_text: "INTERSTATE", lower_text: String(number), back_text: route, top_scale_pct: 80 });
+const usRoute = { shape: "us-route", width_mm: 80, height_mm: 80, upper_color: "#ffffff", lower_color: "#ffffff", text_color: "#171717" };
 const DESIGNS = [
-  { id: "route-66", label: "Route 66", blurb: "The Mother Road centennial badge. The default.", group: "Historic", params: {} },
-  { id: "small-66", label: "Route 66, small", blurb: "A pocket-size 52 × 58 mm Route 66 badge.", group: "Historic", params: { width_mm: 52, height_mm: 58, back_text: "Route 66\n1926-2026" } },
+  { id: "original", label: "Original custom badge", blurb: "The original two-field souvenir badge with a square maker-mark edge.", group: "Custom", params: {} },
+  { id: "route-66", label: "Route 66", blurb: "A black-on-white U.S.-route shield celebrating the Mother Road centennial.", group: "Historic", params: { ...usRoute } },
+  { id: "small-66", label: "Route 66, small", blurb: "A pocket-size 52 × 58 mm Route 66 badge.", group: "Historic", params: { ...usRoute, width_mm: 58, height_mm: 58, back_text: "Route 66\n1926-2026" } },
   { id: "route-66-night", label: "Route 66, night drive", blurb: "A black shield with amber and gold fields.", group: "Historic", params: { base_color: "#171717", upper_color: "#c2410c", lower_color: "#b45309", text_color: "#fff7e6", back_color: "#c2410c" } },
   { id: "i-95", label: "Interstate 95", blurb: "Maine to Florida along the east coast.", group: "Interstates", params: interstate(95, "Interstate 95\nMaine to Florida") },
   { id: "i-10", label: "Interstate 10", blurb: "Santa Monica to Jacksonville across the south.", group: "Interstates", params: interstate(10, "Interstate 10\nSanta Monica to Jacksonville") },
@@ -127,8 +129,8 @@ const DESIGNS = [
   { id: "i-80", label: "Interstate 80", blurb: "San Francisco to New Jersey.", group: "Interstates", params: interstate(80, "Interstate 80\nSan Francisco to New Jersey") },
   { id: "i-90", label: "Interstate 90", blurb: "Seattle to Boston, the longest interstate.", group: "Interstates", params: interstate(90, "Interstate 90\nSeattle to Boston") },
   { id: "i-66", label: "Interstate 66", blurb: "Front Royal to Washington, DC.", group: "Interstates", params: interstate(66, "Interstate 66\nFront Royal to Washington, DC") },
-  { id: "us-1", label: "US Route 1", blurb: "Black and white US highway shield: Fort Kent to Key West.", group: "US and state routes", params: { top_text: "US", lower_text: "1", back_text: "US Route 1\nFort Kent to Key West", upper_color: "#171717", lower_color: "#171717", text_color: "#ffffff" } },
-  { id: "us-101", label: "US Route 101", blurb: "Black and white US highway shield along the Pacific coast.", group: "US and state routes", params: { top_text: "US", lower_text: "101", back_text: "US Route 101\nOlympia to Los Angeles", upper_color: "#171717", lower_color: "#171717", text_color: "#ffffff" } },
+  { id: "us-1", label: "US Route 1", blurb: "Black and white US highway shield: Fort Kent to Key West.", group: "US and state routes", params: { ...usRoute, top_text: "", lower_text: "1", back_text: "US Route 1\nFort Kent to Key West" } },
+  { id: "us-101", label: "US Route 101", blurb: "Black and white US highway shield along the Pacific coast.", group: "US and state routes", params: { ...usRoute, width_mm: 100, top_text: "", lower_text: "101", back_text: "US Route 101\nOlympia to Los Angeles" } },
   { id: "state-route", label: "State route", blurb: "A green state route badge to put your own number on.", group: "US and state routes", params: { top_text: "STATE ROUTE", lower_text: "9", top_scale_pct: 75, back_text: "State Route 9", upper_color: "#1b7a3f", lower_color: "#1b7a3f" } }
 ];
 
@@ -147,6 +149,11 @@ export default {
   sections: SECTIONS,
   focus: FOCUS,
   schema: {
+    shape: { type: "enum", label: "Shield outline", options: [
+      { value: "legacy", label: "Original custom badge" },
+      { value: "interstate", label: "Interstate shield" },
+      { value: "us-route", label: "U.S. route shield" }
+    ], default: "legacy", randomize: false, group: "size", section: "shape", help: "Road-shield outlines follow FHWA forms. The original badge preserves existing saved designs." },
     top_text: { type: "text", label: "Upper text", max: 72, multiline: true, optional: true, default: "ROUTE", group: "text", section: "top", help: "Use Enter for another line. Lines resize together to fit." },
     lower_heading: { type: "text", label: "Text above route number (optional)", max: 32, optional: true, default: "", group: "text", section: "lower", help: "For example, a state or place. Leave blank for a full-size, centered number. Uses the lower text font." },
     lower_text: { type: "text", label: "Lower text", max: 18, optional: true, default: "66", group: "text", section: "lower" },
@@ -182,5 +189,5 @@ export default {
   font: FONT_SPEC,
   presets: { default: {}, "small-66": { width_mm: 52, height_mm: 58 } },
   designs: DESIGNS,
-  defaultDesign: "route-66"
+  defaultDesign: "original"
 };
