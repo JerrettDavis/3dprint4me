@@ -52,12 +52,13 @@ test('scene coupons and writing builds release temporaries, including font failu
 test('the base sign remains outside the gable mounting slots at minimum scene size',async()=>{
   const {default:g}=await import('../../public/assets/js/customize/generators/winter-scene-kit.js');
   const {default:build}=await import('../../customizer/generators/winter-scene-kit/build.js');
-  const wasm=await loadEngine(),{value}=validateParams(g,{scene:'gingerbread-house',width_mm:100,name:'WWWWWWWWWWWWWWWW'});
+  const {sceneKitLayout}=await import('../../public/assets/js/customize/winter-scene-kit.js');
+  const wasm=await loadEngine(),{value}=validateParams(g,{scene:'gingerbread-house',width_mm:100,name:'WWWWWWWWWWWWWWWW'}),layout=sceneKitLayout(value);
   const result=await build(value,{wasm,presentation:true});
   const sign=result.solids.find(s=>s.name==='Name sign').solid;
   try {
-    for(const x of [-11.34,11.34]) {
-      const raw=wasm.Manifold.cube([6.2,2.6,2.4],true),slot=raw.translate([x,-9.8,1.2]),overlap=sign.intersect(slot);
+    for(const cut of layout.parts[0].cuts) {
+      const raw=wasm.CrossSection.ofPolygons([cut]),slot=raw.extrude(value.thickness_mm+1),overlap=sign.intersect(slot);
       try{assert.ok(Math.abs(overlap.volume())<1e-5,'writing crosses a gable slot');}finally{[raw,slot,overlap].forEach(s=>s.delete());}
     }
   }finally{result.solids.forEach(s=>s.solid.delete());}

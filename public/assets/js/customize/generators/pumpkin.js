@@ -3,8 +3,8 @@
 // smooth, ridged, knitted or lattice; with a cute, classic or custom face (inlay, engraved or cut
 // through); and a stem printed attached or as a separate peg-in part. The geometry lives in
 // pumpkin-shape.js (shared) and customizer/generators/pumpkin/build.js (worker only).
-import { contrastRatio } from "../color.js?v=2d26a7ed8b2a0e84";
-import { baseCut, bottomHoleRadius, faceBox, geometry, HOLE_MOUTH_GAP_MM, maxBottomHolePct, maxHollowConcavity, minTealightDiameter, splitCut, TEALIGHT_HEIGHT_MM, TEALIGHT_OPENING_MM, tealightFit } from "../pumpkin-shape.js?v=2d26a7ed8b2a0e84";
+import { contrastRatio } from "../color.js?v=b635b798034dbb03";
+import { baseCut, bottomHoleRadius, faceBox, geometry, HOLE_MOUTH_GAP_MM, maxBottomHolePct, maxHollowConcavity, minTealightDiameter, splitCut, TEALIGHT_HEIGHT_MM, TEALIGHT_OPENING_MM, tealightFit } from "../pumpkin-shape.js?v=b635b798034dbb03";
 
 const EPS = 1e-6;
 const MIN_WALL = 1.2;           // hollow shells
@@ -35,6 +35,9 @@ function rules(o) {
   // hidden and the builder ignores them, but the values are kept so switching back restores them.
   const limits = {};
   const hollow = hollowStyle(o);
+  if (o.style === "hollow" && o.opening === "closed" && !(hasFace(o) && o.face_style === "cutout") && o.decoration !== "lattice") {
+    add(["opening"], "A sealed hollow pumpkin traps its roof supports. Choose an open top or bottom, a cut-through face, or a lattice surface so the supports can be removed.");
+  }
   const minWall = o.style === "bowl" ? BOWL_WALL : MIN_WALL;
   if (hollow) limits.wall_mm = [minWall, 4];
   if (hollow && Number.isFinite(o.wall_mm) && o.wall_mm < minWall - EPS) add(["wall_mm"], `${o.style === "bowl" ? "A bowl needs" : "A hollow shell needs"} a wall of at least ${minWall} mm to print${o.style === "bowl" ? " and for its lid joint" : ""}.`);
@@ -97,6 +100,7 @@ function rules(o) {
 
 function errorField(message) {
   const text = String(message ?? "");
+  if (/sealed hollow.*supports/i.test(text)) return "opening";
   if (/lattice/i.test(text)) return "lattice_cols";
   if (/tealight/i.test(text)) return "diameter_mm";
   if (/face/i.test(text)) return "face";
@@ -131,7 +135,7 @@ const SCHEMA = {
     { value: "top", label: "Open top" },
     { value: "closed", label: "Sealed" }
   ], default: "bottom", randomize: false, visibleWhen: { style: "hollow" }, group: "type", section: "type",
-  help: "A sealed shell traps its print supports unless the face is cut through." },
+  help: "Use an open top or bottom, a cut-through face, or a lattice surface so roof supports can be removed." },
   tealight_fit: { type: "bool", label: "Fit a tealight (41 mm opening, 17 mm tall)", default: false, randomize: false, visibleWhen: when({ style: "hollow", opening: "bottom" }), group: "type", section: "type" },
   multicolor: { type: "bool", label: "Multi-color (AMS / multi-material)", default: true, randomize: false, group: "type", section: "type",
     help: "Off prints every part in the body color. An inlay face then comes as separate pieces to glue into pockets (0.15 mm clearance), and a peg stem is its own part." },
@@ -313,7 +317,7 @@ for (const d of DESIGNS) if (d.group !== "Festive hats") d.params = { body_sourc
 
 export default {
   id: "pumpkin",
-  version: 9,
+  version: 10,
   versionDefaults: { 1: { optimize_cutouts: false, body_source: "parametric", topper: "none" }, 2: { body_source: "parametric", topper: "none" }, 3: { body_source: "parametric", topper: "none" }, 4: { cap_crown_mm:30, hat_supports:false } },
   title: "Pumpkin",
   blurb: "Design a pumpkin: solid, hollow tealight cover, vase or bowl with a lid, with a face, knit or lattice surface, and a plug-in or attached stem.",
@@ -332,5 +336,4 @@ export default {
   initialView: "3d",
   viewLabels: { front: "Top", back: "Bottom" }
 };
-
 

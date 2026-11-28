@@ -51,12 +51,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/vase-dune-r1.webp?v=650ad3388349ee2b",
+        "src": "/assets/images/products/catalogue/vase-dune-r1.webp?v=9b4d501b02ba25a1",
         "alt": "Dune vase, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/vase-dune-r1-detail.webp?v=67e91104422c751c",
+        "src": "/assets/images/products/catalogue/vase-dune-r1-detail.webp?v=ad29e18c598de1d2",
         "alt": "Dune vase, alternate studio view",
         "kind": "render"
       }
@@ -105,12 +105,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/vase-blossom-r1.webp?v=50be6e074ca52638",
+        "src": "/assets/images/products/catalogue/vase-blossom-r1.webp?v=9459a5daa1ebb295",
         "alt": "Blossom vase, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/vase-blossom-r1-detail.webp?v=34b471442be13ce5",
+        "src": "/assets/images/products/catalogue/vase-blossom-r1-detail.webp?v=12de3bcaeec7e7d6",
         "alt": "Blossom vase, alternate studio view",
         "kind": "render"
       }
@@ -159,12 +159,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/vase-faceted-planter-r1.webp?v=8067d18d1430405d",
+        "src": "/assets/images/products/catalogue/vase-faceted-planter-r1.webp?v=57a1d1ea5e119e6b",
         "alt": "Faceted planter, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/vase-faceted-planter-r1-detail.webp?v=0c4345405fc5aabe",
+        "src": "/assets/images/products/catalogue/vase-faceted-planter-r1-detail.webp?v=b1ca5584a935d6ea",
         "alt": "Faceted planter, alternate studio view",
         "kind": "render"
       }
@@ -220,12 +220,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-classic-r1.webp?v=118705d5f8d3da64",
+        "src": "/assets/images/products/catalogue/infinity-fidget-classic-r1.webp?v=2ea240e041c0aab3",
         "alt": "Classic folding fidget, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-classic-r1-detail.webp?v=fa8d1988b9570f78",
+        "src": "/assets/images/products/catalogue/infinity-fidget-classic-r1-detail.webp?v=47d86fdc722c7fc2",
         "alt": "Classic folding fidget, alternate studio view",
         "kind": "render"
       }
@@ -281,12 +281,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-knurled-r1.webp?v=ff694c8b51665d08",
+        "src": "/assets/images/products/catalogue/infinity-fidget-knurled-r1.webp?v=110d97af1ff54914",
         "alt": "Knurled folding fidget, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-knurled-r1-detail.webp?v=914a16f321416473",
+        "src": "/assets/images/products/catalogue/infinity-fidget-knurled-r1-detail.webp?v=510d23dd36a574e7",
         "alt": "Knurled folding fidget, alternate studio view",
         "kind": "render"
       }
@@ -342,12 +342,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-spheres-r1.webp?v=81a7ff629b6b17fd",
+        "src": "/assets/images/products/catalogue/infinity-fidget-spheres-r1.webp?v=15f08fbda6929e6b",
         "alt": "Round-block folding fidget, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-spheres-r1-detail.webp?v=9d8f8ee43d0b70a9",
+        "src": "/assets/images/products/catalogue/infinity-fidget-spheres-r1-detail.webp?v=c05918b1ea1fe7f9",
         "alt": "Round-block folding fidget, alternate studio view",
         "kind": "render"
       }
@@ -364,8 +364,9 @@ export const PRODUCTS = [
     "status": "published",
     "params": {
       "top_text": "ROUTE",
+      "lower_heading": "",
       "lower_text": "66",
-      "font": "block",
+      "font": "overpass-black",
       "font_license_ack": false,
       "top_font": "inherit",
       "lower_font": "inherit",
@@ -394,12 +395,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/route-shield-route-66-r1.webp?v=6e037e312f1292da",
+        "src": "/assets/images/products/catalogue/route-shield-route-66-r1.webp?v=3ec1d939e2718d7e",
         "alt": "Route 66 sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/route-shield-route-66-r1-detail.webp?v=08e0cea47bdc0f20",
+        "src": "/assets/images/products/catalogue/route-shield-route-66-r1-detail.webp?v=a32bd9f44b253b5e",
         "alt": "Route 66 sign, alternate studio view",
         "kind": "render"
       }
@@ -416,8 +417,9 @@ export const PRODUCTS = [
     "status": "published",
     "params": {
       "top_text": "INTERSTATE",
+      "lower_heading": "",
       "lower_text": "95",
-      "font": "block",
+      "font": "overpass-black",
       "font_license_ack": false,
       "top_font": "inherit",
       "lower_font": "inherit",
@@ -446,12 +448,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/route-shield-i-95-r1.webp?v=032f35800bd45edf",
+        "src": "/assets/images/products/catalogue/route-shield-i-95-r1.webp?v=c6010bf40f962814",
         "alt": "Interstate 95 sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/route-shield-i-95-r1-detail.webp?v=d33735f5fa58d937",
+        "src": "/assets/images/products/catalogue/route-shield-i-95-r1-detail.webp?v=e7037d83de2cb505",
         "alt": "Interstate 95 sign, alternate studio view",
         "kind": "render"
       }
@@ -468,8 +470,9 @@ export const PRODUCTS = [
     "status": "published",
     "params": {
       "top_text": "US",
+      "lower_heading": "",
       "lower_text": "101",
-      "font": "block",
+      "font": "overpass-black",
       "font_license_ack": false,
       "top_font": "inherit",
       "lower_font": "inherit",
@@ -498,12 +501,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/route-shield-us-101-r1.webp?v=1503d86c2a45a920",
+        "src": "/assets/images/products/catalogue/route-shield-us-101-r1.webp?v=5656c4ae77206bad",
         "alt": "US 101 sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/route-shield-us-101-r1-detail.webp?v=e7d3dbbdebc6a71e",
+        "src": "/assets/images/products/catalogue/route-shield-us-101-r1-detail.webp?v=95afa73127b6e642",
         "alt": "US 101 sign, alternate studio view",
         "kind": "render"
       }
@@ -552,12 +555,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-placard-r1.webp?v=d36dd0f9365ed088",
+        "src": "/assets/images/products/catalogue/wifi-tag-placard-r1.webp?v=4400dd5994f52359",
         "alt": "Guest Wi-Fi placard, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-placard-r1-detail.webp?v=f8bb10eb7163c942",
+        "src": "/assets/images/products/catalogue/wifi-tag-placard-r1-detail.webp?v=4d584d472f541ccd",
         "alt": "Guest Wi-Fi placard, alternate studio view",
         "kind": "render"
       }
@@ -606,12 +609,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-keychain-r1.webp?v=3988a81e3649f4cd",
+        "src": "/assets/images/products/catalogue/wifi-tag-keychain-r1.webp?v=7456a4ba38e97bb2",
         "alt": "Guest Wi-Fi keychain, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-keychain-r1-detail.webp?v=a60c5da3e9e63bce",
+        "src": "/assets/images/products/catalogue/wifi-tag-keychain-r1-detail.webp?v=9af076176e298f02",
         "alt": "Guest Wi-Fi keychain, alternate studio view",
         "kind": "render"
       }
@@ -660,12 +663,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-card-r1.webp?v=dfa76d8b08355466",
+        "src": "/assets/images/products/catalogue/wifi-tag-card-r1.webp?v=aa9b0d828bdc087a",
         "alt": "Guest Wi-Fi card, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-card-r1-detail.webp?v=6b8fcf574622e79d",
+        "src": "/assets/images/products/catalogue/wifi-tag-card-r1-detail.webp?v=50bcc01afeb9f21c",
         "alt": "Guest Wi-Fi card, alternate studio view",
         "kind": "render"
       }
@@ -712,12 +715,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/rating-card-toilet-r1.webp?v=9cc0223918489450",
+        "src": "/assets/images/products/catalogue/rating-card-toilet-r1.webp?v=df28419254f8a390",
         "alt": "Throne review card, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/rating-card-toilet-r1-detail.webp?v=9c79ae6802c2d434",
+        "src": "/assets/images/products/catalogue/rating-card-toilet-r1-detail.webp?v=1578efab6518631f",
         "alt": "Throne review card, alternate studio view",
         "kind": "render"
       }
@@ -764,12 +767,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/rating-card-mug-r1.webp?v=8b58cfac21e9ecf3",
+        "src": "/assets/images/products/catalogue/rating-card-mug-r1.webp?v=682ec83f0e78d666",
         "alt": "Coffee review card, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/rating-card-mug-r1-detail.webp?v=c6bef49a78ec99a5",
+        "src": "/assets/images/products/catalogue/rating-card-mug-r1-detail.webp?v=978b552973e08212",
         "alt": "Coffee review card, alternate studio view",
         "kind": "render"
       }
@@ -816,12 +819,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/rating-card-five-star-r1.webp?v=d1a8ed543cc101ee",
+        "src": "/assets/images/products/catalogue/rating-card-five-star-r1.webp?v=55f9095a489251a8",
         "alt": "Five-star review card, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/rating-card-five-star-r1-detail.webp?v=6cc1f726a5b44998",
+        "src": "/assets/images/products/catalogue/rating-card-five-star-r1-detail.webp?v=11036a0f6940c773",
         "alt": "Five-star review card, alternate studio view",
         "kind": "render"
       }
@@ -859,12 +862,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/name-plate-classic-r1.webp?v=ca1550e3bf952e3f",
+        "src": "/assets/images/products/catalogue/name-plate-classic-r1.webp?v=dc65b7de41a671ca",
         "alt": "Classic name sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/name-plate-classic-r1-detail.webp?v=7be5fd7c23ab9f10",
+        "src": "/assets/images/products/catalogue/name-plate-classic-r1-detail.webp?v=763eda5b1b2c12b2",
         "alt": "Classic name sign, alternate studio view",
         "kind": "render"
       }
@@ -902,12 +905,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/name-plate-keychain-r1.webp?v=22cc16682f241bca",
+        "src": "/assets/images/products/catalogue/name-plate-keychain-r1.webp?v=91ce0d55ca9e70b9",
         "alt": "Name keychain, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/name-plate-keychain-r1-detail.webp?v=d539a08d770d858b",
+        "src": "/assets/images/products/catalogue/name-plate-keychain-r1-detail.webp?v=4626b6bc27e24af8",
         "alt": "Name keychain, alternate studio view",
         "kind": "render"
       }
@@ -945,12 +948,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/name-plate-office-r1.webp?v=62ea78697c373af8",
+        "src": "/assets/images/products/catalogue/name-plate-office-r1.webp?v=4697d28a16b6b762",
         "alt": "Office name sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/name-plate-office-r1-detail.webp?v=27c44a613dce3c85",
+        "src": "/assets/images/products/catalogue/name-plate-office-r1-detail.webp?v=4b42ad76a0a9b057",
         "alt": "Office name sign, alternate studio view",
         "kind": "render"
       }
@@ -960,7 +963,7 @@ export const PRODUCTS = [
     "id": "pumpkin-cute",
     "revision": 1,
     "generatorId": "pumpkin",
-    "generatorVersion": 9,
+    "generatorVersion": 10,
     "title": "Cute pumpkin",
     "category": "Seasonal",
     "summary": "A solid pumpkin with an inlaid cute face and a green stem. The default.",
@@ -1029,12 +1032,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/pumpkin-cute-r1.webp?v=c30e5ca3063add0f",
+        "src": "/assets/images/products/catalogue/pumpkin-cute-r1.webp?v=1e81bd1a0537c44f",
         "alt": "Cute pumpkin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/pumpkin-cute-r1-detail.webp?v=e835b50b20f6ce79",
+        "src": "/assets/images/products/catalogue/pumpkin-cute-r1-detail.webp?v=0ab2e557a7755355",
         "alt": "Cute pumpkin, alternate studio view",
         "kind": "render"
       }
@@ -1044,7 +1047,7 @@ export const PRODUCTS = [
     "id": "pumpkin-witch",
     "revision": 1,
     "generatorId": "pumpkin",
-    "generatorVersion": 9,
+    "generatorVersion": 10,
     "title": "Little witch pumpkin",
     "category": "Seasonal",
     "summary": "The original happy pumpkin with a curled witch hat, buckle and sculpted star.",
@@ -1113,12 +1116,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/pumpkin-witch-r1.webp?v=663c1b9b3d75faae",
+        "src": "/assets/images/products/catalogue/pumpkin-witch-r1.webp?v=a3da0f3c79e96d1e",
         "alt": "Little witch pumpkin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/pumpkin-witch-r1-detail.webp?v=345f81b3f0071370",
+        "src": "/assets/images/products/catalogue/pumpkin-witch-r1-detail.webp?v=8458768abc5e8efd",
         "alt": "Little witch pumpkin, alternate studio view",
         "kind": "render"
       }
@@ -1128,7 +1131,7 @@ export const PRODUCTS = [
     "id": "pumpkin-lattice",
     "revision": 1,
     "generatorId": "pumpkin",
-    "generatorVersion": 9,
+    "generatorVersion": 10,
     "title": "Lattice pumpkin lantern",
     "category": "Seasonal",
     "summary": "A hollow pumpkin with diamond cut-outs.",
@@ -1197,12 +1200,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/pumpkin-lattice-r1.webp?v=80547a4062f3d9bf",
+        "src": "/assets/images/products/catalogue/pumpkin-lattice-r1.webp?v=2c122929868e3f1a",
         "alt": "Lattice pumpkin lantern, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/pumpkin-lattice-r1-detail.webp?v=5e0e20877bb4fd99",
+        "src": "/assets/images/products/catalogue/pumpkin-lattice-r1-detail.webp?v=89c6e9a242b53d84",
         "alt": "Lattice pumpkin lantern, alternate studio view",
         "kind": "render"
       }
@@ -1474,12 +1477,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/display-sign-starter-r1.webp?v=1fc7f5f4af13c0d0",
+        "src": "/assets/images/products/catalogue/display-sign-starter-r1.webp?v=8ebba4e10f01aea5",
         "alt": "Business counter sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/display-sign-starter-r1-detail.webp?v=c8ec2be96bd9d256",
+        "src": "/assets/images/products/catalogue/display-sign-starter-r1-detail.webp?v=93c7aeb65755e1b6",
         "alt": "Business counter sign, alternate studio view",
         "kind": "render"
       }
@@ -1751,12 +1754,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/display-sign-no-cards-r1.webp?v=e6eb758a6a487871",
+        "src": "/assets/images/products/catalogue/display-sign-no-cards-r1.webp?v=deb9f1a667ab3d9d",
         "alt": "Welcome table sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/display-sign-no-cards-r1-detail.webp?v=4168a8bd8407d98f",
+        "src": "/assets/images/products/catalogue/display-sign-no-cards-r1-detail.webp?v=41c67c1f27f48bb6",
         "alt": "Welcome table sign, alternate studio view",
         "kind": "render"
       }
@@ -2028,12 +2031,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/display-sign-sign-only-r1.webp?v=7572962063b0d6b7",
+        "src": "/assets/images/products/catalogue/display-sign-sign-only-r1.webp?v=cabb95d4efd53e78",
         "alt": "Business sign panel, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/display-sign-sign-only-r1-detail.webp?v=aaf8a9c84d8a264c",
+        "src": "/assets/images/products/catalogue/display-sign-sign-only-r1-detail.webp?v=5119ce736eb8f9ec",
         "alt": "Business sign panel, alternate studio view",
         "kind": "render"
       }
@@ -2065,12 +2068,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-standard-r1.webp?v=d4b6c305f95d25f2",
+        "src": "/assets/images/products/catalogue/gridfinity-base-standard-r1.webp?v=25aa1309e7d74ff3",
         "alt": "Gridfinity baseplate, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-standard-r1-detail.webp?v=03b2c4e175f8e44f",
+        "src": "/assets/images/products/catalogue/gridfinity-base-standard-r1-detail.webp?v=aff5b873ad4c2ac8",
         "alt": "Gridfinity baseplate, alternate studio view",
         "kind": "render"
       }
@@ -2102,12 +2105,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-light-r1.webp?v=fd43dc169a618821",
+        "src": "/assets/images/products/catalogue/gridfinity-base-light-r1.webp?v=1076de96ab0c329b",
         "alt": "Light Gridfinity baseplate, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-light-r1-detail.webp?v=ffd697ef119db195",
+        "src": "/assets/images/products/catalogue/gridfinity-base-light-r1-detail.webp?v=66492c80844cac7a",
         "alt": "Light Gridfinity baseplate, alternate studio view",
         "kind": "render"
       }
@@ -2139,12 +2142,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-magnetic-r1.webp?v=4e4fc37320c15055",
+        "src": "/assets/images/products/catalogue/gridfinity-base-magnetic-r1.webp?v=1909c2a796d75c9b",
         "alt": "Magnetic Gridfinity baseplate, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-magnetic-r1-detail.webp?v=0ebdb9ec155b1a44",
+        "src": "/assets/images/products/catalogue/gridfinity-base-magnetic-r1-detail.webp?v=a978f154daf27929",
         "alt": "Magnetic Gridfinity baseplate, alternate studio view",
         "kind": "render"
       }
@@ -2177,12 +2180,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-standard-r1.webp?v=e0aa22e7c0c2adb9",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-standard-r1.webp?v=39ff6c5fc92de64f",
         "alt": "Gridfinity storage bin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-standard-r1-detail.webp?v=6d077d6ab4f28037",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-standard-r1-detail.webp?v=ed22f2ef66607ae2",
         "alt": "Gridfinity storage bin, alternate studio view",
         "kind": "render"
       }
@@ -2215,12 +2218,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-divided-r1.webp?v=c666ae5246b450b6",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-divided-r1.webp?v=f47bd04e0bf2eb09",
         "alt": "Divided Gridfinity bin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-divided-r1-detail.webp?v=bd23f1eadf83e36e",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-divided-r1-detail.webp?v=65d1a8c325fd64ba",
         "alt": "Divided Gridfinity bin, alternate studio view",
         "kind": "render"
       }
@@ -2253,12 +2256,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-labeled-r1.webp?v=f3a93a3472fc4d37",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-labeled-r1.webp?v=6108dd8d750d1465",
         "alt": "Label-ready Gridfinity bin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-labeled-r1-detail.webp?v=ce4bdb52c7f7829a",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-labeled-r1-detail.webp?v=5aac6de5504f4a2f",
         "alt": "Label-ready Gridfinity bin, alternate studio view",
         "kind": "render"
       }

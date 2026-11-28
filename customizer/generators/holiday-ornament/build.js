@@ -200,6 +200,9 @@ function flurry({ stroke, starAt }) {
 }
 
 export default async function build(p, { wasm, font }) {
+  if (p.year?.trim() && p.year_side === "rear" && p.year_finish === "raised") {
+    throw new Error("Raised rear years lift the ornament off the print bed. Choose Engraved or Cut through for a flat back.");
+  }
   if (!font) throw new Error(FONT_NOT_LOADED);
   const { CrossSection: C } = wasm;
   const temps = [];
@@ -266,7 +269,6 @@ export default async function build(p, { wasm, font }) {
     const nameThrough = p.name_finish === "cut-through";
     const yearThrough = p.year_finish === "cut-through";
     const yearRaised = p.year_finish === "raised";
-    const needsRearSupport = Boolean(year && rearYear && yearRaised);
     const photo = p.scene.endsWith("-photo");
     const openwork = p.scene === "snowflake-lace" || p.scene === "woodland-cutout";
     const frontPair = year && !rearYear;
@@ -357,24 +359,13 @@ export default async function build(p, { wasm, font }) {
       let digits = lettering(year, placement, yearThrough, "year");
       if (rearYear) digits = t(digits.mirror([1, 0]));
       if (yearThrough) removeLetters(digits, -0.1, nameZ + 0.2, "year");
-      else if (yearRaised) add("Year", p.snow_color, digits, RELIEF, rearYear ? -RELIEF : nameZ);
+      else if (yearRaised) add("Year", p.snow_color, digits, RELIEF, nameZ);
       else removeLetters(digits, rearYear ? -0.1 : nameZ - ENGRAVE_DEPTH, ENGRAVE_DEPTH + 0.1, "year");
     }
-    if (needsRearSupport) {
-      for (const part of solids) {
-        const grounded = part.solid.translate([0, 0, RELIEF]);
-        part.solid.delete();
-        part.solid = grounded;
-      }
-    }
-    warnings.unshift(needsRearSupport
-      ? "Print rear down with build-plate supports under the rear face only. Check the slicer preview; supports are not included in the model."
-      : "Print flat back down.");
+    warnings.unshift("Print flat back down.");
     if (skippedChars) warnings.push(FONT_CHARS_SKIPPED);
     ok = true;
-    return { solids, title: "Holiday ornament", warnings, ...(needsRearSupport ? {
-      slicerSettings: { enable_support: "1", support_type: "normal(auto)", support_on_build_plate_only: "1" }
-    } : {}) };
+    return { solids, title: "Holiday ornament", warnings };
   } finally {
     for (const object of temps.reverse()) object.delete();
     if (!ok) for (const { solid } of solids) solid.delete();

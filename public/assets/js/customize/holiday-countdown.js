@@ -15,6 +15,9 @@ export function countdownLayout(p) {
     const topWidth=rowWidth(rowCounts.at(-1));
     outline.push([[-topWidth/2,topY],[topWidth/2,topY],[0,topY+size/2+16]]);
   }else outline=[rect(0,(topY+size/2+6)/2,p.width_mm,topY+size/2+6)];
+  // The rounded crown remains part of the board's planar print footprint.
+  const crestY=topY+size/2+(p.style==='tree'?11:11.5),crestRadius=p.style==='tree'?5:6;
+  outline.push(Array.from({length:48},(_,i)=>[crestRadius*Math.cos(2*Math.PI*i/48),crestY+crestRadius*Math.sin(2*Math.PI*i/48)]));
   outline.push(rect(0,-1.5,20,3));
   const thickness=4,floor=3,tileThickness=2.4,markerThickness=1;
   const slotRoof=floor+tileThickness+markerThickness+gap;
@@ -55,6 +58,7 @@ export function countdownLayout(p) {
     }
     free=next.filter((a,i)=>!next.some((b,j)=>i!==j&&a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h&&(a.x!==b.x||a.y!==b.y||a.w!==b.w||a.h!==b.h||j<i)));
   }
-  return {parts,slots,outline,requiredWidth,fits,thickness,floor,tileThickness,markerThickness,slotRoof,rail,
-    slotSize:size+gap,tileZ:floor+gap/3,markerZ:floor+tileThickness+2*gap/3};
+  return {parts,slots,outline,requiredWidth,fits,thickness,floor,tileThickness,markerThickness,slotRoof,rail,crestY,
+    slotSize:size+gap,releaseLift:1.2,pocketHeadroom:1.5,clipCapture:1,
+    tileZ:floor+gap/3,markerZ:floor+tileThickness+2*gap/3};
 }

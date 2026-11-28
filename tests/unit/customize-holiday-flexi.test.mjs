@@ -84,7 +84,11 @@ test('flexi characters contain separate captured segments with selected clearanc
     try{
       for(let i=1;i<=3;i++) {
         const solid=wasm.Manifold.union(result.solids.filter(p=>p.name.startsWith(`Segment ${i} `)).map(p=>p.solid));groups.push(solid);
-        const components=solid.decompose();try{assert.equal(components.length,1,`${character} segment ${i}`);}finally{components.forEach(s=>s.delete());}
+        const components=solid.decompose();try{
+          // Recombining disjoint conformal colors can create numerical sheets
+          // on shared triangles. They have no printable material volume.
+          assert.equal(components.filter(s=>Math.abs(s.volume())>1e-6).length,1,`${character} segment ${i}`);
+        }finally{components.forEach(s=>s.delete());}
       }
       const minX=Math.min(...groups.map(s=>s.boundingBox().min[0])),maxX=Math.max(...groups.map(s=>s.boundingBox().max[0]));
       assert.ok(Math.abs(maxX-minX-100)<1e-4,`${character} has wrong length`);

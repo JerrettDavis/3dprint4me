@@ -119,31 +119,33 @@ test("stencil names and years leave no loose islands or overlapping relief at th
   }
 });
 
-test("rear year geometry is mirrored and only raised lettering projects below the rear face", async () => {
+test("rear cut-through year is mirrored and rear engraving keeps the ornament flat on the bed", async () => {
   const { value: p } = validateParams(ornament, { scene: "square-photo", year: "2026" });
   const font = await getFont(p.font);
-  const front = await build({ ...p, year_finish: "raised" }, { wasm, font });
-  const rear = await build({ ...p, year_side: "rear", year_finish: "raised" }, { wasm, font });
+  const front = await build({ ...p, year_finish: "cut-through" }, { wasm, font });
+  const rear = await build({ ...p, year_side: "rear", year_finish: "cut-through" }, { wasm, font });
   const engraved = await build({ ...p, year_side: "rear", year_finish: "engraved" }, { wasm, font });
   const plain = await build({ ...p, year: "" }, { wasm, font });
-  const frontYear = front.solids.find(part => part.name === "Year").solid;
-  const rearYear = rear.solids.find(part => part.name === "Year").solid;
-  const face = frontYear.slice(3.6);
+  const frontYear = plain.solids[0].solid.subtract(front.solids[0].solid);
+  const rearYear = plain.solids[0].solid.subtract(rear.solids[0].solid);
+  const face = frontYear.slice(0.4);
   const mirrored = face.mirror([1, 0]);
-  const aligned = mirrored.translate([0, 8]);
+  const aligned = mirrored.translate([0, -0.7]);
   const back = rearYear.slice(0.4);
   const common = back.intersect(aligned);
   const loss = plain.solids[0].solid.subtract(engraved.solids[0].solid);
   try {
     assert.ok(Math.abs(common.area() - face.area()) < 1e-3);
-    assert.ok(rear.warnings.some(w => w.includes("under the rear face only")));
-    assert.equal(rearYear.boundingBox().min[2], 0);
-    assert.equal(rear.slicerSettings.support_on_build_plate_only, "1");
+    assert.ok(rear.warnings.includes("Print flat back down."));
+    for (const model of [front, rear, engraved]) {
+      assert.equal(model.solids[0].solid.boundingBox().min[2], 0);
+      assert.equal(model.slicerSettings?.enable_support, undefined);
+    }
     assert.equal(engraved.solids.some(part => part.name === "Year"), false);
     assert.ok(Math.abs(loss.boundingBox().max[2] - 0.6) < 1e-4);
     assert.ok(loss.volume() > 3);
   } finally {
-    [loss, common, back, aligned, mirrored, face].forEach(object => object.delete());
+    [loss, common, back, aligned, mirrored, face, frontYear, rearYear].forEach(object => object.delete());
     [front, rear, engraved, plain].flatMap(model => model.solids).forEach(({ solid }) => solid.delete());
   }
 });
@@ -154,7 +156,7 @@ test("moving a surface year to the back restores the original name and band", as
     const font = await getFont(p.font);
     const plain = await build(p, { wasm, font });
     try {
-      for (const year_finish of ["raised", "engraved", "cut-through"]) {
+      for (const year_finish of ["engraved", "cut-through"]) {
         const rear = await build({ ...p, year: "2088", year_side: "rear", year_finish }, { wasm, font });
         const base = rear.solids[0].solid;
         const name = rear.solids.find(part => part.name === "Name").solid;

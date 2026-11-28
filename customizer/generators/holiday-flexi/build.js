@@ -1,16 +1,19 @@
 import {flexiLayout} from '../../../public/assets/js/customize/holiday-flexi.js';
-import {jointPair,jointSpec,capsule} from '../skeleton/geometry.js';
+import {jointPair,jointSpec,jointLink,capsule} from '../skeleton/geometry.js';
+import {sculptedDome} from './sculpt.js';
 
 export default function build(p,{wasm}) {
   const {Manifold,CrossSection}=wasm,l=flexiLayout(p),temps=[],solids=[];
-  const t=o=>{temps.push(o);return o;},s={wasm,t};
+  const t=o=>{if(!temps.includes(o))temps.push(o);return o;},s={wasm,t},L=p.length_mm,k=L/100;
   const ellipse=(x,y,rx,ry)=>t(t(t(CrossSection.circle(1,64)).scale([rx,ry])).translate([x,y]));
-  const rect=(x,y,w,h)=>t(t(CrossSection.square([w,h],true)).translate([x,y]));
   const beam=(a,b,w)=>capsule(s,a,b,w);
   const union2=items=>t(CrossSection.union(items));
   const union3=items=>t(Manifold.union(items));
   const prism=(cs,h,z=0)=>t(t(cs.extrude(h)).translate([0,0,z]));
+  const dome=(x,y,rx,ry,h,extra={})=>sculptedDome(s,{x,y,rx,ry,height:h,...extra});
+  const limb=(a,b,w,h)=>dome((a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(b[0]-a[0],b[1]-a[1])/2+w/2,w/2,h,{angle:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI});
   const add=(name,color,solid)=>{if(!solid.isEmpty())solids.push({name,color,solid:solid.translate([0,0,0])});};
+  const gauss=(x,y,cx,cy,rx,ry)=>Math.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2));
   let success=false;
   try {
     if(l.coreWidth<6.5)throw new Error('Use fewer torso segments or increase the character length.');
@@ -18,55 +21,183 @@ export default function build(p,{wasm}) {
     if(Math.abs(spec.radius-l.radius)>1e-8)throw new Error('The joint layout is unavailable. Please try again.');
     const joints=l.joints.map(j=>jointPair(s,l.jointOptions,j.a,[1,0]));
     for(const [i,seg]of l.segments.entries()) {
-      const L=p.length_mm,cx=(seg.start+seg.end)/2,last=i===l.segments.length-1;
-      const outline=[ellipse(cx,0,l.coreWidth/2,l.coupon?5:L*0.08)],face=[],accent=[];
-      if(!l.coupon) {
-        if(p.character==='reindeer'||p.character==='gingerbread') {
-          if(i===0||last)for(const side of [-1,1]) {
-            outline.push(beam([cx,0],[cx,side*L*0.2],p.character==='reindeer'?3.2:5));
-            outline.push(ellipse(cx,side*L*0.2,Math.min(l.coreWidth*0.4,4),3));
-          }
-        }else if(i===Math.floor(l.segments.length/2))for(const side of [-1,1])outline.push(beam([cx,0],[cx,side*L*0.24],2.8));
-        accent.push(ellipse(cx,0,1.4,1.4));
-        if(i===0&&p.attachment==='loop')outline.push(t(ellipse(4,0,4,4).subtract(ellipse(4,0,1.8,1.8))));
+      const cx=(seg.start+seg.end)/2,last=i===l.segments.length-1,f=i/(l.segments.length-1);
+      const structural=[],face=[],accent=[],trim=[],nose=[],raised=[];
+      if(l.coupon)structural.push(prism(ellipse(cx,0,l.coreWidth/2,5),l.depth));
+      else {
+        const snow=p.character==='snowman',cookie=p.character==='gingerbread';
+        const breadth=snow?L*(.18-.065*f):cookie?L*(.135-.025*f):L*(.135-.015*Math.sin(f*Math.PI));
+        const start=l.segments[0].start,finish=l.segments.at(-1).end;
+        const torsoStart=cookie?Math.max(start,Math.min(L*.14,l.segments[0].end-2*k)):start;
+        const left=i===0?start:l.joints[i-1].a[0]+l.centerRadius/2+p.clearance_mm/2;
+        const right=last?finish:l.joints[i].a[0]+l.centerRadius/2-p.clearance_mm/2;
+        // Fan the shell seams open beyond the joint center, retaining useful
+        // independent movement instead of surrounding a movable joint in a
+        // pair of nearly touching rigid walls.
+        const ml=i>0?50*k*.075:0,mr=!last?50*k*.075:0;
+        const cell=prism(t(CrossSection.ofPolygons([[left+ml,-50*k],[right-mr,-50*k],[right,0],[right-mr,50*k],[left+ml,50*k],[left,0]])),30*k);
+        let torso=t((snow?dome((left+right)/2,0,(right-left)/2,breadth,8.8*k)
+          :dome((torsoStart+finish)/2,0,(finish-torsoStart)/2,L*(cookie?.145:.155),cookie?6.5*k:9*k,{power:cookie?2.7:2,surface:(u,v)=>.6*k*Math.exp(-v*v*3)*Math.cos(u*3)})).intersect(cell));
+        // Preserve the exact joint's moving partner, expanded by the selected
+        // gap. This lets full haunch/chest shells surround the mechanism.
+        const exclusions=[];
+        const reserved=(j,angle,offset)=>t(t(t(jointLink(s,l.jointOptions,angle,p.clearance_mm+.03)).rotate([0,0,-90])).translate([j.a[0]+offset,0,0]));
+        if(i>0)exclusions.push(reserved(l.joints[i-1],45,0));
+        if(!last)exclusions.push(reserved(l.joints[i],-45,l.centerRadius));
+        if(exclusions.length)torso=t(torso.subtract(union3(exclusions)));
+        if(!snow||!last)structural.push(torso);
+        if(cookie&&i===0) {
+          // A full rounded pelvis joins both thighs to the lower torso.
+          // Its root overlaps the shortened cookie body by several mm even
+          // when a long model has a small or intermediate section count.
+          let hips=t(dome(torsoStart+2*k,0,5.5*k,7.5*k,6*k).intersect(cell));
+          if(exclusions.length)hips=t(hips.subtract(union3(exclusions)));
+          structural.push(hips);
+        }
+        if(i===0&&p.attachment==='loop')structural.push(prism(t(ellipse(4,0,4,4).subtract(ellipse(4,0,1.8,1.8))),2.8),limb([6.5,0],[cx,0],3.6,2.8));
+        // Substantial paired haunches/forelegs, or the cookie's own short arms
+        // and broad feet. All roots live inside their segment's core envelope.
+        if(cookie&&(i===0||last))for(const side of [-1,1]) {
+          const footX=L*.05;
+          const end=i===0?[footX,side*L*.125]:[cx-L*.075,side*L*.235];
+          const start=i===0?[cx+Math.min(3*k,l.coreWidth*.15),side*L*.025]:[cx,side*L*.07];
+          structural.push(limb(start,end,Math.min(l.coreWidth*.8,9*k),6.2*k));
+          structural.push(dome(...end,i===0?5*k:5.5*k,5.2*k,5.5*k,{power:2.5,angle:i===0?0:side*35}));
+          trim.push(ellipse(end[0]+(i===0?2.2:2.5)*k,end[1]-side*2.4*k,1.3*k,4*k));
+        }
+        if(!snow&&!cookie&&(i===0||last))for(const side of [-1,1]) {
+          const legX=cx+(i===0?-1:1)*Math.min(1.5*k,l.coreWidth*.1),endY=side*L*(cookie?.205:.205);
+          structural.push(limb([cx,side*breadth*.35],[legX,endY],Math.min(l.coreWidth*.65,cookie?8*k:6.5*k),cookie?5.4*k:5.8*k));
+          structural.push(dome(legX,endY,Math.min(l.coreWidth*.46,(cookie?6:4.8)*k),(cookie?5:4.5)*k,4.5*k,{power:2.7}));
+          const cuffY=endY-side*(cookie?3.5:0)*k;
+          (cookie?trim:face).push(ellipse(legX,cuffY,Math.min(l.coreWidth*.4,(cookie?4.5:4.1)*k),cookie?1.2*k:3*k));
+        }
+        if(snow&&i===Math.floor((l.segments.length-1)/2))for(const side of [-1,1]) {
+          const root=[cx,side*breadth*.6],tip=[cx,side*L*.225];
+          structural.push(limb(root,tip,3.8*k,3.4*k));
+          for(const dx of [-1,1])structural.push(limb([cx,side*L*.175],[cx+dx*Math.min(3*k,l.coreWidth*.25),side*L*.215],2.8*k,2.7*k));
+          face.push(ellipse(cx,side*L*.18,1.7*k,5*k));
+        }
+        if(i===0&&!snow&&!cookie) {
+          structural.push(dome(cx,-L*.105,Math.min(l.coreWidth*.42,4*k),6*k,4.8*k,{angle:-18}));
+          trim.push(ellipse(cx,-L*.12,2*k,3.7*k));
+        }
+        // Raised cookie piping / coal buttons follow the curved upper skin.
+        if(!last) {
+          if(cookie) {
+            for(const side of [-1,1])trim.push(beam([Math.max(seg.start+1,torsoStart),side*L*.085],[seg.end-1,side*L*.085],1.3*k));
+            accent.push(ellipse(cx,0,1.8*k,1.8*k));
+          }else if(snow)for(const y of [-3,3])face.push(ellipse(cx,y*k,1.5*k,1.5*k));
+        }
         if(last) {
-          const hy=p.character==='reindeer'?L*0.12:0;
-          outline.push(beam([seg.end-L*0.02,0],[L*0.86,hy],L*0.075));
-          outline.push(ellipse(L*0.88,hy,L*0.12,p.character==='reindeer'?L*0.085:L*0.12));
-          face.push(ellipse(L*0.85,hy+L*0.03,1.4,1.4),ellipse(L*0.91,hy+L*0.03,1.4,1.4));
-          face.push(rect(L*0.88,hy-L*0.04,L*0.06,1.6));
-          if(p.character==='reindeer') {
-            outline.push(beam([L*0.85,L*0.18],[L*0.84,L*0.31],2.2),beam([L*0.845,L*0.27],[L*0.8,L*0.29],2.2),beam([L*0.9,L*0.18],[L*0.92,L*0.33],2.2),beam([L*0.915,L*0.29],[L*0.96,L*0.3],2.2));
-            accent.push(ellipse(L*0.97,hy,1.5,1.5));
-          }else if(p.character==='snowman') {
-            const brim=rect(L*0.88,L*0.09,L*0.22,L*0.025),hat=rect(L*0.88,L*0.15,L*0.14,L*0.12);
-            outline.push(brim,hat);accent.push(brim,hat);
+          const headStart=snow?left+1.5*k:L*.7;
+          const hx=snow?(L+headStart)/2:L*.85,hy=0,rx=snow?(L-headStart)/2:L*.15;
+          const ry=snow?Math.min(L*.145,rx*.9):L*(cookie?.155:.15);
+          let neck=limb([snow?seg.start+1:seg.end-1,0],[hx-3*k,0],snow?12*k:cookie?10*k:11*k,snow?7*k:6*k);
+          if(snow) {neck=t(neck.intersect(cell));if(exclusions.length)neck=t(neck.subtract(union3(exclusions)));}
+          structural.push(neck);
+          // Eye sockets, full cheeks and a pear-shaped forehead are generated
+          // into this single smooth surface, visible in uncolored clay views.
+          structural.push(dome(hx,hy,rx,ry,(cookie?8.6:snow?9.2:9)*k,{power:cookie?2.3:2,surface:(u,v)=>{
+            let h=(cookie?.5:2.1)*k*gauss(u,v,-.46,0,.45,.7);
+            for(const side of [-1,1]) {
+              h+=.9*k*gauss(u,v,-.18,side*.55,.32,.27);
+              h-=1.45*k*gauss(u,v,.18,side*.43,.24,.25);
+              h+=.55*k*gauss(u,v,.38,side*.43,.2,.29);
+            }
+            return h;
+          }}));
+          for(const side of [-1,1]) {
+            const ey=side*ry*.43;
+            face.push(ellipse(hx+rx*.17,ey,1.8*k,2.2*k));
+            trim.push(ellipse(hx+rx*.23,ey+side*.55*k,.65*k,.65*k));
+          }
+          // Curved smile, not a rectangular mouth stripe.
+          const smile=[];
+          for(let j=0;j<14;j++) {
+            const v=-.52+j/13*1.04,y=v*ry;
+            smile.push(ellipse(hx-rx*(.52-.3*(v/.52)**2),y,.65*k,.75*k));
+          }
+          face.push(union2(smile));
+          if(!snow&&!cookie) {
+            trim.push(ellipse(hx-rx*.4,0,rx*.42,ry*.6));
+            raised.push({kind:'nose',solid:dome(hx-rx*.38,0,3.1*k,3.8*k,14*k)});
+            for(const side of [-1,1]) {
+              const ear=[L*.86,side*L*.185];
+              structural.push(dome(...ear,6.5*k,5*k,4.6*k,{angle:side*32}));
+              trim.push(ellipse(...ear,3.8*k,2.6*k));
+              // Rounded tapered branches have wide roots, not thin extruded sticks.
+              const a=[L*.94,side*L*.068],b=[L*.965,side*L*.14],c=[L*.965,side*L*.208];
+              structural.push(limb(a,b,4.4*k,4.3*k),limb(b,c,3.7*k,3.6*k));
+              structural.push(limb([L*.957,side*L*.126],[L*.925,side*L*.167],3.6*k,3.6*k));
+              structural.push(limb([L*.965,side*L*.173],[L*.985,side*L*.19],3*k,3*k));
+            }
+            // A sculpted folded collar covers the neck without touching its joint.
+            raised.push({kind:'accent',solid:dome(L*.69,0,2.8*k,11*k,7.4*k)});
+            accent.push(ellipse(L*.70,-L*.065,3*k,6*k));
+          }else if(snow) {
+            // Rounded brim and crown keep the complete hat flat on its back.
+            structural.push(dome(L*.96,0,3.3*k,14*k,4.5*k,{power:3}),dome(L*.973,0,2.7*k,9*k,5.3*k,{power:4}));
+            face.push(ellipse(L*.966,0,3.4*k,13.7*k));
+            accent.push(ellipse(L*.96,0,1*k,9*k));
+            const carrot=dome(hx-rx*.26,0,rx*.3,2.4*k,11.2*k,{power:1.5});
+            raised.push({kind:'nose',solid:carrot});
+            const scarfX=hx-rx*.85;
+            raised.push({kind:'accent',solid:dome(scarfX,0,3.5*k,12*k,8.2*k,{power:2.5})});
+            structural.push(limb([scarfX+1*k,-3*k],[scarfX+2*k,-13*k],5*k,4*k));
+            accent.push(ellipse(scarfX+2*k,-9*k,2.3*k,5*k));
+          }else {
+            trim.push(t(ellipse(hx,0,rx*.87,ry*.87).subtract(ellipse(hx,0,rx*.87-1.3*k,ry*.87-1.3*k))));
+            raised.push({kind:'accent',solid:dome(L*.69,0,2.7*k,5.8*k,6.9*k,{power:2.8})});
+          }
+          if(snow) {
+            // The enlarged snow head reaches the last joint rather than
+            // sitting above a neck. Reserve its moving partner throughout
+            // the head/scarf mass, not only in the former torso shell.
+            const headCell=prism(t(CrossSection.ofPolygons([[left+ml,-50*k],[L,-50*k],[L,50*k],[left+ml,50*k],[left,0]])),30*k);
+            const reserve=exclusions.length?union3(exclusions):null;
+            const protect=solid=>{let out=t(solid.intersect(headCell));if(reserve)out=t(out.subtract(reserve));return out;};
+            for(let n=0;n<structural.length;n++)structural[n]=protect(structural[n]);
+            for(const feature of raised)feature.solid=protect(feature.solid);
           }
         }
       }
-      const silhouette=union2(outline),structural=[prism(silhouette,l.depth)];
       if(i>0) {
         structural.push(joints[i-1].distal);
         const b=l.joints[i-1].a[0]+l.centerRadius;
-        structural.push(prism(beam([b+l.centerRadius,0],[seg.start+0.2,0],2.2),l.beamDepth));
+        structural.push(prism(beam([b+l.centerRadius,0],[seg.start+.2,0],2.2),l.beamDepth));
       }
       if(!last) {
         structural.push(joints[i].proximal);
         const a=l.joints[i].a[0];
-        structural.push(prism(beam([seg.end-0.2,0],[a-l.centerRadius,0],2.2),l.beamDepth));
+        structural.push(prism(beam([seg.end-.2,0],[a-l.centerRadius,0],2.2),l.beamDepth));
       }
-      let body=union3(structural);
-      const ink=face.length?t(union2(face).intersect(silhouette)):null;
-      let decor=accent.length?t(union2(accent).intersect(silhouette)):null;
-      if(ink&&decor)decor=t(decor.subtract(ink));
-      if(ink&&!ink.isEmpty()){const solid=prism(ink,0.6,l.depth-0.6);body=t(body.subtract(solid));add(`Segment ${i+1} face`,p.face_color,solid);}
-      if(decor&&!decor.isEmpty()){const solid=prism(decor,0.6,l.depth-0.6);body=t(body.subtract(solid));add(`Segment ${i+1} details`,p.accent_color,solid);}
+      const plain=union3(structural);
+      let body=union3([plain,...raised.map(r=>r.solid)]),occupied=null;
+      // Real relief stands proud of the face. Its curved top is separated
+      // from the body surface, avoiding near-coincident colored top facets.
+      // Full-depth embedded roots give a simple robust material interface.
+      const partition=(name,color,cutter)=>{
+        const region=occupied?t(cutter.subtract(occupied)):cutter;
+        body=t(body.subtract(region));add(`Segment ${i+1} ${name}`,color,region);
+        occupied=occupied?union3([occupied,region]):region;
+      };
+      for(const kind of ['nose','accent']) {
+        const items=raised.filter(r=>r.kind===kind).map(r=>r.solid);
+        if(!items.length)continue;
+        partition(`details ${kind}`,kind==='nose'?(p.nose_color||'#d94738'):p.accent_color,union3(items));
+      }
+      const colors=[['face',p.face_color,face,1.14],['details icing',p.trim_color||'#f6dfb1',trim,1.10],['details',p.accent_color,accent,1.12]];
+      for(const [name,color,shapes,lift]of colors)if(shapes.length) {
+        const template=t(plain.scale([1,1,lift]));
+        partition(name,color,t(prism(union2(shapes),20*k).intersect(template)));
+      }
       add(`Segment ${i+1} body`,p.body_color,body);
     }
     success=true;
-    return {solids,title:l.coupon?'Holiday joint fit sample':'Holiday flexi friend',filenameBase:`holiday-flexi-${l.coupon?'joint-fit':p.character}`,
-      warnings:[l.coupon?'Only the two-link fit sample is included. Its joint dimensions and gap match the complete character.':'Rigid interlocked torso links, not soft flexures. Legs, antlers and arms are shaped details, not extra moving joints.',
-        'Print flat as exported and start with the fit sample. Keep slicer supports out of joint gaps. Inspect the sliced layers and free movement before making the full character.',
-        'Physical fit and strength remain unverified. Small parts and narrow details need careful handling.']};
+    return {solids,title:l.coupon?'Holiday joint fit sample':'Sculpted holiday flexi friend',filenameBase:`holiday-flexi-${l.coupon?'joint-fit':p.character}`,
+      warnings:[l.coupon?'Only the two-link fit sample is included. Its joint dimensions and gap match the complete character.':'Rounded flat-backed character with rigid interlocked torso links. Legs, ears, antlers and arms are sculpted details, not additional moving joints.',
+        'Print on the flat back as exported. Start with the unchanged joint fit sample; keep supports out of captured joints and inspect the sliced layers before printing the full character.',
+        'Physical fit and strength remain unverified. Antler branches and small details need careful handling; this is a decorative articulated model.']};
   }finally{if(!success)solids.forEach(s=>s.solid.delete());temps.reverse().forEach(o=>o.delete());}
 }

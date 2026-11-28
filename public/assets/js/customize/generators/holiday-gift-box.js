@@ -1,13 +1,13 @@
-import {giftBoxDimensions} from '../holiday-gift-box.js?v=2d26a7ed8b2a0e84';
-import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=2d26a7ed8b2a0e84';
+import {giftBoxDimensions} from '../holiday-gift-box.js?v=b635b798034dbb03';
+import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=b635b798034dbb03';
 
-import {PRODUCT_MEDIA} from '../product-media.js?v=2d26a7ed8b2a0e84';
+import {PRODUCT_MEDIA} from '../product-media.js?v=b635b798034dbb03';
 const option=(value,label)=>({value,label});
 const number=(label,defaultValue,min,max,step,section='size')=>({type:'number',label,default:defaultValue,min,max,step,unit:'mm',group:section,section,randomize:false});
 const writing=p=>Boolean(p.name?.trim())&&p.model_kind!=='fit';
 export default {
-  id:'holiday-gift-box',version:1,title:'Christmas gift box',category:'seasonal',origin:'house',
-  blurb:'Make a present, evergreen or stocking box with a fitted lid and optional gift-card cradle.',
+  id:'holiday-gift-box',version:2,title:'Christmas gift box',category:'seasonal',origin:'house',
+  blurb:'Make a present, evergreen or stocking box with a fitted lid, dimensional wrapping and a separate bow.',
   rights:{publishable:true,note:'Original house parametric outlines, container geometry and lid fit; no external artwork or meshes.'},
   initialView:'3d',font:FONT_SPEC,presentation:'assembled',
   sections:{design:'Design & writing',size:'Usable space',fit:'Lid & fit',colors:'Colors'},
@@ -45,7 +45,7 @@ export default {
   presets:{present:{},evergreen:{shape:'evergreen',body_color:'#245744'},stocking:{shape:'stocking',body_color:'#a52f36'},'gift-card':{insert:'gift-card'},'fit-sample':{model_kind:'fit'}},
   defaultDesign:'present',
   designs:[
-    {id:'present',label:'Wrapped present',blurb:'A rectangular box with a flush ribbon and lift-off lid.',params:{}},
+    {id:'present',label:'Wrapped present',blurb:'A rounded box with dimensional wrapping, an attachable bow and a lift-off lid.',params:{}},
     {id:'evergreen',label:'Evergreen',blurb:'A tiered tree outline surrounding useful rectangular storage.',params:{shape:'evergreen',body_color:'#245744'}},
     {id:'stocking',label:'Stocking',blurb:'A stocking-shaped box with a round toe and matching lid.',params:{shape:'stocking',body_color:'#a52f36'}},
     {id:'gift-card',label:'Gift-card cradle',blurb:'A low cradle with finger access for a gift card.',params:{insert:'gift-card'}},

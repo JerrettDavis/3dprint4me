@@ -1,6 +1,6 @@
 import {countdownLayout} from '../../../public/assets/js/customize/holiday-countdown.js';
 import {blockText,fontText,fitCrossSection,unsupportedBlockChars} from '../../framework/text.js';
-import {star} from '../../framework/shapes.js';
+import {star,roundedRect} from '../../framework/shapes.js';
 
 export default function build(p,{wasm,font,presentation=false}) {
   const {Manifold,CrossSection}=wasm,l=countdownLayout(p),temps=[],solids=[];
@@ -36,7 +36,14 @@ export default function build(p,{wasm,font,presentation=false}) {
       const points=[[inner,l.floor],[outer,l.floor],[outer,l.slotRoof+2],[tip,l.slotRoof+2],[tip,l.slotRoof+0.8],[inner,l.slotRoof]];
       if(side<0)points.reverse();
       const section=t(CrossSection.ofPolygons([points]));
-      result.push(move(t(t(section.extrude(S+R)).rotate([90,0,0])),x,y+S/2));
+      // Only the lower corners retain the tile. Full-length inward caps trap
+      // lower rows behind the next row's stop. Keep full-height guide walls,
+      // with short lower clips so a 1.2 mm lift clears them before moving out.
+      result.push(move(t(t(section.extrude(R+l.clipCapture)).rotate([90,0,0])),x,y-S/2+l.clipCapture));
+      const wallPoints=[[inner,l.floor],[outer,l.floor],[outer,l.slotRoof+2],[inner,l.slotRoof+2]];
+      if(side<0)wallPoints.reverse();
+      const wall=t(CrossSection.ofPolygons([wallPoints]));
+      result.push(move(t(t(wall.extrude(S+R)).rotate([90,0,0])),x,y+S/2));
     }
     // Keep the stop above the tile/marker stack but below the rail caps.
     // Coincident cap planes at their T junction create collinear export fins.
@@ -52,7 +59,7 @@ export default function build(p,{wasm,font,presentation=false}) {
         const outline=coupon?square(...part.size):t(CrossSection.union(l.outline.map(poly=>t(CrossSection.ofPolygons([poly])))));
         let board=extrude(outline,l.thickness);
         const slots=coupon?[{x:0,y:0}]:l.slots;
-        const holes=slots.map(s=>move(extrude(square(l.slotSize,l.slotSize),l.thickness,l.floor),s.x,s.y));
+        const holes=slots.map(s=>move(extrude(square(l.slotSize,l.slotSize+l.pocketHeadroom),l.thickness,l.floor),s.x,s.y+l.pocketHeadroom/2));
         board=t(board.subtract(union(holes)));
         board=union([board,...slots.flatMap(s=>track(s.x,s.y))]);
         let title=null;
@@ -62,20 +69,28 @@ export default function build(p,{wasm,font,presentation=false}) {
           board=t(board.subtract(title));
         }
         add(part.name,p.display_color,place(board,part));
-        if(title)add('Display title',p.writing_color,place(title,part));
+        if(title)add('Display title',p.tile_color,place(title,part));
+        if(!coupon) {
+          // Raised plaque molding and a star crown are outside every open track.
+          const trim=t(square(p.width_mm-4,16).subtract(square(p.width_mm-10,10)));
+          const plaque=move(extrude(trim,1.6,l.thickness),0,10);
+          add('Plaque molding',p.marker_color,place(plaque,part));
+          const crown=move(t(star(CrossSection,4.8,5,0.52)),0,l.crestY);
+          add('Seasonal crest',p.marker_color,place(extrude(crown,1.8,l.thickness),part));
+        }
       }else if(part.type==='stand') {
         const outer=square(...part.size),slot=square(20+p.slot_clearance_mm,4+p.slot_clearance_mm);
         const stand=extrude(t(outer.subtract(slot)),3);
         add(part.name,p.display_color,place(stand,part));
       }else if(part.type==='tile') {
-        const tile=extrude(square(p.tile_size_mm,p.tile_size_mm),l.tileThickness);
+        const tile=extrude(t(roundedRect(CrossSection,p.tile_size_mm,p.tile_size_mm,1.5)),l.tileThickness);
         add(part.name,p.tile_color,place(tile,part));
         if(part.day>=0) {
           const mark=part.day===0?t(star(CrossSection,p.tile_size_mm/4,5,0.5)):lettering(String(part.day),p.tile_size_mm-6,p.tile_size_mm-6,'The tile number');
           add(part.day===0?'Christmas symbol':`Day ${part.day} number`,p.writing_color,place(extrude(mark,0.6,l.tileThickness),part));
         }
       }else {
-        const frame=t(square(p.tile_size_mm,p.tile_size_mm).subtract(square(p.tile_size_mm-4,p.tile_size_mm-4)));
+        const frame=t(square(p.tile_size_mm,p.tile_size_mm).subtract(square(p.tile_size_mm-4,p.tile_size_mm-3.2)));
         const grip=move(t(star(CrossSection,3,5,0.5)),0,p.tile_size_mm/2+1);
         const marker=extrude(t(frame.add(grip)),l.markerThickness);
         add(part.name,p.marker_color,place(marker,part));
@@ -85,7 +100,7 @@ export default function build(p,{wasm,font,presentation=false}) {
     return {solids,title:'Holiday countdown',filenameBase:`holiday-countdown-${p.style}-${p.model_kind}`,
       warnings:[p.model_kind==='fit'?'Only one matching track, a blank tile and the sliding marker are included.':p.model_kind==='body'?'Only the display body and stand are included. Print the complete tile set with matching size and allowance.':p.model_kind==='tiles'?'Every numbered tile, the Christmas tile and the day marker are included. Print the display body separately with matching size and allowance.':'All numbered tiles, the Christmas tile, marker, display and stand are included.',
         'Print flat as exported. Start with the tile-and-track sample; physical fit, movement and stability remain unverified.',
-        'Seat the display tongue in the stand. Slide numbered tiles downward into the open-top tracks. Slide the windowed star marker over the chosen day; lift it out from the top to move it. Replace day 1 with the Christmas tile on Christmas Day.',
+        'Seat the display tongue in the stand. Set each tile into its pocket and lower it behind the short corner clips. To remove a tile or marker, lift it about 1.2 mm, then draw it forward; do not slide it toward the row above. Place the windowed star marker over the chosen day and lower it into the same clips. Replace day 1 with the Christmas tile on Christmas Day.',
         ['tiles','fit'].includes(p.model_kind)?'The preview retains the printable layout for this selected output.': 'The assembled preview shows the chosen marked day. The spare Christmas tile is beside the stand. Downloads always use the flat print layout.']};
   }finally{if(!success)solids.forEach(s=>s.solid.delete());temps.reverse().forEach(o=>o.delete());}
 }

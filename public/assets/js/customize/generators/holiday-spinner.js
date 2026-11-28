@@ -1,9 +1,9 @@
-import {spinnerMechanics} from '../holiday-spinner.js?v=2d26a7ed8b2a0e84';
-import {PRODUCT_MEDIA} from '../product-media.js?v=2d26a7ed8b2a0e84';
+import {spinnerMechanics} from '../holiday-spinner.js?v=b635b798034dbb03';
+import {PRODUCT_MEDIA} from '../product-media.js?v=b635b798034dbb03';
 const option=(value,label)=>({value,label});
 export default {
-  id:'holiday-spinner',version:1,title:'Spinning holiday ornament',category:'seasonal',origin:'house',initialView:'3d',
-  blurb:'Build a star, evergreen or bauble with nested turning rings and an original captured ball-axle mechanism.',
+  id:'holiday-spinner',version:2,title:'Spinning holiday ornament',category:'seasonal',origin:'house',initialView:'3d',
+  blurb:'Build a detailed star, evergreen or bauble with turning rings and a captured ball-axle mechanism.',
   rights:{publishable:true,note:'Original house silhouettes, spherical motion envelopes and captured ball-axle bearings; no external artwork, meshes or mechanisms are copied.'},
   sections:{design:'Holiday shapes',size:'Size & rings',joints:'Bearings & fit',colors:'Colors'},
   preserveDesignFields:['clearance_mm'],
@@ -11,7 +11,7 @@ export default {
   schema:{
     silhouette:{type:'enum',label:'Outer silhouette',default:'star',options:[option('star','Star'),option('evergreen','Evergreen'),option('bauble','Round bauble')],group:'design',section:'design',randomize:false},
     center:{type:'enum',label:'Center motif',default:'star',options:[option('star','Star'),option('snowflake','Snowflake'),option('gift','Gift')],group:'design',section:'design',randomize:false},
-    size_mm:{type:'number',label:'Body size',default:85,min:70,max:110,step:5,unit:'mm',group:'size',section:'size',randomize:false,help:'Longest outer-body dimension, excluding the closed hanger.'},
+    size_mm:{type:'number',label:'Body size',default:100,min:70,max:110,step:5,unit:'mm',group:'size',section:'size',randomize:false,help:'Longest outer-body dimension, excluding the closed hanger. Smaller stars may need fewer rings.'},
     ring_count:{type:'int',label:'Moving rings',default:2,min:1,max:3,step:1,group:'size',section:'size',randomize:false},
     clearance_mm:{type:'number',label:'Bearing gap',default:0.35,min:0.25,max:0.5,step:0.05,unit:'mm',group:'joints',section:'joints',advanced:true,randomize:false,help:'Minimum nominal surface gap. Small mesh allowances add up to 0.03 mm. Printer fit remains unverified; print the bearing sample first.'},
     attachment:{type:'enum',label:'Hanger',default:'loop',options:[option('loop','Closed loop'),option('none','No hanger')],group:'design',section:'design'},

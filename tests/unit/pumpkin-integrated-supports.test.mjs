@@ -5,6 +5,20 @@ import { buildTopper } from '../../customizer/generators/pumpkin/toppers/index.j
 import build from '../../customizer/generators/pumpkin/reference-build.js';
 import pumpkin from '../../public/assets/js/customize/generators/pumpkin.js';
 import { validateParams } from '../../public/assets/js/customize/schema.js';
+
+test('included removable posts keep automatic on-model tree support fallback enabled for every hat',async()=>{
+  const wasm=await loadEngine();
+  for(const topper of ['witch','santa','baseball']) {
+    const p=validateParams(pumpkin,{...pumpkin.presets[topper],hat_supports:true}).value;
+    const model=build(p,{wasm});
+    try {
+      assert.ok(model.solids.some(s=>s.name.startsWith('Support ·')),'removable model posts are retained');
+      assert.equal(model.slicerSettings.enable_support,'1',`${topper}: sparse posts do not replace automatic support generation`);
+      assert.equal(model.slicerSettings.support_on_build_plate_only,'0','supports can start on the hat beneath elevated details');
+      assert.ok(model.warnings.some(w=>/automatic tree supports/i.test(w)&&/remove/i.test(w)),'explain fallback and removal');
+    } finally {model.solids.forEach(s=>s.solid.delete());}
+  }
+});
 test('cap has a broader crown and both bill roots overlap the dome', async () => {
   const wasm = await loadEngine();
   const cap = buildTopper(wasm, 'baseball', { crownDiameter: 36 });

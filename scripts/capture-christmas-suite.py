@@ -13,6 +13,7 @@ cases=[
     ('holiday-gift-box','fit'),('winter-scene-kit','fit'),('holiday-countdown','fit'),
     ('holiday-flexi','fit'),('holiday-spinner','fit'),('holiday-countdown','tiles'),
     ('holiday-gift-box','preview-error'),
+    ('christmas-tree','assembled'),('christmas-tree','fit'),
 ]
 output=ROOT/'screenshots'
 images=[]
@@ -39,7 +40,7 @@ with running_server() as base:
             image=image.crop((0,0,image.width,min(image.height,1000)))
             image.thumbnail((640,900))
             images.append((generator+' '+mode,image.copy()))
-board=Image.new('RGB',(1320,5*960),'#e9edf0')
+board=Image.new('RGB',(1320,((len(images)+1)//2)*960),'#e9edf0')
 draw=ImageDraw.Draw(board)
 for i,(label,image) in enumerate(images):
     x=20+(i%2)*660;y=20+(i//2)*960

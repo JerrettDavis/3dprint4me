@@ -18,11 +18,12 @@ export default function build(p,{wasm}) {
   let success=false;
   try {
     if(!m.coupon&&m.centerRadius<(p.center==='star'?5.5:7))throw new Error('Increase the body size or reduce the number of moving rings.');
+    let frameOutline=null,centerOutline=null;
     const bodies=m.parts.map((part,index)=>{
       let outline;
       if(part.frame&&!m.coupon) {
         const core=circle(part.outer),deco=[];
-        if(p.silhouette==='star')deco.push(t(star(CrossSection,p.size_mm/(2*Math.cos(Math.PI/10)),5,0.8)));
+        if(p.silhouette==='star')deco.push(t(star(CrossSection,p.size_mm/(2*Math.cos(Math.PI/10)),5,0.58)));
         else if(p.silhouette==='evergreen')for(const [w,y,top]of [[0.5,-0.25,0.25],[0.4,-0.02,0.4],[0.28,0.19,0.5]])deco.push(t(CrossSection.ofPolygons([[[-p.size_mm*w,p.size_mm*y],[p.size_mm*w,p.size_mm*y],[0,p.size_mm*top]]])));
         outline=union2([core,...deco]);
         if(p.attachment==='loop') {
@@ -32,6 +33,7 @@ export default function build(p,{wasm}) {
           outline=t(outline.subtract(move(circle(2),0,top+1.5)));
         }
         outline=t(outline.subtract(circle(part.inner)));
+        frameOutline=outline;
       }else if(part.center&&!m.coupon) {
         const r=part.outer,axis=m.couples.at(-1).axis;
         const axle=axis==='x'?square(2*r,2.2):square(2.2,2*r),decor=[];
@@ -48,6 +50,7 @@ export default function build(p,{wasm}) {
           for(const side of [-1,1])decor.push(move(t(circle(outer).subtract(circle(inner))),side*outer*0.8,r*0.5));
         }
         outline=t(union2([axle,...decor]).intersect(circle(r)));
+        centerOutline=outline;
       }else outline=part.inner>0?t(circle(part.outer).subtract(circle(part.inner))):circle(part.outer);
       let solid=t(outline.extrude(m.depth));
       // Moving bodies stay inside a sphere centered on the axle. Their radial
@@ -63,6 +66,32 @@ export default function build(p,{wasm}) {
       const socket=ball(m.cavityRadius,joint.headCenter,joint.axis,sign);
       const bore=radial(length+0.3,m.neckRadius+p.clearance_mm+0.03,start-0.1,joint.axis,sign);
       bodies[joint.parent]=t(bodies[joint.parent].subtract(union3([socket,bore])));
+    }
+    if(!m.coupon) {
+      // The continuous molded border follows the actual silhouette. It begins
+      // within the frame so its top relief has a supported printable base.
+      const inset1=t(frameOutline.offset(-0.45,'Round',2,48));
+      const inset2=t(frameOutline.offset(-1.85,'Round',2,48));
+      const border=t(frameOutline.subtract(inset2));
+      const beadBorder=t(inset1.subtract(t(frameOutline.offset(-1.4,'Round',2,48))));
+      const band=move(t(border.extrude(0.6)),0,0,m.depth-0.15);
+      const crown=move(t(beadBorder.extrude(0.45)),0,0,m.depth+0.35);
+      const beads=[];
+      for(let i=0;i<10;i++) {
+        const a=2*Math.PI*(i+0.5)/10,r=m.parts[0].outer-1.8;
+        beads.push(move(t(t(Manifold.sphere(1,24)).scale([1.25,1.25,0.8])),r*Math.cos(a),r*Math.sin(a),m.depth+0.4));
+      }
+      const mask=t(frameOutline.extrude(m.depth+2));
+      const domes=t(union3(beads).intersect(mask));
+      bodies[0]=union3([bodies[0],band,crown,domes]);
+      // Raised centers stay inside the same spherical motion envelope that
+      // protects the bearing and all neighboring rings through full turns.
+      const r=m.centerRadius;
+      const emblem=p.center==='star'?t(star(CrossSection,r*0.58,5,0.5)):
+        p.center==='snowflake'?circle(Math.max(1.2,r*0.18)):square(r*0.3,r*0.65);
+      const face=t(emblem.intersect(centerOutline));
+      const emboss=t(move(t(face.extrude(1.2)),0,0,m.depth-0.1).intersect(move(t(Manifold.sphere(r,96)),0,0,m.z)));
+      if(!emboss.isEmpty())bodies[bodies.length-1]=union3([bodies.at(-1),emboss]);
     }
     for(const [i,body]of bodies.entries())solids.push({name:m.parts[i].name,color:i===0?p.frame_color:i===bodies.length-1?p.center_color:p.ring_color,solid:body.translate([0,0,0])});
     success=true;

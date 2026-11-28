@@ -41,7 +41,7 @@ test('gift-box dimensions describe guaranteed cavity and one-sided lid clearance
   assert.equal(d.bodyHeight, 27);
   assert.equal(d.skirtHeight, 4);
   assert.equal(d.clearance, 0.3);
-  assert.deepEqual(d.outer, [69, 94]);
+  assert.deepEqual(d.outer, [70.6, 95.6]);
   assert.ok(d.layout.every(v => v <= 216));
 });
 
@@ -127,10 +127,10 @@ test('gift-box printable 3MF preserves every part and server validates the same 
   const {default:build}=await import('../../customizer/generators/holiday-gift-box/build.js');
   const wasm=await loadEngine(),p=configured(definition,{name:'Noel',insert:'gift-card'});
   const output=await buildModel({...definition,build},p,{wasm});
-  assert.equal(output.parts.length,4);
+  assert.equal(output.parts.length,6);
   assert.equal(output.filename,'holiday-gift-box-present.3mf');
   const contents=Object.values(unzipSync(output.data)).map(strFromU8).join('\n');
-  for(const name of ['Box body','Lid','Lid ribbon','Name'])assert.ok(contents.includes(name));
+  for(const name of ['Box body','Box wrapping bands','Lid','Lid ribbon','Name','Gift bow'])assert.ok(contents.includes(name));
   const provenance=normalizeCustomization({generatorId:definition.id,generatorVersion:1,params:p},{getGenerator:()=>definition});
   assert.equal(provenance.params.name,'Noel');
   assert.throws(()=>normalizeCustomization({generatorId:definition.id,generatorVersion:1,params:{...p,lid_clearance_mm:9}},{getGenerator:()=>definition}),/invalid/i);

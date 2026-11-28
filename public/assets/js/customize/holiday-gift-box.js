@@ -14,11 +14,12 @@ export function giftBoxOutline(p) {
 
 export function giftBoxDimensions(p) {
   const points=giftBoxOutline(p).flat(),wall=p.wall_mm;
-  const min=[0,1].map(i=>Math.min(...points.map(v=>v[i]))-wall);
-  const max=[0,1].map(i=>Math.max(...points.map(v=>v[i]))+wall);
+  const relief=p.model_kind==='fit'?0:0.8;
+  const min=[0,1].map(i=>Math.min(...points.map(v=>v[i]))-wall-relief);
+  const max=[0,1].map(i=>Math.max(...points.map(v=>v[i]))+wall+relief);
   const outer=max.map((v,i)=>v-min[i]);
   return {cavity:[p.inner_width_mm,p.inner_length_mm,p.inner_height_mm],floor:2,
     bodyHeight:p.inner_height_mm+2,skirtHeight:4,wall,clearance:p.lid_clearance_mm,
-    min,max,outer,lidX:outer[0]+4,layout:[outer[0]*2+4,outer[1]],
+    min,max,outer,lidX:outer[0]+4,layout:[outer[0]*2+4,outer[1]+(p.model_kind==='fit'?0:30)],
     card:[54.6,86.2,0.8]};
 }

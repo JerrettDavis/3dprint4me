@@ -21,7 +21,13 @@ BUILT_PAGE = ROOT / "public/customize/g/route-shield/index.html"
 BUILD_TIMEOUT = 30000
 DRAFT_KEY = "3dp-customize:route-shield:v3"
 # Generators past version 1 (their draft key and recorded provenance carry it).
-GENERATOR_VERSIONS = {"route-shield": 3, "wifi-tag": 2, "rating-card": 2, "name-plate": 2, "pumpkin": 9, "skull-keychain": 4, "skeleton-figure": 6, "holiday-ornament": 3}
+GENERATOR_VERSIONS = {"route-shield": 3, "wifi-tag": 2, "rating-card": 2, "name-plate": 2, "pumpkin": 10, "skull-keychain": 4, "skeleton-figure": 6, "holiday-ornament": 4}
+GENERATOR_VERSIONS.update(dict.fromkeys([
+    "holiday-gift-box", "winter-scene-kit", "christmas-tree", "holiday-countdown",
+    "holiday-flexi", "holiday-spinner",
+], 2))
+GENERATOR_VERSIONS['christmas-tree'] = 3
+FONT_DEFAULTS = {'route-shield': ('overpass-black', 'Overpass Black'), 'holiday-countdown': ('poppins-bold', 'Poppins Bold')}
 
 
 @pytest.mark.parametrize('shape', ['cube', 'rectangular', 'spherical', 'triangle'])
@@ -1333,7 +1339,7 @@ def edit_and_wait(page: Page, origin: str, generator_id: str, token: str) -> dic
     elif generator_id == "name-plate":
         key, label, value = "name", "Name", f"Robin {token[:4].upper()}"
     elif generator_id == "holiday-spinner":
-        key, label, value = "size_mm", None, str(80 + 10 * (int(token[:4], 16) % 4))
+        key, label, value = "size_mm", None, str([85, 90, 95, 105][int(token[:4], 16) % 4])
     elif generator_id == "holiday-flexi":
         key, label, value = "length_mm", None, str(95 + 10 * (int(token[:4], 16) % 5))
     elif generator_id == "holiday-countdown":
@@ -1424,8 +1430,7 @@ def test_holiday_ornament_year_and_stencil_controls(page: Page, base_url: str) -
     year.press("Tab")
     wait_settled(page)
     placement.get_by_role("radio", name="On the back").click()
-    wait_settled(page)
-    expect(page.locator("#cz-warnings")).to_contain_text("under the rear face only")
+    expect(page.get_by_role("button", name="Download my model", exact=True)).to_be_disabled()
     finish.get_by_role("radio", name="Engraved").click()
     wait_settled(page)
     expect(page.locator("#cz-warnings")).not_to_contain_text("under the rear face only")
@@ -1458,7 +1463,7 @@ def test_holiday_gift_box_offline_export_and_fit_sample(page: Page, base_url: st
         provenance = json.loads(archive.read("Metadata/customizer.json"))
         assert provenance["shape"] == shape
         assert provenance["name"] == "Noel"
-        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == 4
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == 6  # Includes sculpted bow and wrapping.
     page.get_by_role("radiogroup", name="Model to print choices").get_by_role("radio", name="Lid-fit sample", exact=True).click()
     wait_settled(page)
     page.get_by_role("button", name="Download my model", exact=True).click()
@@ -1472,7 +1477,7 @@ def test_holiday_gift_box_offline_export_and_fit_sample(page: Page, base_url: st
     page.context.set_offline(False)
 
 
-@pytest.mark.parametrize("scene,label,count", [("reindeer-sleigh", "Reindeer and sleigh", 6), ("gingerbread-house", "Gingerbread house", 6), ("winter-village", "Winter village", 16)])
+@pytest.mark.parametrize("scene,label,count", [("reindeer-sleigh", "Reindeer and sleigh", 10), ("gingerbread-house", "Gingerbread house", 8), ("winter-village", "Winter village", 22)])
 def test_winter_scene_kit_offline_print_layout_and_assembled_preview(page: Page, base_url: str, scene: str, label: str, count: int) -> None:
     import zipfile
     page.goto(f"{base_url}/customize/g/winter-scene-kit/")
@@ -1504,14 +1509,15 @@ def test_winter_scene_kit_offline_print_layout_and_assembled_preview(page: Page,
     page.context.set_offline(False)
 
 
-@pytest.mark.parametrize("style,label", [("layered", "Layered evergreen"), ("spiral", "Open spiral"), ("ribbed", "Sculpted ribs")])
+@pytest.mark.parametrize("style,label", [("layered", "Layered evergreen"), ("spiral", "Flowing spiral"), ("ribbed", "Sculpted ribs")])
 def test_christmas_tree_offline_styles_and_light_envelope(page: Page, base_url: str, style: str, label: str) -> None:
     import zipfile
     page.goto(f"{base_url}/customize/g/christmas-tree/")
     wait_ready(page)
     page.context.set_offline(True)
     page.get_by_role("radiogroup", name="Tree style choices").get_by_role("radio", name=label, exact=True).click()
-    page.get_by_role("radiogroup", name="Lighting choices").get_by_role("radio", name="LED light recess", exact=True).click()
+    if style != 'layered':
+        page.get_by_role("radiogroup", name="Lighting choices").get_by_role("radio", name="LED light recess", exact=True).click()
     wait_settled(page)
     page.get_by_role("button", name="Download my model", exact=True).click()
     with page.expect_download() as download:
@@ -1519,9 +1525,9 @@ def test_christmas_tree_offline_styles_and_light_envelope(page: Page, base_url: 
     with zipfile.ZipFile(download.value.path()) as archive:
         params = json.loads(archive.read("Metadata/customizer.json"))
         assert params["style"] == style
-        assert params["lighting"] == "led"
+        assert params["lighting"] == ('none' if style == 'layered' else 'led')
         assert params["light_diameter_mm"] == 38
-        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == 3
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == (7 if style == 'layered' else 3)
     page.context.set_offline(False)
 
 
@@ -1597,8 +1603,8 @@ def test_holiday_countdown_offline_every_selected_output_is_complete(page: Page,
     page.get_by_role("radiogroup", name="Days in the set choices").get_by_role("radio", name=f"{days} days", exact=True).click()
     wait_settled(page)
     for model_kind, label, count in [
-        ("complete", "Complete display and tiles", 2 * days + 6),
-        ("body", "Display body and stand", 3),
+        ("complete", "Complete display and tiles", 2 * days + 8),
+        ("body", "Display body and stand", 5),
         ("tiles", "Complete tile set and marker", 2 * days + 3),
         ("fit", "Tile-and-track fit sample", 3),
     ]:
@@ -1884,7 +1890,7 @@ def test_every_generator_offers_the_same_font_picker(page: Page, base_url: str, 
     open_generator(page, base_url, generator_id)
     toggle = page.locator("#cz-font-toggle")
     expect(toggle).to_be_visible()
-    expect(toggle).to_have_text("Overpass Black" if generator_id == "route-shield" else "Block (built-in)")
+    expect(toggle).to_have_text(FONT_DEFAULTS.get(generator_id, ('block', 'Block (built-in)'))[1])
     toggle.click()
     assert page.locator("#cz-font-list label").all_text_contents() == FONT_CHOICES
     page.locator("label[for='cz-font-lobster']").click()
@@ -1939,7 +1945,7 @@ def test_an_installed_font_needs_the_confirmation_and_is_never_uploaded(page: Pa
     page.get_by_label(ACK_LABEL).check()
     wait_ready(page)
     draft = page.evaluate(f"sessionStorage.getItem({f'3dp-customize:{generator_id}:v{GENERATOR_VERSIONS.get(generator_id, 1)}'!r}) || ''")
-    assert json.loads(draft)["font"] == ("overpass-black" if generator_id == "route-shield" else "block"), draft
+    assert json.loads(draft)["font"] == FONT_DEFAULTS.get(generator_id, ('block', 'Block (built-in)'))[0], draft
     assert "font_license_ack" not in draft and "Bebas" not in draft, draft
 
 

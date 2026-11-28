@@ -6,6 +6,11 @@ import {loadEngine} from '../../customizer/framework/engine.js';
 import {trackLiveObjects} from '../support/manifold-live.mjs';
 import {getGenerator} from '../../public/assets/js/customize/registry.js';
 import {loadBuilder} from '../../customizer/generators/index.js';
+import {readFileSync} from 'node:fs';
+import * as opentype from 'opentype.js';
+
+const fontBytes=readFileSync(new URL('../../customizer/static/fonts/Poppins-Bold.ttf',import.meta.url));
+const defaultFont=(opentype.parse ?? opentype.default.parse)(fontBytes.buffer.slice(fontBytes.byteOffset,fontBytes.byteOffset+fontBytes.byteLength));
 
 test('countdown is discoverable and loads its own builder',()=>{
   assert.equal(getGenerator('holiday-countdown')?.id,'holiday-countdown');
@@ -21,7 +26,7 @@ test('tile-set and fit previews keep printable layout instead of floating on an 
   const {default:build}=await import('../../customizer/generators/holiday-countdown/build.js');
   const wasm=await loadEngine();
   for(const model_kind of ['tiles','fit']){
-    const {value}=validateParams(g,{model_kind}),result=await build(value,{wasm,presentation:true});
+    const {value}=validateParams(g,{model_kind}),result=await build(value,{wasm,font:defaultFont,presentation:true});
     try{for(const {solid}of result.solids)assert.ok(solid.boundingBox().max[2]<10);}finally{result.solids.forEach(s=>s.solid.delete());}
   }
 });
@@ -32,7 +37,7 @@ test('countdown cleanup covers all selected outputs and font failure after alloc
   const wasm=await loadEngine(),guard=trackLiveObjects(wasm);
   try{
     for(const model_kind of ['complete','body','tiles','fit']){
-      const {value}=validateParams(g,{model_kind}),result=await build(value,{wasm:guard.ctxWasm});
+      const {value}=validateParams(g,{model_kind}),result=await build(value,{wasm:guard.ctxWasm,font:defaultFont});
       assert.equal(guard.live.size,result.solids.length);
       result.solids.forEach(s=>s.solid.delete());assert.equal(guard.live.size,0);
     }
@@ -80,7 +85,7 @@ test('countdown geometry builds all real pieces and assembled tracks clear tiles
   const {default:g}=await import('../../public/assets/js/customize/generators/holiday-countdown.js');
   const {default:build}=await import('../../customizer/generators/holiday-countdown/build.js');
   const wasm=await loadEngine(),{value}=validateParams(g,{});
-  const result=await build(value,{wasm,presentation:true});
+  const result=await build(value,{wasm,font:defaultFont,presentation:true});
   try {
     assert.equal(result.solids.filter(s=>/^Day \d+ tile$/.test(s.name)).length,24);
     assert.ok(result.solids.some(s=>s.name==='Christmas tile'));

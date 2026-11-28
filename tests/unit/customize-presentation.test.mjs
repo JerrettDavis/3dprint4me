@@ -19,7 +19,7 @@ test('assembly preview is selected by generator capability while ordinary models
 
 const wasm = await loadEngine();
 test('assembly caption reflects complete output rather than flat tile and fit samples',()=>{
-  for(const id of ['holiday-gift-box','holiday-countdown']) {
+  for(const id of ['holiday-gift-box','holiday-countdown','christmas-tree']) {
     const g={id,presentation:'assembled'};
     assert.equal(presentationControls.showsAssembledOutput(g,{model_kind:'complete'}),true);
     assert.equal(presentationControls.showsAssembledOutput(g,{model_kind:'fit'}),false);

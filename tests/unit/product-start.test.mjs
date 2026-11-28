@@ -13,8 +13,8 @@ test('an explicit product wins over a conflicting draft without using the ordina
   assert.equal(state.params.topper, 'witch');
   assert.notEqual(state.params.diameter_mm, 60);
   assert.equal(state.preserveDraft, true);
-  assert.equal(productDraftKey(g, state.product), '3dp-customize:pumpkin:v9:product:pumpkin-witch:r1');
-  assert.equal(productDraftKey(g), '3dp-customize:pumpkin:v9');
+  assert.equal(productDraftKey(g, state.product), '3dp-customize:pumpkin:v10:product:pumpkin-witch:r1');
+  assert.equal(productDraftKey(g), '3dp-customize:pumpkin:v10');
 });
 
 test('ordinary navigation restores the draft and explicit unavailable links do not build defaults', () => {

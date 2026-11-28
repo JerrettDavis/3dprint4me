@@ -5,7 +5,7 @@ import { getGenerator } from '../../public/assets/js/customize/registry.js';
 import { sensitiveKeys } from '../../public/assets/js/customize/schema.js';
 import { launchProducts } from '../../scripts/catalogue-seeds.mjs';
 
-const example = () => ({ id: 'little-witch', revision: 1, generatorId: 'pumpkin', generatorVersion: 9,
+const example = () => ({ id: 'little-witch', revision: 1, generatorId: 'pumpkin', generatorVersion: 10,
   title: 'Little witch', category: 'Seasonal', summary: 'A playful pumpkin lantern.', status: 'published',
   params: {}, images: [{ src: '/assets/images/products/catalogue/little-witch-r1.webp', alt: 'Orange pumpkin with witch hat', kind: 'render' }] });
 
@@ -69,7 +69,7 @@ test('bad, withdrawn, mismatched and stale links explain failure instead of subs
   }
   assert.equal(resolveProductLink(g, '?product=little-witch&revision=1', [{ ...p, status: 'withdrawn' }]).status, 'unavailable');
   assert.equal(resolveProductLink(getGenerator('vase'), '?product=little-witch&revision=1', [p]).status, 'unavailable');
-  assert.equal(resolveProductLink({ ...g, version: 10 }, '?product=little-witch&revision=1', [p]).status, 'stale');
+  assert.equal(resolveProductLink({ ...g, version: g.version + 1 }, '?product=little-witch&revision=1', [p]).status, 'stale');
 });
 
 test('withdrawal also blocks older pinned links, including after a later republish', () => {

@@ -455,6 +455,8 @@ export function createViewer(container, { label = '3D model preview' } = {}) {
     scene.remove(old);
     disposeObject(old);
     if (next) { setOpacity(next, 1); next.scale.setScalar(1); }
+    // Paint after removal/material cleanup, including the final shadow map.
+    render();
   }
 
   function setView(next, { animate = true } = {}) {

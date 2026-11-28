@@ -2,7 +2,7 @@ export function spinnerMechanics(p) {
   const wall=7.4,depth=8,z=2.8,headRadius=3,headDepth=2.25,neckRadius=1;
   const gap=p.clearance_mm+0.02,cavityRadius=headRadius+p.clearance_mm+0.03;
   const coupon=p.model_kind==='fit';
-  const frameRadius=coupon?10+wall:p.size_mm*(p.silhouette==='star'?0.4:p.silhouette==='evergreen'?0.34:0.5);
+  const frameRadius=coupon?10+wall:p.size_mm*(p.silhouette==='star'?0.34:p.silhouette==='evergreen'?0.34:0.5);
   const parts=[{name:coupon?'Socket fit ring':'Outer frame',outer:frameRadius,inner:coupon?10:frameRadius-wall,frame:true}];
   if(!coupon)for(let i=0;i<p.ring_count;i++) {
     const outer=parts.at(-1).inner-gap;

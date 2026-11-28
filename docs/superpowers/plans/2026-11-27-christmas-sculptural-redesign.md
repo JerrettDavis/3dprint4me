@@ -37,13 +37,13 @@ owns media/provenance, shared rendering, versioning and final validation.
 
 **Interfaces:** existing `build(p,{wasm})`, `flexiLayout(p)` and captured-loop joints.
 
-- [ ] Add failing geometry tests for actual non-planar relief, distinct anatomy,
+- [x] Add failing geometry tests for actual non-planar relief, distinct anatomy,
   connected parts and gap preservation; run them to demonstrate failure.
-- [ ] Replace disc/stick anatomy with sculpted flat-backed volumes, defined muzzle,
+- [x] Replace disc/stick anatomy with sculpted flat-backed volumes, defined muzzle,
   cheeks, ears/antlers, hooves, scarf/icing and readable faces. Preserve coupons.
-- [ ] Run family tests, leak guard and extremal configurations. Record changed
+- [x] Run family tests, leak guard and extremal configurations. Record changed
   bounds, contract version and honest printing guidance.
-- [ ] Render actual reindeer export and inspect shape before final acceptance.
+- [x] Render actual reindeer export and inspect shape before final acceptance.
 
 ## Task 2: Dimensional winter scenes
 
@@ -54,12 +54,12 @@ owns media/provenance, shared rendering, versioning and final validation.
 **Interfaces:** `sceneKitLayout(p)`, `build(p,{wasm,font,presentation})`;
 complete print inventory and rigid assembled placements.
 
-- [ ] Add failing tests for closed cottage walls, meaningful architectural relief,
+- [x] Add failing tests for closed cottage walls, meaningful architectural relief,
   all variant inventories, sample matching and complete transformed layouts.
-- [ ] Build complete decorated cottages with snow/roof/chimney; redesign deer and
+- [x] Build complete decorated cottages with snow/roof/chimney; redesign deer and
   curved sleigh. Specify part print orientation and tabs/slots. Preserve sign flow.
-- [ ] Run family/leak/gap/layout tests across bounds and verify print transforms.
-- [ ] Render actual cottage export and inspect sides/back as well as hero view.
+- [x] Run family/leak/gap/layout tests across bounds and verify print transforms.
+- [x] Render actual cottage export and inspect sides/back as well as hero view.
 
 ## Task 3: Sculptural decor families
 
@@ -68,23 +68,23 @@ complete print inventory and rigid assembled placements.
 
 **Interfaces:** preserve existing builder signatures and fit/motion envelopes.
 
-- [ ] Write failing tests for new dimensional features and preserved clearances.
-- [ ] Develop scalloped/fluted tree forms, rounded wrapping with printable bow,
+- [x] Write failing tests for new dimensional features and preserved clearances.
+- [x] Develop scalloped/fluted tree forms, rounded wrapping with printable bow,
   dimensional countdown trim and finished spinner frame/center relief.
-- [ ] Keep fit samples honest; update version, assembly and support guidance.
-- [ ] Run each family and shared generator gates; inspect actual-export renders.
+- [x] Keep fit samples honest; update version, assembly and support guidance.
+- [x] Run each family and shared generator gates; inspect actual-export renders.
 
 ## Task 4: Integration, visual review and evidence
 
 **Files:** render recipes/receipts, product-media, documentation, versioned assets,
 screenshots and necessary contract/browser expectation updates.
 
-- [ ] Review actual clay/colored benchmark geometry and correct weak forms.
-- [ ] Regenerate actual-model render graph, then build/version and validate.
-- [ ] Run `npm test`; isolate resource-concurrency failures transparently if needed.
-- [ ] Slice representative fixtures, inspect warnings/layers and preserve receipts.
-- [ ] Run screenshots and audit; inspect preview-board crops and suite views.
-- [ ] Independent final review; fix findings, update evidence and scoped local commit.
+- [x] Review actual clay/colored benchmark geometry and correct weak forms.
+- [x] Regenerate actual-model render graph, then build/version and validate.
+- [x] Run `npm test`; isolate resource-concurrency failures transparently if needed.
+- [x] Slice representative fixtures, inspect warnings/layers and preserve receipts.
+- [x] Run screenshots and audit; inspect preview-board crops and suite views.
+- [x] Independent final review; fix findings, update evidence and scoped local commit.
 
 ## Execution ruling
 

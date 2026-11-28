@@ -1,6 +1,6 @@
 export const usesAssemblyPresentation = generator => generator.presentation === 'assembled' || ['pumpkin', 'display-sign'].includes(generator.id);
 export const showsAssembledOutput = (generator, params = {}) => generator.presentation === 'assembled'
-  && !(['holiday-gift-box','holiday-countdown'].includes(generator.id) && ['fit','tiles'].includes(params.model_kind));
+  && !(['holiday-gift-box','holiday-countdown','christmas-tree'].includes(generator.id) && ['fit','tiles'].includes(params.model_kind));
 
 export function createPresentationControls(bar, onChange, { assembled = false } = {}) {
   const root = document.createElement('div');

@@ -1,9 +1,9 @@
-import {countdownLayout} from '../holiday-countdown.js?v=2d26a7ed8b2a0e84';
-import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=2d26a7ed8b2a0e84';
-import {PRODUCT_MEDIA} from '../product-media.js?v=2d26a7ed8b2a0e84';
+import {countdownLayout} from '../holiday-countdown.js?v=b635b798034dbb03';
+import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=b635b798034dbb03';
+import {PRODUCT_MEDIA} from '../product-media.js?v=b635b798034dbb03';
 const option=(value,label)=>({value,label});
 export default {
-  id:'holiday-countdown',version:1,title:'Holiday countdown',category:'seasonal',origin:'house',initialView:'3d',presentation:'assembled',font:FONT_SPEC,
+  id:'holiday-countdown',version:2,title:'Holiday countdown',category:'seasonal',origin:'house',initialView:'3d',presentation:'assembled',font:FONT_SPEC,
   blurb:'Build a freestanding countdown with a complete numbered tile set, a sliding day marker and a Christmas-day tile.',
   rights:{publishable:true,note:'Original house display outlines, slide tracks, numbered tiles, marker and keyed stand geometry.'},
   sections:{design:'Display & writing',size:'Size & days',fit:'Tiles & fit',colors:'Colors'},
@@ -17,7 +17,7 @@ export default {
     tile_size_mm:{type:'number',label:'Tile size',default:16,min:14,max:20,step:1,unit:'mm',section:'fit',group:'fit',randomize:false},
     slot_clearance_mm:{type:'number',label:'Track allowance',default:0.25,min:0.1,max:0.4,step:0.05,unit:'mm',section:'fit',group:'fit',advanced:true,randomize:false,help:'Total excess track width and depth above the tile/marker stack. Print the fit sample first.'},
     title:{type:'text',label:'Display title',default:'Days until Christmas',max:28,section:'design',group:'text',randomize:false},
-    ...Object.fromEntries(Object.entries(fontSchema('text')).map(([k,v])=>[k,{...v,section:'design'}])),
+    ...Object.fromEntries(Object.entries(fontSchema('text')).map(([k,v])=>[k,{...v,...(k==='font'?{default:'poppins-bold'}:{}),section:'design'}])),
     model_kind:{type:'enum',label:'Model to print',default:'complete',options:[option('complete','Complete display and tiles'),option('body','Display body and stand'),option('tiles','Complete tile set and marker'),option('fit','Tile-and-track fit sample')],section:'fit',group:'fit',randomize:false},
     display_color:{type:'color',label:'Display and stand',default:'#245744',section:'colors',group:'colors'},
     tile_color:{type:'color',label:'Tiles',default:'#fff4da',section:'colors',group:'colors'},
@@ -38,8 +38,8 @@ export default {
   errorField:message=>/font/i.test(message)?'font':/title|writing/i.test(message)?'title':null,
   presets:{tree:{},mantel:{style:'mantel'},'twelve-days':{days:'12',marked_day:12},'twenty-five-days':{days:'25',marked_day:25,width_mm:190},'fit-sample':{model_kind:'fit'}},defaultDesign:'tree',
   designs:[
-    {id:'tree',label:'Tree countdown',blurb:'A tiered tree with all 24 day tiles and a sliding star marker.',params:{}},
-    {id:'mantel',label:'Mantel countdown',blurb:'A rectangular display with the same complete tile set.',params:{style:'mantel'}},
+    {id:'tree',label:'Tree countdown',blurb:'A crowned tree display with all 24 tiles and a sliding star marker.',params:{}},
+    {id:'mantel',label:'Mantel countdown',blurb:'A framed mantel display with the same complete tile set.',params:{style:'mantel'}},
     {id:'twelve-days',label:'Twelve days',blurb:'A compact complete 12-day countdown.',params:{days:'12',marked_day:12}},
     {id:'twenty-five-days',label:'Twenty-five days',blurb:'A wider tree with every day from 1 through 25.',params:{days:'25',marked_day:25,width_mm:190}},
     {id:'fit-sample',label:'Tile-and-track sample',blurb:'Check a real tile, track and sliding marker before the full display.',params:{model_kind:'fit'}}

@@ -7,11 +7,14 @@ import json
 import math
 import os
 import re
+import sys
 from pathlib import Path
 import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from product_mesh_shading import sharp_edges
 WORK = Path(os.environ.get('PRODUCT_RENDER_WORK_DIR', ROOT / '.private/product-renders')).resolve()
 PRIVATE = Path(os.environ.get('PRODUCT_RENDER_PRIVATE_ROOT', ROOT / '.private')).resolve()
 if not WORK.is_relative_to(PRIVATE) or WORK.is_relative_to(ROOT / 'public'):
@@ -109,7 +112,11 @@ for recipe in RECIPES['renders']:
         obj = bpy.data.objects.new(part['name'], mesh)
         scene.collection.objects.link(obj)
         obj.data.materials.append(material(part['color']))
-        # Weighted normals keep planar letters crisp and curved surfaces smooth.
+        # Split actual hard creases before smoothing. Smoothing every edge lets
+        # triangulated flat faces inherit their side normals and produces fans.
+        creases = sharp_edges(vertices, part['mesh']['triangles'])
+        for edge in mesh.edges:
+            edge.use_edge_sharp = tuple(sorted(edge.vertices)) in creases
         for polygon in mesh.polygons:
             polygon.use_smooth = True
         normal = obj.modifiers.new('Weighted surface normals', 'WEIGHTED_NORMAL')
@@ -141,6 +148,9 @@ for recipe in RECIPES['renders']:
     camera.location = center + Vector((math.cos(az)*math.cos(el), math.sin(az)*math.cos(el), math.sin(el))) * size * 3
     aim(camera, center)
     camera.data.type = 'ORTHO'
+    # Small fit coupons can sit inside Blender's default 100 mm near plane.
+    camera.data.clip_start = max(size * .001, .000001)
+    camera.data.clip_end = max(size * 1000, 10)
     # Fit projected vertices with consistent safe margins, including flat products.
     inverse = camera.rotation_euler.to_matrix().transposed()
     projected = [inverse @ (Vector(p) - center) for p in points]

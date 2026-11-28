@@ -32,7 +32,8 @@ test("every generator uses the one shared font control", () => {
   for (const g of fullPickerGenerators) {
     assert.deepEqual(g.schema.font.options.map(o => o.value), FONT_OPTIONS.map(o => o.value), `${g.id} options`);
     assert.equal(g.schema.font.picker, "font");
-    assert.equal(g.schema.font.default, g.id === "route-shield" ? "overpass-black" : "block");
+    const expectedDefault = {"route-shield":"overpass-black","holiday-countdown":"poppins-bold"}[g.id] ?? "block";
+    assert.equal(g.schema.font.default, expectedDefault, `${g.id} curated default`);
     assert.equal(g.schema[FONT_ACK_KEY].type, "bool");
     assert.equal(g.schema[FONT_ACK_KEY].default, false);
     assert.equal(g.schema[FONT_ACK_KEY].transient, true, "the confirmation is never kept in a draft");
