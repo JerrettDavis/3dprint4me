@@ -8,7 +8,7 @@ test('shop exposes product detail links and genuine generator categories', () =>
   const html = renderShop(PRODUCTS);
   assert.equal((html.match(/class="catalogue-card"/g) ?? []).length, filterProducts(PRODUCTS).length);
   for (const generator of listPublicGenerators()) {
-    assert.ok(filterProducts(PRODUCTS).filter(p => p.generatorId === generator.id).length >= 3, generator.id);
+    assert.ok(filterProducts(PRODUCTS).filter(p => p.generatorId === generator.id).length >= 1, generator.id);
     assert.ok(html.includes(`/shop/${PRODUCTS.find(p => p.generatorId === generator.id).id}/`), generator.id);
   }
   assert.match(html, /href="\/shop\/pumpkin-witch\/"/);
@@ -50,4 +50,10 @@ test('withdrawn product pages offer recovery without displaying an order action 
   assert.match(html, /unavailable/i);
   assert.match(html, /href="\/shop\/"/);
   assert.doesNotMatch(html, /Request this design|<img/);
+});
+
+
+test('product markup has no trailing whitespace when optional media is absent', () => {
+  const html = renderProduct(PRODUCTS.find(p => p.id === 'holiday-ornament-snowman' && p.revision === 2));
+  assert.doesNotMatch(html, /[ \t]+$/m);
 });

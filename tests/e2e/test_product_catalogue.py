@@ -32,13 +32,33 @@ def catalogue_url():
 
 def test_shop_represents_every_public_generator(catalogue_browser, catalogue_url):
     registry = subprocess.run(['node', '--input-type=module', '-e',
-        "import {listPublicGenerators} from './public/assets/js/customize/registry.js'; console.log(JSON.stringify(listPublicGenerators().map(g => g.id)))"],
+        """import {listPublicGenerators} from './public/assets/js/customize/registry.js';
+        import {PRODUCTS} from './public/assets/js/catalogue/products.js';
+        const latest = new Map();
+        for (const product of PRODUCTS) {
+            if (!latest.has(product.id) || latest.get(product.id).revision < product.revision) latest.set(product.id, product);
+        }
+        console.log(JSON.stringify(listPublicGenerators().map(generator => ({
+            id: generator.id,
+            products: [...latest.values()].filter(product => product.generatorId === generator.id
+                && product.generatorVersion === generator.version && product.status === 'published'
+                && product.discoverable !== false).map(product => ({id: product.id, category: product.category}))
+        }))));"""],
         cwd=Path(__file__).resolve().parents[2], check=True, capture_output=True, text=True)
     with catalogue_browser.new_context(viewport={'width': 390, 'height': 844}) as context:
         page = context.new_page()
-        for generator in json.loads(registry.stdout):
+        for snapshot in json.loads(registry.stdout):
+            generator = snapshot['id']
+            products = snapshot['products']
+            assert products, f'{generator} needs a current public shop offering'
             page.goto(f'{catalogue_url}/shop/?generator={generator}')
-            expect(page.locator('.catalogue-card:visible')).to_have_count(3)
+            cards = page.locator('.catalogue-card:visible')
+            expect(cards).to_have_count(len(products))
+            assert sorted(cards.evaluate_all('cards => cards.map(card => card.dataset.productId)')) == sorted(product['id'] for product in products), generator
+            for product in products:
+                card = page.locator(f'.catalogue-card:visible[data-product-id="{product["id"]}"]')
+                expect(card.locator('.catalogue-category')).to_have_text(product['category'])
+                expect(card.locator('a')).to_have_attribute('href', f'/shop/{product["id"]}/')
             images = page.locator('.catalogue-card:visible img')
             for image in images.all():
                 image.scroll_into_view_if_needed()

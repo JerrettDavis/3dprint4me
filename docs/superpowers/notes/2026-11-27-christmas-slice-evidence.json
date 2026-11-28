@@ -1,0 +1,1362 @@
+{
+  "sourceHead": "3c5eb1d4b6746138a864fcace5e68f4daf91368a",
+  "qualification": "Offline software slicing only; no physical fit or durability certification.",
+  "models": [
+    {
+      "id": "holiday-gift-box",
+      "generator": "holiday-gift-box",
+      "params": {
+        "shape": "present",
+        "model_kind": "box",
+        "inner_width_mm": 65,
+        "inner_length_mm": 90,
+        "inner_height_mm": 25,
+        "wall_mm": 2,
+        "lid_clearance_mm": 0.3,
+        "insert": "none",
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "body_color": "#8b2942",
+        "detail_color": "#e5b85c",
+        "name_color": "#fff4da"
+      },
+      "sha256": "7dc0251437fe3c4099a11e0918db798a7d2956276cdec7239425ad3ca42b0c85",
+      "slice": {
+        "id": "holiday-gift-box",
+        "fixtureSha256": "7dc0251437fe3c4099a11e0918db798a7d2956276cdec7239425ad3ca42b0c85",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-gift-box--slice-dhpucs76",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-gift-box-evergreen",
+      "generator": "holiday-gift-box",
+      "params": {
+        "shape": "evergreen",
+        "model_kind": "box",
+        "inner_width_mm": 65,
+        "inner_length_mm": 90,
+        "inner_height_mm": 25,
+        "wall_mm": 2,
+        "lid_clearance_mm": 0.3,
+        "insert": "none",
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "body_color": "#245744",
+        "detail_color": "#e5b85c",
+        "name_color": "#fff4da"
+      },
+      "sha256": "cee42f489da9922c90956139c8fea040e99c5266c43c027536dfd90b0783684e",
+      "slice": {
+        "id": "holiday-gift-box-evergreen",
+        "fixtureSha256": "cee42f489da9922c90956139c8fea040e99c5266c43c027536dfd90b0783684e",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-gift-box-evergreen--slice-13chwj4_",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-gift-box-stocking",
+      "generator": "holiday-gift-box",
+      "params": {
+        "shape": "stocking",
+        "model_kind": "box",
+        "inner_width_mm": 65,
+        "inner_length_mm": 90,
+        "inner_height_mm": 25,
+        "wall_mm": 2,
+        "lid_clearance_mm": 0.3,
+        "insert": "none",
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "body_color": "#a52f36",
+        "detail_color": "#e5b85c",
+        "name_color": "#fff4da"
+      },
+      "sha256": "15f70d6ace831b3426b5377d844dfdafdf5c12d8f3482502bae24aab7218bcee",
+      "slice": {
+        "id": "holiday-gift-box-stocking",
+        "fixtureSha256": "15f70d6ace831b3426b5377d844dfdafdf5c12d8f3482502bae24aab7218bcee",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-gift-box-stocking--slice-nxecya__",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-gift-box-gift-card",
+      "generator": "holiday-gift-box",
+      "params": {
+        "shape": "present",
+        "model_kind": "box",
+        "inner_width_mm": 65,
+        "inner_length_mm": 90,
+        "inner_height_mm": 25,
+        "wall_mm": 2,
+        "lid_clearance_mm": 0.3,
+        "insert": "gift-card",
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "body_color": "#8b2942",
+        "detail_color": "#e5b85c",
+        "name_color": "#fff4da"
+      },
+      "sha256": "73a002761db6978b0bbf1055e5d2234186108b2973626179ced8c8163721ab2b",
+      "slice": {
+        "id": "holiday-gift-box-gift-card",
+        "fixtureSha256": "73a002761db6978b0bbf1055e5d2234186108b2973626179ced8c8163721ab2b",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-gift-box-gift-card--slice-00w43jko",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-gift-box-fit-sample",
+      "generator": "holiday-gift-box",
+      "params": {
+        "shape": "present",
+        "model_kind": "fit",
+        "inner_width_mm": 65,
+        "inner_length_mm": 90,
+        "inner_height_mm": 25,
+        "wall_mm": 2,
+        "lid_clearance_mm": 0.3,
+        "insert": "none",
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "body_color": "#8b2942",
+        "detail_color": "#e5b85c",
+        "name_color": "#fff4da"
+      },
+      "sha256": "450158fea4d166c802ccc741e6ad855aa4590c5bb413f4097b989da0b80e99d1",
+      "slice": {
+        "id": "holiday-gift-box-fit-sample",
+        "fixtureSha256": "450158fea4d166c802ccc741e6ad855aa4590c5bb413f4097b989da0b80e99d1",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-gift-box-fit-sample--slice-fjhbk7co",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "winter-scene-kit",
+      "generator": "winter-scene-kit",
+      "params": {
+        "scene": "reindeer-sleigh",
+        "model_kind": "kit",
+        "width_mm": 140,
+        "thickness_mm": 2.4,
+        "slot_clearance_mm": 0.2,
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "main_color": "#9b5e3c",
+        "detail_color": "#245744",
+        "sign_color": "#fff4da"
+      },
+      "sha256": "93b1b842edbe6da83d00dd7dbfa58a5ea31d11a455e9fc11a3e81f1fc7eb755d",
+      "slice": {
+        "id": "winter-scene-kit",
+        "fixtureSha256": "93b1b842edbe6da83d00dd7dbfa58a5ea31d11a455e9fc11a3e81f1fc7eb755d",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "winter-scene-kit--slice-51gp132a",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "winter-scene-kit-gingerbread-house",
+      "generator": "winter-scene-kit",
+      "params": {
+        "scene": "gingerbread-house",
+        "model_kind": "kit",
+        "width_mm": 140,
+        "thickness_mm": 2.4,
+        "slot_clearance_mm": 0.2,
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "main_color": "#9b5e3c",
+        "detail_color": "#245744",
+        "sign_color": "#fff4da"
+      },
+      "sha256": "dc7a6fa6f4223d6021e11fb350bca809e86d8cdf3536311c312422227e1cd0c4",
+      "slice": {
+        "id": "winter-scene-kit-gingerbread-house",
+        "fixtureSha256": "dc7a6fa6f4223d6021e11fb350bca809e86d8cdf3536311c312422227e1cd0c4",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "winter-scene-kit-gingerbread-house--slice-c0qoo557",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "winter-scene-kit-winter-village",
+      "generator": "winter-scene-kit",
+      "params": {
+        "scene": "winter-village",
+        "model_kind": "kit",
+        "width_mm": 140,
+        "thickness_mm": 2.4,
+        "slot_clearance_mm": 0.2,
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "main_color": "#9b5e3c",
+        "detail_color": "#245744",
+        "sign_color": "#fff4da"
+      },
+      "sha256": "7051205f72029ec1af3edf3a8c89bd6fc904d66213f5ee1335d7bbd8cb390d1f",
+      "slice": {
+        "id": "winter-scene-kit-winter-village",
+        "fixtureSha256": "7051205f72029ec1af3edf3a8c89bd6fc904d66213f5ee1335d7bbd8cb390d1f",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "winter-scene-kit-winter-village--slice-5lcmk4n_",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "winter-scene-kit-fit-sample",
+      "generator": "winter-scene-kit",
+      "params": {
+        "scene": "reindeer-sleigh",
+        "model_kind": "fit",
+        "width_mm": 140,
+        "thickness_mm": 2.4,
+        "slot_clearance_mm": 0.2,
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "main_color": "#9b5e3c",
+        "detail_color": "#245744",
+        "sign_color": "#fff4da"
+      },
+      "sha256": "5c31fffeb839d37a055625eb38d231e257c447b8b1ef47ef3b5f576774baaf55",
+      "slice": {
+        "id": "winter-scene-kit-fit-sample",
+        "fixtureSha256": "5c31fffeb839d37a055625eb38d231e257c447b8b1ef47ef3b5f576774baaf55",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "winter-scene-kit-fit-sample--slice-ppb2wlvq",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "christmas-tree",
+      "generator": "christmas-tree",
+      "params": {
+        "style": "layered",
+        "height_mm": 120,
+        "diameter_mm": 70,
+        "tiers": 5,
+        "twist_degrees": 90,
+        "topper": "star",
+        "lighting": "none",
+        "light_diameter_mm": 38,
+        "light_height_mm": 20,
+        "body_color": "#245744",
+        "base_color": "#734b36",
+        "topper_color": "#e5b85c"
+      },
+      "sha256": "e2d18faddf440884b81b97bf1dfd7408f660fe25920354fd65a75fbdfb8de58a",
+      "slice": {
+        "id": "christmas-tree",
+        "fixtureSha256": "e2d18faddf440884b81b97bf1dfd7408f660fe25920354fd65a75fbdfb8de58a",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "christmas-tree--slice-pe_t5cko",
+        "exit": 0,
+        "return": 0,
+        "warnings": [
+          "It seems object Christmas tree has floating regions. Please re-orient the object or enable support generation."
+        ],
+        "plates": 1
+      }
+    },
+    {
+      "id": "christmas-tree-spiral",
+      "generator": "christmas-tree",
+      "params": {
+        "style": "spiral",
+        "height_mm": 120,
+        "diameter_mm": 70,
+        "tiers": 5,
+        "twist_degrees": 90,
+        "topper": "star",
+        "lighting": "none",
+        "light_diameter_mm": 38,
+        "light_height_mm": 20,
+        "body_color": "#245744",
+        "base_color": "#734b36",
+        "topper_color": "#e5b85c"
+      },
+      "sha256": "aacab783b34d0eba7b853e0aaf503fc493ff2ebc39e7c0500176002bdb1485ed",
+      "slice": {
+        "id": "christmas-tree-spiral",
+        "fixtureSha256": "aacab783b34d0eba7b853e0aaf503fc493ff2ebc39e7c0500176002bdb1485ed",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "christmas-tree-spiral--slice-0azoy280",
+        "exit": 0,
+        "return": 0,
+        "warnings": [
+          "It seems object Christmas tree has floating regions. Please re-orient the object or enable support generation."
+        ],
+        "plates": 1
+      }
+    },
+    {
+      "id": "christmas-tree-ribbed",
+      "generator": "christmas-tree",
+      "params": {
+        "style": "ribbed",
+        "height_mm": 120,
+        "diameter_mm": 70,
+        "tiers": 5,
+        "twist_degrees": 90,
+        "topper": "star",
+        "lighting": "none",
+        "light_diameter_mm": 38,
+        "light_height_mm": 20,
+        "body_color": "#245744",
+        "base_color": "#734b36",
+        "topper_color": "#e5b85c"
+      },
+      "sha256": "2254eca5f05dd5d5216807ec400fd96154b1d7cf4f1bd09480b5991d0099ec0f",
+      "slice": {
+        "id": "christmas-tree-ribbed",
+        "fixtureSha256": "2254eca5f05dd5d5216807ec400fd96154b1d7cf4f1bd09480b5991d0099ec0f",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "christmas-tree-ribbed--slice-ywbwlo56",
+        "exit": 0,
+        "return": 0,
+        "warnings": [
+          "It seems object Christmas tree has floating regions. Please re-orient the object or enable support generation."
+        ],
+        "plates": 1
+      }
+    },
+    {
+      "id": "christmas-tree-led-tree",
+      "generator": "christmas-tree",
+      "params": {
+        "style": "layered",
+        "height_mm": 120,
+        "diameter_mm": 70,
+        "tiers": 5,
+        "twist_degrees": 90,
+        "topper": "star",
+        "lighting": "led",
+        "light_diameter_mm": 38,
+        "light_height_mm": 20,
+        "body_color": "#245744",
+        "base_color": "#734b36",
+        "topper_color": "#e5b85c"
+      },
+      "sha256": "e95a09517f8525143bdd23760e69368214b8746edffb4afa3c81ffe49d19cf11",
+      "slice": {
+        "id": "christmas-tree-led-tree",
+        "fixtureSha256": "e95a09517f8525143bdd23760e69368214b8746edffb4afa3c81ffe49d19cf11",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "christmas-tree-led-tree--slice-x1qhhsjd",
+        "exit": 0,
+        "return": 0,
+        "warnings": [
+          "It seems object Christmas tree has floating regions. Please re-orient the object or enable support generation."
+        ],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-countdown",
+      "generator": "holiday-countdown",
+      "params": {
+        "style": "tree",
+        "days": "24",
+        "marked_day": 24,
+        "width_mm": 160,
+        "tile_size_mm": 16,
+        "slot_clearance_mm": 0.25,
+        "title": "Days until Christmas",
+        "font": "block",
+        "font_license_ack": false,
+        "model_kind": "complete",
+        "display_color": "#245744",
+        "tile_color": "#fff4da",
+        "writing_color": "#8b2942",
+        "marker_color": "#e5b85c"
+      },
+      "sha256": "da536ea2c3102d1fd813f02dd5d7b8933b43a4e8e5d6230f9d9ffa1927396e50",
+      "slice": {
+        "id": "holiday-countdown",
+        "fixtureSha256": "da536ea2c3102d1fd813f02dd5d7b8933b43a4e8e5d6230f9d9ffa1927396e50",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-countdown--slice-tuu1z9ja",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-countdown-mantel",
+      "generator": "holiday-countdown",
+      "params": {
+        "style": "mantel",
+        "days": "24",
+        "marked_day": 24,
+        "width_mm": 160,
+        "tile_size_mm": 16,
+        "slot_clearance_mm": 0.25,
+        "title": "Days until Christmas",
+        "font": "block",
+        "font_license_ack": false,
+        "model_kind": "complete",
+        "display_color": "#245744",
+        "tile_color": "#fff4da",
+        "writing_color": "#8b2942",
+        "marker_color": "#e5b85c"
+      },
+      "sha256": "e86f03d3a74b3284eb15d1aec6a6fa967667cdf0ecc94280e3b51b81ab865d24",
+      "slice": {
+        "id": "holiday-countdown-mantel",
+        "fixtureSha256": "e86f03d3a74b3284eb15d1aec6a6fa967667cdf0ecc94280e3b51b81ab865d24",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-countdown-mantel--slice-p98yiabs",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-countdown-twelve-days",
+      "generator": "holiday-countdown",
+      "params": {
+        "style": "tree",
+        "days": "12",
+        "marked_day": 12,
+        "width_mm": 160,
+        "tile_size_mm": 16,
+        "slot_clearance_mm": 0.25,
+        "title": "Days until Christmas",
+        "font": "block",
+        "font_license_ack": false,
+        "model_kind": "complete",
+        "display_color": "#245744",
+        "tile_color": "#fff4da",
+        "writing_color": "#8b2942",
+        "marker_color": "#e5b85c"
+      },
+      "sha256": "2e9ef6820c1b58e605a1d1606de34cc4aa15d94725e63643e6ad1410aa24dc0f",
+      "slice": {
+        "id": "holiday-countdown-twelve-days",
+        "fixtureSha256": "2e9ef6820c1b58e605a1d1606de34cc4aa15d94725e63643e6ad1410aa24dc0f",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-countdown-twelve-days--slice-udpjidbc",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-countdown-twenty-five-days",
+      "generator": "holiday-countdown",
+      "params": {
+        "style": "tree",
+        "days": "25",
+        "marked_day": 25,
+        "width_mm": 190,
+        "tile_size_mm": 16,
+        "slot_clearance_mm": 0.25,
+        "title": "Days until Christmas",
+        "font": "block",
+        "font_license_ack": false,
+        "model_kind": "complete",
+        "display_color": "#245744",
+        "tile_color": "#fff4da",
+        "writing_color": "#8b2942",
+        "marker_color": "#e5b85c"
+      },
+      "sha256": "5c716bf38b4e64681cb50e2cfc475937c8c15f9da7be5d74ddd2637fa9420e9b",
+      "slice": {
+        "id": "holiday-countdown-twenty-five-days",
+        "fixtureSha256": "5c716bf38b4e64681cb50e2cfc475937c8c15f9da7be5d74ddd2637fa9420e9b",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-countdown-twenty-five-days--slice-2t5vfxh2",
+        "arrange": "0",
+        "towerPosition": [
+          166.0,
+          125.0
+        ],
+        "slicedFixtureSha256": "0f1c9b08ca338a7cec1714af5f6a86fa74565f8adb5dc114b0dc0b67a68b8203",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-countdown-fit-sample",
+      "generator": "holiday-countdown",
+      "params": {
+        "style": "tree",
+        "days": "24",
+        "marked_day": 24,
+        "width_mm": 160,
+        "tile_size_mm": 16,
+        "slot_clearance_mm": 0.25,
+        "title": "Days until Christmas",
+        "font": "block",
+        "font_license_ack": false,
+        "model_kind": "fit",
+        "display_color": "#245744",
+        "tile_color": "#fff4da",
+        "writing_color": "#8b2942",
+        "marker_color": "#e5b85c"
+      },
+      "sha256": "09e235454b2d8aace0994bf30c62a98d4d6f35314218c45260ce93c238989730",
+      "slice": {
+        "id": "holiday-countdown-fit-sample",
+        "fixtureSha256": "09e235454b2d8aace0994bf30c62a98d4d6f35314218c45260ce93c238989730",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-countdown-fit-sample--slice-dxh4k46t",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-flexi",
+      "generator": "holiday-flexi",
+      "params": {
+        "character": "reindeer",
+        "length_mm": 100,
+        "body_segments": 3,
+        "clearance_mm": 0.35,
+        "attachment": "none",
+        "model_kind": "character",
+        "body_color": "#9b5e3c",
+        "face_color": "#25201e",
+        "accent_color": "#b22f40"
+      },
+      "sha256": "cb13a3e5866cd0f47e955cabe746ab1ef16115a9b935c1b6a55dab34c589ed60",
+      "slice": {
+        "id": "holiday-flexi",
+        "fixtureSha256": "cb13a3e5866cd0f47e955cabe746ab1ef16115a9b935c1b6a55dab34c589ed60",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-flexi--slice-v3puoky3",
+        "arrange": "1",
+        "towerPosition": null,
+        "slicedFixtureSha256": "cb13a3e5866cd0f47e955cabe746ab1ef16115a9b935c1b6a55dab34c589ed60",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-flexi-snowman",
+      "generator": "holiday-flexi",
+      "params": {
+        "character": "snowman",
+        "length_mm": 100,
+        "body_segments": 3,
+        "clearance_mm": 0.35,
+        "attachment": "none",
+        "model_kind": "character",
+        "body_color": "#fff4da",
+        "face_color": "#25201e",
+        "accent_color": "#b22f40"
+      },
+      "sha256": "5ff09ebc07a75894a8ef0833035a7da69c21248a769022d5aef86183a5bb8416",
+      "slice": {
+        "id": "holiday-flexi-snowman",
+        "fixtureSha256": "5ff09ebc07a75894a8ef0833035a7da69c21248a769022d5aef86183a5bb8416",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-flexi-snowman--slice-vwilwu7v",
+        "arrange": "1",
+        "towerPosition": null,
+        "slicedFixtureSha256": "5ff09ebc07a75894a8ef0833035a7da69c21248a769022d5aef86183a5bb8416",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-flexi-gingerbread",
+      "generator": "holiday-flexi",
+      "params": {
+        "character": "gingerbread",
+        "length_mm": 100,
+        "body_segments": 3,
+        "clearance_mm": 0.35,
+        "attachment": "none",
+        "model_kind": "character",
+        "body_color": "#9b5e3c",
+        "face_color": "#25201e",
+        "accent_color": "#fff4da"
+      },
+      "sha256": "f4a2f954e6b5b523ab6b9193135ae8c1b3d030295dd0e3b11e557e86c7bec626",
+      "slice": {
+        "id": "holiday-flexi-gingerbread",
+        "fixtureSha256": "f4a2f954e6b5b523ab6b9193135ae8c1b3d030295dd0e3b11e557e86c7bec626",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-flexi-gingerbread--slice-5s88eq8i",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-flexi-fit-sample",
+      "generator": "holiday-flexi",
+      "params": {
+        "character": "reindeer",
+        "length_mm": 100,
+        "body_segments": 3,
+        "clearance_mm": 0.35,
+        "attachment": "none",
+        "model_kind": "fit",
+        "body_color": "#9b5e3c",
+        "face_color": "#25201e",
+        "accent_color": "#b22f40"
+      },
+      "sha256": "41c950dbeb72fb87e742b257e5bdd4221df284a376132b713fd949c26a2ae22a",
+      "slice": {
+        "id": "holiday-flexi-fit-sample",
+        "fixtureSha256": "41c950dbeb72fb87e742b257e5bdd4221df284a376132b713fd949c26a2ae22a",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-flexi-fit-sample--slice-7k6xuqzr",
+        "arrange": "1",
+        "towerPosition": null,
+        "slicedFixtureSha256": "41c950dbeb72fb87e742b257e5bdd4221df284a376132b713fd949c26a2ae22a",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-spinner",
+      "generator": "holiday-spinner",
+      "params": {
+        "silhouette": "star",
+        "center": "star",
+        "size_mm": 85,
+        "ring_count": 2,
+        "clearance_mm": 0.35,
+        "attachment": "loop",
+        "model_kind": "ornament",
+        "frame_color": "#8b2942",
+        "ring_color": "#fff4da",
+        "center_color": "#e5b85c"
+      },
+      "sha256": "e03a7a6558f2545e39d287c7903bbc06342dc2037fa5370c2e64f24bb87f9f57",
+      "slice": {
+        "id": "holiday-spinner",
+        "fixtureSha256": "e03a7a6558f2545e39d287c7903bbc06342dc2037fa5370c2e64f24bb87f9f57",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-spinner--slice-a0ozal1x",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-spinner-evergreen",
+      "generator": "holiday-spinner",
+      "params": {
+        "silhouette": "evergreen",
+        "center": "star",
+        "size_mm": 85,
+        "ring_count": 2,
+        "clearance_mm": 0.35,
+        "attachment": "loop",
+        "model_kind": "ornament",
+        "frame_color": "#245744",
+        "ring_color": "#fff4da",
+        "center_color": "#e5b85c"
+      },
+      "sha256": "9bde6669d650fd9c80d84453906b90729c093a13d939099545e79c8c8cf4c79c",
+      "slice": {
+        "id": "holiday-spinner-evergreen",
+        "fixtureSha256": "9bde6669d650fd9c80d84453906b90729c093a13d939099545e79c8c8cf4c79c",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-spinner-evergreen--slice-4vnrj53h",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-spinner-bauble",
+      "generator": "holiday-spinner",
+      "params": {
+        "silhouette": "bauble",
+        "center": "star",
+        "size_mm": 85,
+        "ring_count": 2,
+        "clearance_mm": 0.35,
+        "attachment": "loop",
+        "model_kind": "ornament",
+        "frame_color": "#8b2942",
+        "ring_color": "#fff4da",
+        "center_color": "#e5b85c"
+      },
+      "sha256": "7fc6053417d6135b2ac8fffe233ad810a03b43cdf93f69ccf91851f5cfd9ae5f",
+      "slice": {
+        "id": "holiday-spinner-bauble",
+        "fixtureSha256": "7fc6053417d6135b2ac8fffe233ad810a03b43cdf93f69ccf91851f5cfd9ae5f",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-spinner-bauble--slice-bg1zgxtu",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-spinner-snowflake",
+      "generator": "holiday-spinner",
+      "params": {
+        "silhouette": "bauble",
+        "center": "snowflake",
+        "size_mm": 85,
+        "ring_count": 2,
+        "clearance_mm": 0.35,
+        "attachment": "loop",
+        "model_kind": "ornament",
+        "frame_color": "#8b2942",
+        "ring_color": "#fff4da",
+        "center_color": "#e5b85c"
+      },
+      "sha256": "5b04f30b85dbc46dbd0d62c67d00662c662b5d8ef819bec86cff8deb390e2491",
+      "slice": {
+        "id": "holiday-spinner-snowflake",
+        "fixtureSha256": "5b04f30b85dbc46dbd0d62c67d00662c662b5d8ef819bec86cff8deb390e2491",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-spinner-snowflake--slice-pqbxt_il",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-spinner-gift",
+      "generator": "holiday-spinner",
+      "params": {
+        "silhouette": "star",
+        "center": "gift",
+        "size_mm": 85,
+        "ring_count": 2,
+        "clearance_mm": 0.35,
+        "attachment": "loop",
+        "model_kind": "ornament",
+        "frame_color": "#8b2942",
+        "ring_color": "#fff4da",
+        "center_color": "#e5b85c"
+      },
+      "sha256": "f5ed6c0313277df5de9b7566d297a8e40c5fedea5a140c608b0e3528ac9bc0c3",
+      "slice": {
+        "id": "holiday-spinner-gift",
+        "fixtureSha256": "f5ed6c0313277df5de9b7566d297a8e40c5fedea5a140c608b0e3528ac9bc0c3",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-spinner-gift--slice-s6lipxe3",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-spinner-three-rings",
+      "generator": "holiday-spinner",
+      "params": {
+        "silhouette": "bauble",
+        "center": "star",
+        "size_mm": 110,
+        "ring_count": 3,
+        "clearance_mm": 0.35,
+        "attachment": "loop",
+        "model_kind": "ornament",
+        "frame_color": "#8b2942",
+        "ring_color": "#fff4da",
+        "center_color": "#e5b85c"
+      },
+      "sha256": "41c0cddd97bd2969a26d6033364db98ca68ec75b592f2018489059adca9312fe",
+      "slice": {
+        "id": "holiday-spinner-three-rings",
+        "fixtureSha256": "41c0cddd97bd2969a26d6033364db98ca68ec75b592f2018489059adca9312fe",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-spinner-three-rings--slice-n0pbc11l",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "holiday-spinner-fit-sample",
+      "generator": "holiday-spinner",
+      "params": {
+        "silhouette": "star",
+        "center": "star",
+        "size_mm": 85,
+        "ring_count": 2,
+        "clearance_mm": 0.35,
+        "attachment": "loop",
+        "model_kind": "fit",
+        "frame_color": "#8b2942",
+        "ring_color": "#fff4da",
+        "center_color": "#e5b85c"
+      },
+      "sha256": "6833da3119c3c641d2a1b86fea303a15da0a49870bb1222867d2701d813825c0",
+      "slice": {
+        "id": "holiday-spinner-fit-sample",
+        "fixtureSha256": "6833da3119c3c641d2a1b86fea303a15da0a49870bb1222867d2701d813825c0",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "holiday-spinner-fit-sample--slice-eckesye6",
+        "arrange": "1",
+        "towerPosition": null,
+        "slicedFixtureSha256": "6833da3119c3c641d2a1b86fea303a15da0a49870bb1222867d2701d813825c0",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "box-small-thin",
+      "generator": "holiday-gift-box",
+      "params": {
+        "shape": "evergreen",
+        "model_kind": "box",
+        "inner_width_mm": 40,
+        "inner_length_mm": 60,
+        "inner_height_mm": 15,
+        "wall_mm": 1.6,
+        "lid_clearance_mm": 0.15,
+        "insert": "none",
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "body_color": "#8b2942",
+        "detail_color": "#e5b85c",
+        "name_color": "#fff4da"
+      },
+      "sha256": "e55a6dab86d53b670bcb24e51844fa56aeac8337592132188c75e02662e63c8c",
+      "slice": {
+        "id": "box-small-thin",
+        "fixtureSha256": "e55a6dab86d53b670bcb24e51844fa56aeac8337592132188c75e02662e63c8c",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "box-small-thin--slice-khdqe6z5",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "box-large-thick",
+      "generator": "holiday-gift-box",
+      "params": {
+        "shape": "present",
+        "model_kind": "box",
+        "inner_width_mm": 95,
+        "inner_length_mm": 130,
+        "inner_height_mm": 50,
+        "wall_mm": 3.2,
+        "lid_clearance_mm": 0.6,
+        "insert": "none",
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "body_color": "#8b2942",
+        "detail_color": "#e5b85c",
+        "name_color": "#fff4da"
+      },
+      "sha256": "67d9441df96f9dae934ec0a7056473853422512975e815991e86cfc7f8447a80",
+      "slice": {
+        "id": "box-large-thick",
+        "fixtureSha256": "67d9441df96f9dae934ec0a7056473853422512975e815991e86cfc7f8447a80",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "box-large-thick--slice-dhx52czg",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "scene-small-thick",
+      "generator": "winter-scene-kit",
+      "params": {
+        "scene": "gingerbread-house",
+        "model_kind": "kit",
+        "width_mm": 100,
+        "thickness_mm": 3.2,
+        "slot_clearance_mm": 0.4,
+        "name": "",
+        "font": "block",
+        "font_license_ack": false,
+        "main_color": "#9b5e3c",
+        "detail_color": "#245744",
+        "sign_color": "#fff4da"
+      },
+      "sha256": "8caeeecf9f0b5333e380aec003e2ca6ff096eb4b6c5030efac534492d0b457dd",
+      "slice": {
+        "id": "scene-small-thick",
+        "fixtureSha256": "8caeeecf9f0b5333e380aec003e2ca6ff096eb4b6c5030efac534492d0b457dd",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "scene-small-thick--slice-q07htbxn",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "tree-short-many-tiers",
+      "generator": "christmas-tree",
+      "params": {
+        "style": "layered",
+        "height_mm": 70,
+        "diameter_mm": 45,
+        "tiers": 8,
+        "twist_degrees": 90,
+        "topper": "none",
+        "lighting": "none",
+        "light_diameter_mm": 38,
+        "light_height_mm": 20,
+        "body_color": "#245744",
+        "base_color": "#734b36",
+        "topper_color": "#e5b85c"
+      },
+      "sha256": "d486bd578f41d3d882a13b3ce294e5dbb644ac9f778d9056cc558da3ea6a2ca5",
+      "slice": {
+        "id": "tree-short-many-tiers",
+        "fixtureSha256": "d486bd578f41d3d882a13b3ce294e5dbb644ac9f778d9056cc558da3ea6a2ca5",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "tree-short-many-tiers--slice-632_fy3t",
+        "exit": 0,
+        "return": 0,
+        "warnings": [
+          "It seems object Christmas tree has floating cantilever. Please re-orient the object or enable support generation."
+        ],
+        "plates": 1
+      }
+    },
+    {
+      "id": "tree-tall-spiral-led",
+      "generator": "christmas-tree",
+      "params": {
+        "style": "spiral",
+        "height_mm": 180,
+        "diameter_mm": 100,
+        "tiers": 5,
+        "twist_degrees": 180,
+        "topper": "star",
+        "lighting": "led",
+        "light_diameter_mm": 45,
+        "light_height_mm": 35,
+        "body_color": "#245744",
+        "base_color": "#734b36",
+        "topper_color": "#e5b85c"
+      },
+      "sha256": "91d5ed709d00055b7bdcd39966dfc49cf04afa79910512e972ec72424b3b03e7",
+      "slice": {
+        "id": "tree-tall-spiral-led",
+        "fixtureSha256": "91d5ed709d00055b7bdcd39966dfc49cf04afa79910512e972ec72424b3b03e7",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "tree-tall-spiral-led--slice-3hid06f7",
+        "exit": 0,
+        "return": 0,
+        "warnings": [
+          "It seems object Christmas tree has floating regions. Please re-orient the object or enable support generation."
+        ],
+        "plates": 1
+      }
+    },
+    {
+      "id": "countdown-small",
+      "generator": "holiday-countdown",
+      "params": {
+        "style": "mantel",
+        "days": "12",
+        "marked_day": 12,
+        "width_mm": 140,
+        "tile_size_mm": 14,
+        "slot_clearance_mm": 0.1,
+        "title": "Days until Christmas",
+        "font": "block",
+        "font_license_ack": false,
+        "model_kind": "complete",
+        "display_color": "#245744",
+        "tile_color": "#fff4da",
+        "writing_color": "#8b2942",
+        "marker_color": "#e5b85c"
+      },
+      "sha256": "41b49914fd5614e957a3be809bc73b874b5ad02df15e644dc320a13c9099f525",
+      "slice": {
+        "id": "countdown-small",
+        "fixtureSha256": "41b49914fd5614e957a3be809bc73b874b5ad02df15e644dc320a13c9099f525",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "countdown-small--slice-kxaaxrx2",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "countdown-large-body",
+      "generator": "holiday-countdown",
+      "params": {
+        "style": "mantel",
+        "days": "25",
+        "marked_day": 25,
+        "width_mm": 200,
+        "tile_size_mm": 20,
+        "slot_clearance_mm": 0.4,
+        "title": "Days until Christmas",
+        "font": "block",
+        "font_license_ack": false,
+        "model_kind": "body",
+        "display_color": "#245744",
+        "tile_color": "#fff4da",
+        "writing_color": "#8b2942",
+        "marker_color": "#e5b85c"
+      },
+      "sha256": "364bafa285d96e6bcfeb072f742be5ad6c1aa8c5fa2ed058dd14f8026d4ef7cd",
+      "slice": {
+        "id": "countdown-large-body",
+        "fixtureSha256": "364bafa285d96e6bcfeb072f742be5ad6c1aa8c5fa2ed058dd14f8026d4ef7cd",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "countdown-large-body--slice-2d9mk6jx",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "countdown-large-tiles",
+      "generator": "holiday-countdown",
+      "params": {
+        "style": "mantel",
+        "days": "25",
+        "marked_day": 25,
+        "width_mm": 200,
+        "tile_size_mm": 20,
+        "slot_clearance_mm": 0.4,
+        "title": "Days until Christmas",
+        "font": "block",
+        "font_license_ack": false,
+        "model_kind": "tiles",
+        "display_color": "#245744",
+        "tile_color": "#fff4da",
+        "writing_color": "#8b2942",
+        "marker_color": "#e5b85c"
+      },
+      "sha256": "1e861ad1d2ad2752a9bc64234a7aa3762cae63983b921d90bdc67f577ffa5bfa",
+      "slice": {
+        "id": "countdown-large-tiles",
+        "fixtureSha256": "1e861ad1d2ad2752a9bc64234a7aa3762cae63983b921d90bdc67f577ffa5bfa",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "countdown-large-tiles--slice-61aq9c72",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "flexi-small-loop",
+      "generator": "holiday-flexi",
+      "params": {
+        "character": "reindeer",
+        "length_mm": 80,
+        "body_segments": 2,
+        "clearance_mm": 0.25,
+        "attachment": "loop",
+        "model_kind": "character",
+        "body_color": "#9b5e3c",
+        "face_color": "#25201e",
+        "accent_color": "#b22f40"
+      },
+      "sha256": "cdfb326953c90388d3777576007335672a4985ffaff46f62b16aec1dd31426af",
+      "slice": {
+        "id": "flexi-small-loop",
+        "fixtureSha256": "cdfb326953c90388d3777576007335672a4985ffaff46f62b16aec1dd31426af",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "flexi-small-loop--slice-it54qrn6",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "flexi-large-five",
+      "generator": "holiday-flexi",
+      "params": {
+        "character": "reindeer",
+        "length_mm": 140,
+        "body_segments": 5,
+        "clearance_mm": 0.5,
+        "attachment": "loop",
+        "model_kind": "character",
+        "body_color": "#9b5e3c",
+        "face_color": "#25201e",
+        "accent_color": "#b22f40"
+      },
+      "sha256": "6be5b9bdb970b2c49a1c429289f69f72be6dc490d2e22e86ac908430ddfbc9db",
+      "slice": {
+        "id": "flexi-large-five",
+        "fixtureSha256": "6be5b9bdb970b2c49a1c429289f69f72be6dc490d2e22e86ac908430ddfbc9db",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "flexi-large-five--slice-97fwfail",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "spinner-small",
+      "generator": "holiday-spinner",
+      "params": {
+        "silhouette": "star",
+        "center": "star",
+        "size_mm": 70,
+        "ring_count": 1,
+        "clearance_mm": 0.25,
+        "attachment": "none",
+        "model_kind": "ornament",
+        "frame_color": "#8b2942",
+        "ring_color": "#fff4da",
+        "center_color": "#e5b85c"
+      },
+      "sha256": "1fd5cee158c17eb57f446dd782663a2689588e58507e49a41e01b4de4b502268",
+      "slice": {
+        "id": "spinner-small",
+        "fixtureSha256": "1fd5cee158c17eb57f446dd782663a2689588e58507e49a41e01b4de4b502268",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "spinner-small--slice-nzw5xczu",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    },
+    {
+      "id": "spinner-large-gift",
+      "generator": "holiday-spinner",
+      "params": {
+        "silhouette": "star",
+        "center": "gift",
+        "size_mm": 110,
+        "ring_count": 3,
+        "clearance_mm": 0.5,
+        "attachment": "loop",
+        "model_kind": "ornament",
+        "frame_color": "#8b2942",
+        "ring_color": "#fff4da",
+        "center_color": "#e5b85c"
+      },
+      "sha256": "2bef92dd548f5f4b0a081fe513d600429e1d038cf2f7e3c138f38e3a3ae21a08",
+      "slice": {
+        "id": "spinner-large-gift",
+        "fixtureSha256": "2bef92dd548f5f4b0a081fe513d600429e1d038cf2f7e3c138f38e3a3ae21a08",
+        "binarySha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "machine": "Bambu Lab P2S 0.4 nozzle",
+        "process": "0.20mm Standard @BBL P2S",
+        "output": "spinner-large-gift--slice-ybwlbhwq",
+        "arrange": "0",
+        "towerPosition": [
+          10.0,
+          10.0
+        ],
+        "slicedFixtureSha256": "349819de016349f3b714a72b5c2ef5c181c45f967a17d0e9aa3fc261c6ad2a8f",
+        "exit": 0,
+        "return": 0,
+        "warnings": [],
+        "plates": 1
+      }
+    }
+  ],
+  "schemaRejections": [
+    {
+      "id": "scene-large-thin",
+      "generator": "winter-scene-kit",
+      "fieldErrors": {
+        "width_mm": "The complete kit exceeds the 220 mm print-layout target. Reduce the scene width."
+      }
+    }
+  ],
+  "bearingLayers": {
+    "headCenter": [
+      166.849998,
+      119.4776835
+    ],
+    "layers": {
+      "0.2": {
+        "segments": 1246,
+        "sectionOffsets": [
+          3.628300484934499,
+          -3.633290844523131,
+          3.1709542732400138,
+          -3.1715521219077374,
+          2.712129304985339,
+          -2.712833811534111,
+          -4.553294312203377,
+          -4.026254118556707,
+          4.018827277700254,
+          0.5851042331635199,
+          -0.5879357542527259,
+          1.042382230891974,
+          -1.0436057903831255
+        ],
+        "positiveLip": true,
+        "negativeLip": true
+      },
+      "0.4": {
+        "segments": 1568,
+        "sectionOffsets": [
+          3.494428665120111,
+          -3.5046834415235537,
+          3.0848160762331673,
+          -3.0866150440759412,
+          2.692441199667286,
+          -2.695360938249877,
+          -3.839683327160486,
+          4.112318500000015,
+          0.6368537947613362,
+          -0.6411419905849698,
+          1.0452570387163433,
+          -1.0499324568316695,
+          1.446316267790266,
+          -1.4456073442447774,
+          0.20711555035971685,
+          -0.2064815719424331
+        ],
+        "positiveLip": true,
+        "negativeLip": true
+      }
+    }
+  }
+}

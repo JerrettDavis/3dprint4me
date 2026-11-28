@@ -1,6 +1,6 @@
 import { roundedRect } from "../../framework/shapes.js";
 import { threadSpec } from "../../../public/assets/js/customize/skeleton.js";
-import { eyeDimensions, HEAD_COLUMNS, HEAD_ROWS, headSolid, noseDimensions } from "./head.js";
+import { eyeDimensions, grinHeight, HEAD_COLUMNS, HEAD_ROWS, headSolid, noseDimensions } from "./head.js";
 
 export function scope(wasm) {
   const temps = [], solids = [];
@@ -54,11 +54,40 @@ export function skull(s, o, { attachment = "none", bore = false } = {}) {
     const nose = noseDimensions(o, x);
     features.push(t(t(t(t(CrossSection.circle(1, 48)).scale([nose.rx + margin, nose.ry + margin])).rotate(nose.angle)).translate([nose.x, nose.y])));
   }
-  features.push(t(CrossSection.ofPolygons([[-w * 0.016, -h * 0.217], [w * 0.016, -h * 0.217], [0, -h * 0.135]])));
+  // A rounded central nasal opening avoids a needle-like mesh discontinuity.
+  const nose = t(CrossSection.ofPolygons([[-w * 0.016, -h * 0.217], [w * 0.016, -h * 0.217], [0, -h * 0.135]]));
+  const noseRound = Math.min(0.18, w * 0.004);
+  features.push(t(t(nose.offset(-noseRound, "Round", 2, 24)).offset(noseRound, "Round", 2, 24)));
+  // The curved colored mouth is a single backed inlay; rounded white crowns
+  // are left in the skull so no independent teeth or floating islands print.
+  const smile = Math.min(0.46, 0.47 * o.smile_width_pct / 100), segments = 80;
+  const mouthHalfHeight = x => 0.0375 * Math.sqrt(Math.max(0, 1 - (x / smile) ** 4));
+  const positions = Array.from({length: segments + 1}, (_, i) => -smile + 2 * smile * i / segments);
+  const top = positions.map(x => [x * w, (grinHeight(x, o) - 0.045 + mouthHalfHeight(x)) * h]);
+  const bottom = positions.toReversed().map(x => [x * w, (grinHeight(x, o) - 0.045 - mouthHalfHeight(x)) * h]);
+  const mouth = t(CrossSection.ofPolygons([[...top, ...bottom].toReversed()]));
+  const teethSpan = smile * 0.9;
+  const pitch = 2 * teethSpan * w / o.tooth_count;
+  const crowns = [];
+  for (let i = 0; i < o.tooth_count; i++) {
+    const x = -teethSpan * w + (i + 0.5) * pitch;
+    const crownW = Math.max(pitch * 0.5, pitch - 0.5);
+    const crownH = h * 0.052 * mouthHalfHeight(x / w) / 0.0375;
+    const crown = t(roundedRect(CrossSection, crownW, crownH, Math.min(crownW, crownH) * 0.36));
+    crowns.push(t(crown.translate([x, (grinHeight(x / w, o) - 0.045) * h])));
+  }
+  // Keep each light crown inside a printable dark rim even at the curved tips.
+  const rim = t(mouth.offset(-0.4, "Round", 2, 24));
+  const toothCutouts = t(t(CrossSection.union(crowns)).intersect(rim));
+  features.push(t(mouth.subtract(toothCutouts)));
   const featureCS = t(CrossSection.union(features));
-  const skin = t(body.subtract(t(body.translate([0, 0, -o.inlay_depth_mm]))));
-  const face = t(t(featureCS.extrude(depth + 1)).intersect(skin));
-  body = t(body.subtract(face));
+  const inside = t(body.translate([0, 0, -o.inlay_depth_mm]));
+  const skin = t(body.subtract(inside));
+  const column = t(featureCS.extrude(depth + 1));
+  const face = t(column.intersect(skin));
+  // Cut through the exterior, not just a clipped inlay, so the ivory and
+  // dark parts do not retain the same-facing outer triangles.
+  body = t(body.subtract(t(column.subtract(inside))));
   if (bore) body = t(body.subtract(screw(s, o, true)));
   return { body, face };
 }

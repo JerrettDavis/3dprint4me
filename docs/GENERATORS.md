@@ -42,7 +42,7 @@ preview, local planning facts, and **Continue to request**, which hands the buil
 ordinary print request on `/order.html`. The server never builds geometry; it re-validates the
 parameters as provenance. The uploaded 3MF is the object that is estimated and printed.
 
-Public set: `route-shield`, `wifi-tag`, `rating-card`, `name-plate`, `pumpkin`, `display-sign`, `gridfinity-base`, `gridfinity-bin`, `infinity-fidget`, `vase`, `skull-keychain`, `skeleton-figure`, `holiday-ornament`. Each has three representative products in `/shop/`.
+Public set: `route-shield`, `wifi-tag`, `rating-card`, `name-plate`, `pumpkin`, `display-sign`, `gridfinity-base`, `gridfinity-bin`, `infinity-fidget`, `vase`, `skull-keychain`, `skeleton-figure`, `holiday-ornament`, `holiday-gift-box`, `winter-scene-kit`, `christmas-tree`, `holiday-countdown`, `holiday-flexi`, `holiday-spinner`.
 
 **Skull keychain and Skeleton figure** generate their geometry locally from equations.
 Reference measurements inform proportions, but no STL vertices, sampled heights or baked
@@ -227,7 +227,10 @@ runs, downward hanging tips and enclosed material islands. Independent upright s
 floating details and flat bridge closures over 10 mm; they do not certify curved cantilevers or
 the curved shell. Existing tree supports are enabled from the build plate for hollow shells and
 bowls; these may not reach face roofs, and some supports may need to start on the model. Check
-removal access, especially for sealed shells. Bowl and lid orientation is unchanged.
+  removal access. Version 10 rejects sealed hollow parametric shells without an
+  active face cutout or lattice opening; supports inside an inaccessible cavity
+  cannot be removed. Accepted sealed shells allow supports to start on the inner
+  floor. Bowl and lid orientation is unchanged.
 
 Empty glue-in pockets warn separately because their loose pieces print beside the pumpkin and
 cannot support the pocket roofs. Engraving warns about the short cantilever across recess depth;
@@ -300,8 +303,10 @@ the hat into its main surface and contrasting trim; the trim mask follows the sa
 The download lays parts out on the bed; Realistic preview assembles them. Local facts describe
 the download layout, not the assembled height. The reference pumpkin exports unchanged, without
 added supports. All three hats have recessed internal moulds and offer removable support
-geometry beneath their seats, brims and hanging details, including Santa's pompom. Turning off
-that option enables automatic slicer supports for the hat. Pumpkin-only exports omit supports.
+geometry beneath their seats, brims and hanging details, including Santa's pompom.
+Automatic tree supports remain enabled as a fallback for hat overhangs even with these
+posts included. Supports may start on the model; inspect and remove them after printing.
+Pumpkin-only exports omit hat supports.
 The baseball cap retains a separate upright mounting pin and a 4 mm blind bore; insert the pin
 into the cap and original pumpkin socket, gluing the cap end if needed.
 Inspect bridges and overhangs in the layer preview. Use 0.16 mm layers to preserve raised detail.
@@ -725,7 +730,7 @@ and an entry to `FONTS` in
 
 ## Generator parameter notes (current versions)
 
-**Holiday ornament (v3):** Four solid scenes, two cut-through designs and two rear-load photo frames. Script names can be raised or cut through with stencil bridges. An optional four-digit year goes below the name or on the back and can be raised, engraved or cut through. Rear lettering reads from the back; raised rear lettering needs rear-only slicer supports when printed rear down. The photo window and wider rear recess scale with the body; Local facts gives the paper insert size.
+**Holiday ornament (v4):** Four solid scenes, two cut-through designs and two rear-load photo frames. Script names can be raised or cut through with stencil bridges. An optional four-digit year goes below the name or on the back and can be raised, engraved or cut through. Rear lettering reads from the back. A nonblank rear year must be engraved or cut through so the back remains flat on the print bed; raised rear years are rejected. The photo window and wider rear recess scale with the body; Local facts gives the paper insert size.
 
 | Generator | Version | Notes |
 |---|---|---|
@@ -734,7 +739,7 @@ and an entry to `FONTS` in
 | `rating-card` | 2 | `corner_style` (round/chamfer/notch), `border_style`, `frame_style`, widths/insets, `groove_depth_mm`, `divider` (none/caption/icon/both), `caption_font`. Raised decorations print in `icon_color` (the card already uses five colors). |
 | `name-plate` | 2 | New default plate `hug` ("Contour"): the letters grown by exactly `plate_margin_mm` (1-10, default 3) with round joins, clipped to ink ± margin, holes filled; constant thickness everywhere, never thicker above/below any letter. `none` keeps its hard-edged rectangular connector bars; they start/end inside each neighbour across the whole centre band (rows sampled), so slanted letters (A, V) are overlapped in every row. Old `none`/`pill`/`rect` values stay valid. |
 | `name-plate` (office sign) | 2 (no bump) | `size: "office"` makes the standard 8 × 2 in desk sign (203.2 × 50.8 mm): a rounded rectangle regardless of `plate`, the name centered in the room inside a 5 mm margin (at most `height_mm` tall), no keychain loop. `plate_image: "custom"` (office only; `onParamChange` resets it when the size goes back to `fit`) adds the customer's image at the left, traced in the browser like the rating card (`image` spec, `ctx.imageContours`, never a parameter), as an extra "Image" part in `image_color`, raised or inlaid with the style. Defaults (`fit`, no image) keep old requests identical. |
-| `pumpkin` | 9 | Types: `style` solid / hollow / vase / bowl (`opening` bottom (tealight cover) / top / sealed for hollow; `tealight_fit` enforces a 41 mm opening and 17 mm of cavity; `bottom_hole_pct` sizes the hole in the base as a share of the flat base width, never under 20 mm, at least 41 mm with a tealight, and past 100% up to the width 2.4 mm below the mouth's lower edge — `maxBottomHolePct`; a wider hole lifts the base plane so a full wall surrounds it). Shape: width, `height_pct`, `boxiness_pct`, `taper_pct`, `oblong_pct`, `twist_deg`, `dimple_pct`, `concavity_pct` (pinches both poles inward for a squat, nested-stem pumpkin; the top sinks and the base becomes a shallow dish inside the flat rim, up to 16% of the height), `flat_base_pct` (never under 30 mm across), `segments` (6-16 lobes), `rib_depth_pct`, `rib_sharpness`, `irregularity_pct` + `seed`. Surface: `decoration` smooth / ridges / knit / lattice (hollow only; diamond, round or slot holes keep at least 1.6 mm bars). Face: `face` presets (traditional, cute, adorable, awesome, cool/sunglasses, wink, heart eyes, star-struck, tongue out, cat, happy, spooky, angry, scared, surprised, sleepy) or custom eyes/nose/mouth; `face_size_pct` (Simple mode) scales the whole face; `face_style` inlay (own-color part) / engraved / cutout (hollow or bowl); inlay with `multicolor: false` (a non-AMS printer) becomes **glue-in pieces**: pockets in the pumpkin, and loose pieces 0.15 mm smaller all round and 0.2 mm shallower, each a separate part named `Face piece N` / `Cheeks piece N`, lying flat outer side up in a row in front of the pumpkin (a little support under the curve helps). Stem: `stem` fused (pocket in the body; one part in single color) / peg (separate part printed upside down, D-keyed peg, a plain keyed hole in the top, running on through the wall of a hollow pumpkin; no holder inside, nothing to support) / none; the peg switch is independent of `multicolor`. Parts: "Pumpkin" (or "Bowl" + "Lid"), "Stem", "Face", "Cheeks"; at most four colors. A vase is the **solid** body cut flat at the opening, with no face or stem; the 3MF presets `spiral_mode` (the slicer makes the one-line wall). A bowl splits at `split_pct` with a tongue (bowl) and recess (lid), 0.25 mm clearance, and the lid, stem and face never overlap the bowl. Geometry: a closed ring mesh wrapped as a Manifold; the hollow's cavity is the smooth surface inset along the meridian normal by the wall (an even wall for any shape; checked to stay inside the real surface, retried a little thicker with a note, then refused with a readable error); faces, the stem pocket and a bowl's joint use the same inset. `geometry().top` is the true top (a deep dimple lowers the shoulders), used for the lid split and face limits. Vertex pairs that coincide at 3MF precision are merged and the zero-area fin dropped in `manifoldToMesh` (`weldSlivers`), so boolean seams don't trip the analyzer. |
+| `pumpkin` | 10 | Types: `style` solid / hollow / vase / bowl (`opening` bottom (tealight cover) / top / sealed for hollow; `tealight_fit` enforces a 41 mm opening and 17 mm of cavity; `bottom_hole_pct` sizes the hole in the base as a share of the flat base width, never under 20 mm, at least 41 mm with a tealight, and past 100% up to the width 2.4 mm below the mouth's lower edge — `maxBottomHolePct`; a wider hole lifts the base plane so a full wall surrounds it). Shape: width, `height_pct`, `boxiness_pct`, `taper_pct`, `oblong_pct`, `twist_deg`, `dimple_pct`, `concavity_pct` (pinches both poles inward for a squat, nested-stem pumpkin; the top sinks and the base becomes a shallow dish inside the flat rim, up to 16% of the height), `flat_base_pct` (never under 30 mm across), `segments` (6-16 lobes), `rib_depth_pct`, `rib_sharpness`, `irregularity_pct` + `seed`. Surface: `decoration` smooth / ridges / knit / lattice (hollow only; diamond, round or slot holes keep at least 1.6 mm bars). Face: `face` presets (traditional, cute, adorable, awesome, cool/sunglasses, wink, heart eyes, star-struck, tongue out, cat, happy, spooky, angry, scared, surprised, sleepy) or custom eyes/nose/mouth; `face_size_pct` (Simple mode) scales the whole face; `face_style` inlay (own-color part) / engraved / cutout (hollow or bowl); inlay with `multicolor: false` (a non-AMS printer) becomes **glue-in pieces**: pockets in the pumpkin, and loose pieces 0.15 mm smaller all round and 0.2 mm shallower, each a separate part named `Face piece N` / `Cheeks piece N`, lying flat outer side up in a row in front of the pumpkin (a little support under the curve helps). Stem: `stem` fused (pocket in the body; one part in single color) / peg (separate part printed upside down, D-keyed peg, a plain keyed hole in the top, running on through the wall of a hollow pumpkin; no holder inside, nothing to support) / none; the peg switch is independent of `multicolor`. Parts: "Pumpkin" (or "Bowl" + "Lid"), "Stem", "Face", "Cheeks"; at most four colors. A vase is the **solid** body cut flat at the opening, with no face or stem; the 3MF presets `spiral_mode` (the slicer makes the one-line wall). A bowl splits at `split_pct` with a tongue (bowl) and recess (lid), 0.25 mm clearance, and the lid, stem and face never overlap the bowl. Geometry: a closed ring mesh wrapped as a Manifold; the hollow's cavity is the smooth surface inset along the meridian normal by the wall (an even wall for any shape; checked to stay inside the real surface, retried a little thicker with a note, then refused with a readable error); faces, the stem pocket and a bowl's joint use the same inset. `geometry().top` is the true top (a deep dimple lowers the shoulders), used for the lid split and face limits. Vertex pairs that coincide at 3MF precision are merged and the zero-area fin dropped in `manifoldToMesh` (`weldSlivers`), so boolean seams don't trip the analyzer. |
 
 Old drafts and requests stay valid: missing keys take their defaults, and the server accepts versions 1..current.
 
@@ -919,6 +924,104 @@ Witch and Santa retain attached pegs; the cap retains its separate mounting pin.
 Included supports serve the recess, attached pegs and hanging details; inspect
 the slicer's layer preview. Physical fit and support removal await print tests.
 
+## Christmas suite
+
+The six additional house generators are `holiday-gift-box`, `winter-scene-kit`,
+`christmas-tree`, `holiday-countdown`, `holiday-flexi` and `holiday-spinner`.
+They use the same local worker, download, draft and private-order handoff as the
+existing generators. No runtime provider/model downloads are introduced.
+
+- Gift-box dimensions describe guaranteed rectangular usable space inside the
+  selected outline. The complete export includes the box, matching lid and a
+  separately printed sculpted bow, attached to the lid with a little adhesive.
+  Raised wrapping bands continue down the softened box body. The rim has a drafted
+  shoulder, and the folded bow has broad flat bed contacts with supported slopes.
+  The lid prints exterior-down with flush mirrored decoration; the assembled
+  preview turns the entire asymmetric lid over to match the cavity. The sample
+  uses the same wall, skirt and one-sided lid clearance. Card cradles require a
+  proposed 85.6 × 54 × 0.8 mm card envelope; they change the interior.
+- Scene kits contain every backed wall, roof, base and decorative piece. Complete
+  cottages have four decorated walls, framed windows, an arched door, integral
+  chimney and irregular roof snow. Tabs and slots share a total width allowance.
+  Walls/roofs print relief-up; presents print upright. Cottage corners/roof may
+  use craft adhesive after checking fit. The curved sleigh basket requires craft
+  adhesive: end-wall ledges face inward and support the floor. Follow the on-page
+  assembly guidance. Inspect short window bridges in the slicer. Large village
+  layouts may need separate plates to leave space for a multi-color wipe tower;
+  the 180 mm village occupies approximately 213 × 213 mm before the tower.
+- Trees have scalloped layered boughs, five broad flowing spiral folds or a
+  ten-fold softly fluted taper. Layered trees print as a base and individual tiers
+  joined with coarse keyed slip joints (tree version 3). The optional star prints flat and slots
+  into the top. Print the peg/socket and star-tab fit samples first. Total height
+  includes the removable star. Continuous spiral/ribbed trees print upright on
+  a full-width plinth; slope and twist combinations are limited for printability.
+  Layered boughs carry broad shoulders beneath the next tier; their upper radius
+  follows that next bough rather than narrowing each tier to a cone tip.
+  LED lighting is available only for continuous styles. LED recesses are open
+  underneath, include a cylindrical light envelope and a sloping internal roof,
+  and leave at least 2 mm of surrounding material. No light is supplied; never
+  use a flame. These exports are ordinary solids, not vase-mode slicer inputs.
+- Countdowns contain every numbered tile in the 12/24/25-day selection, a spare
+  Christmas tile, windowed sliding day marker and a keyed stand. The marker sits
+  over a numbered tile inside the same retained pocket. Version 2 uses short
+  lower-corner clips and 1.5 mm extra pocket headroom: lift a tile or marker about
+  1.2 mm, then draw it forward, rather than sliding toward the row above. Remove
+  the marker before extracting the tile underneath it. This
+  avoids the blocked removal path of the previous full-length caps. Replace
+  day 1 with the Christmas tile on Christmas Day.
+  `marked_day` changes the assembled display only; it never removes other tiles.
+  Body-only and complete-tile-set outputs support larger builds without silently
+  dropping parts or inventing multi-plate exports. Fit samples reproduce the
+  track, blank tile and marker. Tile-only/sample previews retain flat layout.
+- Flexi friends use the house skeleton mechanism's rigid captured loops, with
+  2 mm joint walls and unscaled joint clearances. Character length and segment
+  count may be rejected together when they leave less than 6.5 mm of body width.
+  Version 2 replaces flat silhouettes with domed flat-backed anatomy, a full
+  muzzle and cheeks, rounded limbs and antlers, scarf and raised icing. Distinct
+  gingerbread and snowman anatomy does not reuse the reindeer silhouette. Raised
+  color volumes avoid unstable coincident exterior skins. Legs, arms and antlers
+  are shaped details; only torso sections articulate, with limited bend travel.
+  The fit coupon retains the original full-size joint mechanics.
+  Reindeer refinements use a slimmer torso, tapered muzzle, pointed ears and
+  distinct cream antlers. The scene deer has a separately colored nose using the
+  existing accent color; it remains a backed, relief-up piece with keyed feet.
+- Spinners use original opposed ball axles with alternating X/Y axes. Moving
+  bodies stay within spherical envelopes about their axles. Geometry tests cover
+  full rotations; retained heads start on flat bed contacts. The minimum nominal
+  surface gap includes small 0.02–0.03 mm tessellation allowances. Socket walls,
+  the inner port and the bottom opening retain the heads across the allowed gap
+  range. Bearings and center geometry are rejected when the selected rings cannot
+  fit; rings are never silently removed.
+
+All fit and movement claims above describe designed geometry, not physical print
+certification. Print the matching sample first. Keep supports and brim out of
+moving gaps; inspect socket roofs, shaft bridges, tree overhangs and fine details
+in a slicer. Strength, real fit, support removal and stability remain unverified
+until actual prints are inspected. There are no young-child suitability or
+food-contact claims.
+
+`presentation: 'assembled'` opts the box, scene kit, tree and countdown into the existing
+geometry-only presentation worker. The caption identifies an assembled display;
+tile-only and fit-sample outputs identify their illustrative flat layout instead.
+Download/order actions still use print geometry. Existing pumpkin/display-sign
+presentation behavior is preserved. Ready print files remain available when the
+display preview fails. API deployment must include the new shared registry before
+the new storefront routes are published, or their provenance will be rejected as
+an unavailable generator. Roll the storefront back before removing API support.
+
+Offline slice evidence uses Bambu Studio 02.09.01.70, the P2S 0.4 mm nozzle and
+0.20 mm Standard profile. Arrange the object and purge tower before slicing;
+the inherited template tower position can extend outside the plate on tall jobs.
+The complete multicolor 25-day tree layout needs manual tower placement: with
+the exported model unmoved, X=166, Y=125 mm passed this profile. Other printers,
+materials and changed settings need their own placement check. Alternatively,
+export the body and complete tile set separately. The revised tree's six
+style/topper combinations slice without warnings in this profile. Layered sockets
+use short bridges; inspect these and the LED cable-notch ceiling in layer preview.
+See the
+[suite verification note](superpowers/notes/2026-11-27-christmas-generator-verification.md)
+for the model hashes, exceptions, review corrections and physical-print limits.
+
 ## Pictured catalogue starting points
 
 Gallery links pin a product ID and immutable revision. Explicit product links
@@ -929,3 +1032,9 @@ this is provenance, never model or pricing proof. Sensitive fields remain local.
 Generator-version updates hide old snapshots from discovery and never reinterpret
 them with a newer builder. Review breaking safety-schema changes before release.
 See [PRODUCT-CATALOGUE.md](PRODUCT-CATALOGUE.md) for the complete contract.
+
+## November 2026 offering fidelity audit
+
+The [107-view visual audit](visual-audits/2026-11-28/README.md) records independent per-view decisions and correction rounds. Geometry corrections include supported character expressions, clean material boundaries, rounded tooth crowns, uncluttered openwork and recognizable seasonal motifs. Raised colored decorations can begin above the bed when their aggregate physical piece is continuously backed by another material; component tests check the joined piece as well as material non-overlap.
+
+Named route designs use explicit U.S./Interstate profiles, while the default legacy badge preserves historical geometry. Wi-Fi and route QR reservations include four quiet modules. Gallery inspection views rigidly turn original parts or move an intact lid beside its box; they do not alter printable exports. The LED-tree underside inset shows the actual recess and cable channel without a light included. Fused skeleton output remains a flat-back figure. These images and offline slices do not replace physical fit, joint motion, strength or QR scan samples.

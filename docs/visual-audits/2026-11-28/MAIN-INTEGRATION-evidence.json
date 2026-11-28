@@ -1,0 +1,340 @@
+{
+  "reviewDate": "2026-11-28",
+  "auditedCommit": "91d10a1f",
+  "screenshotSuite": {
+    "result": "pass",
+    "exitCode": 0,
+    "count": 321,
+    "board": "screenshots/preview-board.png"
+  },
+  "homeRefresh": {
+    "result": "pass",
+    "exitCode": 0,
+    "count": 17,
+    "cards": 23,
+    "publicGenerators": 19,
+    "newChristmasLinks": 6
+  },
+  "receiptComparison": {
+    "auditedCommit": "91d10a1f",
+    "oldCount": 107,
+    "nowCount": 137,
+    "retained": 107,
+    "changedOldMeshes": [],
+    "newRenderIds": [
+      "catalogue-holiday-ornament-snowman-r2",
+      "catalogue-holiday-ornament-snowman-r2-detail",
+      "catalogue-holiday-ornament-snowflake-lace-r2",
+      "catalogue-holiday-ornament-snowflake-lace-r2-detail",
+      "catalogue-holiday-ornament-round-photo-r2",
+      "catalogue-holiday-ornament-round-photo-r2-detail",
+      "catalogue-skull-keychain-loop-r1",
+      "catalogue-skull-keychain-loop-r1-detail",
+      "catalogue-skull-keychain-engraved-r1",
+      "catalogue-skull-keychain-engraved-r1-detail",
+      "catalogue-skull-keychain-large-r1",
+      "catalogue-skull-keychain-large-r1-detail",
+      "catalogue-skeleton-figure-fused-r1",
+      "catalogue-skeleton-figure-fused-r1-detail",
+      "catalogue-skeleton-figure-threaded-r1",
+      "catalogue-skeleton-figure-threaded-r1-detail",
+      "catalogue-skeleton-figure-flex-r1",
+      "catalogue-skeleton-figure-flex-r1-detail",
+      "catalogue-holiday-gift-box-present-r1",
+      "catalogue-holiday-gift-box-present-r1-detail",
+      "catalogue-winter-scene-kit-reindeer-sleigh-r1",
+      "catalogue-winter-scene-kit-reindeer-sleigh-r1-detail",
+      "catalogue-christmas-tree-layered-r1",
+      "catalogue-christmas-tree-layered-r1-detail",
+      "catalogue-holiday-countdown-tree-r1",
+      "catalogue-holiday-countdown-tree-r1-detail",
+      "catalogue-holiday-flexi-reindeer-r1",
+      "catalogue-holiday-flexi-reindeer-r1-detail",
+      "catalogue-holiday-spinner-star-r1",
+      "catalogue-holiday-spinner-star-r1-detail"
+    ]
+  },
+  "productStates": [
+    {
+      "slug": "christmas-tree-layered",
+      "width": 1440,
+      "scheme": "light",
+      "title": "Layered evergreen tree",
+      "screenshot": "screenshots/integration-shop-review/christmas-tree-layered-1440-light.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/christmas-tree-layered-r1.webp?v=9137db5b4e890b8f",
+        "/assets/images/products/catalogue/christmas-tree-layered-r1-detail.webp?v=00613ef017fb970e"
+      ],
+      "requestLink": "/customize/g/christmas-tree/?product=christmas-tree-layered&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "5da18e5ded2cf683adac37407e59c890d111f62498c38f1f0590095a610680dd"
+    },
+    {
+      "slug": "holiday-countdown-tree",
+      "width": 1440,
+      "scheme": "light",
+      "title": "Christmas countdown tree",
+      "screenshot": "screenshots/integration-shop-review/holiday-countdown-tree-1440-light.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-countdown-tree-r1.webp?v=f3ed850ea682ef3c",
+        "/assets/images/products/catalogue/holiday-countdown-tree-r1-detail.webp?v=e9654d77937acdc2"
+      ],
+      "requestLink": "/customize/g/holiday-countdown/?product=holiday-countdown-tree&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "674acf74c747cc44fa77ac5dd0ac806c45a06ffd72f40b819224e90437ed8941"
+    },
+    {
+      "slug": "holiday-flexi-reindeer",
+      "width": 1440,
+      "scheme": "light",
+      "title": "Articulated reindeer friend",
+      "screenshot": "screenshots/integration-shop-review/holiday-flexi-reindeer-1440-light.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-flexi-reindeer-r1.webp?v=94857e438d99d103",
+        "/assets/images/products/catalogue/holiday-flexi-reindeer-r1-detail.webp?v=b35ebf0f1956012d"
+      ],
+      "requestLink": "/customize/g/holiday-flexi/?product=holiday-flexi-reindeer&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "788d05e7f347dc850aa897836b82d5418ce2a6412bac44a5ae37ca0504744cea"
+    },
+    {
+      "slug": "holiday-gift-box-present",
+      "width": 1440,
+      "scheme": "light",
+      "title": "Wrapped gift box",
+      "screenshot": "screenshots/integration-shop-review/holiday-gift-box-present-1440-light.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-gift-box-present-r1.webp?v=e73c8a2e386d9f64",
+        "/assets/images/products/catalogue/holiday-gift-box-present-r1-detail.webp?v=e7a5d8215d8b862e"
+      ],
+      "requestLink": "/customize/g/holiday-gift-box/?product=holiday-gift-box-present&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "d92570e4b312989e4187965dd37af976fa97a4f661bf058871ba209c1d31ea9d"
+    },
+    {
+      "slug": "holiday-spinner-star",
+      "width": 1440,
+      "scheme": "light",
+      "title": "Holiday star spinner",
+      "screenshot": "screenshots/integration-shop-review/holiday-spinner-star-1440-light.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-spinner-star-r1.webp?v=09758b709301ab94",
+        "/assets/images/products/catalogue/holiday-spinner-star-r1-detail.webp?v=777749b1b58d9d32"
+      ],
+      "requestLink": "/customize/g/holiday-spinner/?product=holiday-spinner-star&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "bf9c3e8311d5dca0924d94453c606ace1200109a3f679e24335a7188ada1bdfd"
+    },
+    {
+      "slug": "winter-scene-kit-reindeer-sleigh",
+      "width": 1440,
+      "scheme": "light",
+      "title": "Reindeer and sleigh scene",
+      "screenshot": "screenshots/integration-shop-review/winter-scene-kit-reindeer-sleigh-1440-light.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/winter-scene-kit-reindeer-sleigh-r1.webp?v=21a7878b51306308",
+        "/assets/images/products/catalogue/winter-scene-kit-reindeer-sleigh-r1-detail.webp?v=d41f75dc3aa2c0a8"
+      ],
+      "requestLink": "/customize/g/winter-scene-kit/?product=winter-scene-kit-reindeer-sleigh&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "5e34af998bbd10e21e7d2ace9196e8f806b6edd7a40989e6af104b486cba6b24"
+    },
+    {
+      "slug": "holiday-ornament-round-photo",
+      "width": 1440,
+      "scheme": "light",
+      "title": "Round photo ornament",
+      "screenshot": "screenshots/integration-shop-review/holiday-ornament-round-photo-1440-light.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-ornament-round-photo-r2.webp?v=907a6b0a9842a137",
+        "/assets/images/products/catalogue/holiday-ornament-round-photo-r2-detail.webp?v=0dd019f58684aadc"
+      ],
+      "requestLink": "/customize/g/holiday-ornament/?product=holiday-ornament-round-photo&revision=2&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "bd7b2f80e020d2f2d49baa0311f1a33348e2665de056f340e60b5fcc2f5316b1"
+    },
+    {
+      "slug": "holiday-ornament-snowflake-lace",
+      "width": 1440,
+      "scheme": "light",
+      "title": "Snowflake lace ornament",
+      "screenshot": "screenshots/integration-shop-review/holiday-ornament-snowflake-lace-1440-light.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-ornament-snowflake-lace-r2.webp?v=14fc97d952c53af0",
+        "/assets/images/products/catalogue/holiday-ornament-snowflake-lace-r2-detail.webp?v=fb906bd734755fa8"
+      ],
+      "requestLink": "/customize/g/holiday-ornament/?product=holiday-ornament-snowflake-lace&revision=2&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "e2dd9f4420e7cdfbc0855248e67e7ce7bbd7a72207288d33d5cffae92c420dd4"
+    },
+    {
+      "slug": "holiday-ornament-snowman",
+      "width": 1440,
+      "scheme": "light",
+      "title": "Snowman name ornament",
+      "screenshot": "screenshots/integration-shop-review/holiday-ornament-snowman-1440-light.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-ornament-snowman-r2.webp?v=129e7dac013a2b23",
+        "/assets/images/products/catalogue/holiday-ornament-snowman-r2-detail.webp?v=df0f35d8c93b84d9"
+      ],
+      "requestLink": "/customize/g/holiday-ornament/?product=holiday-ornament-snowman&revision=2&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "dc65043a09e75c89b1abbc2990731e65825f79c023f73b3adde43ec4132fcacf"
+    },
+    {
+      "slug": "christmas-tree-layered",
+      "width": 390,
+      "scheme": "dark",
+      "title": "Layered evergreen tree",
+      "screenshot": "screenshots/integration-shop-review/christmas-tree-layered-390-dark.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/christmas-tree-layered-r1.webp?v=9137db5b4e890b8f",
+        "/assets/images/products/catalogue/christmas-tree-layered-r1-detail.webp?v=00613ef017fb970e"
+      ],
+      "requestLink": "/customize/g/christmas-tree/?product=christmas-tree-layered&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "1fc3d8e92c2f9f7d73ae8c90c6d43974eb6d212e734605ff00ccc9ef2bf8fd05"
+    },
+    {
+      "slug": "holiday-countdown-tree",
+      "width": 390,
+      "scheme": "dark",
+      "title": "Christmas countdown tree",
+      "screenshot": "screenshots/integration-shop-review/holiday-countdown-tree-390-dark.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-countdown-tree-r1.webp?v=f3ed850ea682ef3c",
+        "/assets/images/products/catalogue/holiday-countdown-tree-r1-detail.webp?v=e9654d77937acdc2"
+      ],
+      "requestLink": "/customize/g/holiday-countdown/?product=holiday-countdown-tree&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "1089f1948581e121a14adf188b07686780c9d99cea1e1b920b72649da33cc197"
+    },
+    {
+      "slug": "holiday-flexi-reindeer",
+      "width": 390,
+      "scheme": "dark",
+      "title": "Articulated reindeer friend",
+      "screenshot": "screenshots/integration-shop-review/holiday-flexi-reindeer-390-dark.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-flexi-reindeer-r1.webp?v=94857e438d99d103",
+        "/assets/images/products/catalogue/holiday-flexi-reindeer-r1-detail.webp?v=b35ebf0f1956012d"
+      ],
+      "requestLink": "/customize/g/holiday-flexi/?product=holiday-flexi-reindeer&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "daeb7162eb365915ae8652dccc6a05b41961997a6de1929a846e5013093939ea"
+    },
+    {
+      "slug": "holiday-gift-box-present",
+      "width": 390,
+      "scheme": "dark",
+      "title": "Wrapped gift box",
+      "screenshot": "screenshots/integration-shop-review/holiday-gift-box-present-390-dark.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-gift-box-present-r1.webp?v=e73c8a2e386d9f64",
+        "/assets/images/products/catalogue/holiday-gift-box-present-r1-detail.webp?v=e7a5d8215d8b862e"
+      ],
+      "requestLink": "/customize/g/holiday-gift-box/?product=holiday-gift-box-present&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "17817dfcd5ee2b77f2c5b80836df0c5da603d065d3174ed46e48831366fc1710"
+    },
+    {
+      "slug": "holiday-spinner-star",
+      "width": 390,
+      "scheme": "dark",
+      "title": "Holiday star spinner",
+      "screenshot": "screenshots/integration-shop-review/holiday-spinner-star-390-dark.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-spinner-star-r1.webp?v=09758b709301ab94",
+        "/assets/images/products/catalogue/holiday-spinner-star-r1-detail.webp?v=777749b1b58d9d32"
+      ],
+      "requestLink": "/customize/g/holiday-spinner/?product=holiday-spinner-star&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "36e0036919b08f1f43093298a6f5f97ba0695bc4830f8dfbce655e09e0a48310"
+    },
+    {
+      "slug": "winter-scene-kit-reindeer-sleigh",
+      "width": 390,
+      "scheme": "dark",
+      "title": "Reindeer and sleigh scene",
+      "screenshot": "screenshots/integration-shop-review/winter-scene-kit-reindeer-sleigh-390-dark.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/winter-scene-kit-reindeer-sleigh-r1.webp?v=21a7878b51306308",
+        "/assets/images/products/catalogue/winter-scene-kit-reindeer-sleigh-r1-detail.webp?v=d41f75dc3aa2c0a8"
+      ],
+      "requestLink": "/customize/g/winter-scene-kit/?product=winter-scene-kit-reindeer-sleigh&revision=1&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "082136f7b9ad43bc702149bbdfe3ca937e2fcc3196426ed4468fb637ee9be13a"
+    },
+    {
+      "slug": "holiday-ornament-round-photo",
+      "width": 390,
+      "scheme": "dark",
+      "title": "Round photo ornament",
+      "screenshot": "screenshots/integration-shop-review/holiday-ornament-round-photo-390-dark.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-ornament-round-photo-r2.webp?v=907a6b0a9842a137",
+        "/assets/images/products/catalogue/holiday-ornament-round-photo-r2-detail.webp?v=0dd019f58684aadc"
+      ],
+      "requestLink": "/customize/g/holiday-ornament/?product=holiday-ornament-round-photo&revision=2&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "026a9747edb41b91a17f4d867f2bcd4d3a03499147ff4c055c486e55e4dae456"
+    },
+    {
+      "slug": "holiday-ornament-snowflake-lace",
+      "width": 390,
+      "scheme": "dark",
+      "title": "Snowflake lace ornament",
+      "screenshot": "screenshots/integration-shop-review/holiday-ornament-snowflake-lace-390-dark.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-ornament-snowflake-lace-r2.webp?v=14fc97d952c53af0",
+        "/assets/images/products/catalogue/holiday-ornament-snowflake-lace-r2-detail.webp?v=fb906bd734755fa8"
+      ],
+      "requestLink": "/customize/g/holiday-ornament/?product=holiday-ornament-snowflake-lace&revision=2&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "5f329554a0ee7d81af9fe8cae5d69b38c9b1408752f79b9c381cc424854f6c05"
+    },
+    {
+      "slug": "holiday-ornament-snowman",
+      "width": 390,
+      "scheme": "dark",
+      "title": "Snowman name ornament",
+      "screenshot": "screenshots/integration-shop-review/holiday-ornament-snowman-390-dark.png",
+      "imageSources": [
+        "/assets/images/products/catalogue/holiday-ornament-snowman-r2.webp?v=129e7dac013a2b23",
+        "/assets/images/products/catalogue/holiday-ornament-snowman-r2-detail.webp?v=df0f35d8c93b84d9"
+      ],
+      "requestLink": "/customize/g/holiday-ornament/?product=holiday-ornament-snowman&revision=2&intent=request",
+      "horizontalOverflow": false,
+      "decodedImages": true,
+      "screenshotSha256": "6a6807824cf1b102a4180d79b439748fe485e87761882bf009ec6fb9cdebbe29"
+    }
+  ],
+  "collectionStates": [
+    {
+      "screenshot": "screenshots/integration-shop-review/seasonal-1440-light.png",
+      "sha256": "f9185b0ee7a858971e98f3203362f036c1d266d17928c8d55a76dd1a8d7bbb01"
+    },
+    {
+      "screenshot": "screenshots/integration-shop-review/seasonal-390-dark.png",
+      "sha256": "8572abf6722c7cbfca609ee2e8ad03fdb4f67316c965cbafb10e35424d7f4308"
+    }
+  ],
+  "physicalSamples": "No new physical samples or slices performed during integration review."
+}

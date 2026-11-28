@@ -2,10 +2,10 @@
 // the TOP face. The password is sensitive: it lives only in the QR geometry of the model file
 // and is redacted from drafts, the hand-off record, the server, email and webhooks.
 
-import { luminance, contrastRatio } from "../color.js?v=aedca5e5a0dd9e90";
+import { luminance, contrastRatio } from "../color.js?v=ba42b60aea0613da";
 
-import { fontSchema, fontRule, FONT_SPEC, FONT_ACK_KEY, locationFontField } from "../fonts.js?v=aedca5e5a0dd9e90";
-import { qrScaleField } from "../qr.js?v=aedca5e5a0dd9e90";
+import { fontSchema, fontRule, FONT_SPEC, FONT_ACK_KEY, locationFontField } from "../fonts.js?v=ba42b60aea0613da";
+import { qrScaleField } from "../qr.js?v=ba42b60aea0613da";
 
 export { contrastRatio };
 
@@ -126,7 +126,7 @@ const SCHEMA = {
   corner_radius_mm: { type: "number", label: "Corner radius", min: 0, max: 12, step: 0.5, default: 4, unit: "mm", group: "size", section: "general" },
   thickness_mm: { type: "number", label: "Thickness", min: 2, max: 6, step: 0.2, default: 3, unit: "mm", group: "size", section: "general" },
   qr_depth_mm: { randomize: false, type: "number", label: "QR and text depth", min: DEPTH_RANGE[0], max: DEPTH_RANGE[1], step: 0.2, default: 1, unit: "mm", group: "size", section: "general" },
-  qr_scale_pct: qrScaleField("size", { section: "qr", help: "Shrinks the code about its center. Smaller codes print finer cells; the tag warns when a code may not scan." }),
+  qr_scale_pct: qrScaleField("size", { section: "qr", help: "Shrinks the code about its center. Four clear modules stay around the code. Smaller codes print finer cells; the tag warns when a code may not scan." }),
   qr_frame: { type: "enum", label: "Frame around the QR code", options: [
     { value: "none", label: "None" },
     { value: "square", label: "Square frame" },

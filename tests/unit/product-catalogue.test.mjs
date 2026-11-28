@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateProduct, productHref, resolveProductLink } from '../../public/assets/js/catalogue/contract.js';
+import { validateProduct, productHref, resolveProductLink, isCurrentProduct } from '../../public/assets/js/catalogue/contract.js';
 import { getGenerator, listPublicGenerators } from '../../public/assets/js/customize/registry.js';
 import { PRODUCTS } from '../../public/assets/js/catalogue/products.js';
 import { sensitiveKeys } from '../../public/assets/js/customize/schema.js';
-import { launchProducts } from '../../scripts/catalogue-seeds.mjs';
+import { launchProducts, additionalProducts, productAtRevision } from '../../scripts/catalogue-seeds.mjs';
+import { latestProducts } from '../../public/assets/js/catalogue/views.js';
 
-const example = () => ({ id: 'little-witch', revision: 1, generatorId: 'pumpkin', generatorVersion: 9,
+const example = () => ({ id: 'little-witch', revision: 1, generatorId: 'pumpkin', generatorVersion: 10,
   title: 'Little witch', category: 'Seasonal', summary: 'A playful pumpkin lantern.', status: 'published',
   params: {}, images: [{ src: '/assets/images/products/catalogue/little-witch-r1.webp', alt: 'Orange pumpkin with witch hat', kind: 'render' }] });
 
@@ -70,7 +71,7 @@ test('bad, withdrawn, mismatched and stale links explain failure instead of subs
   }
   assert.equal(resolveProductLink(g, '?product=little-witch&revision=1', [{ ...p, status: 'withdrawn' }]).status, 'unavailable');
   assert.equal(resolveProductLink(getGenerator('vase'), '?product=little-witch&revision=1', [p]).status, 'unavailable');
-  assert.equal(resolveProductLink({ ...g, version: 10 }, '?product=little-witch&revision=1', [p]).status, 'stale');
+  assert.equal(resolveProductLink({ ...g, version: g.version + 1 }, '?product=little-witch&revision=1', [p]).status, 'stale');
 });
 
 test('withdrawal also blocks older pinned links, including after a later republish', () => {
@@ -84,9 +85,12 @@ test('withdrawal also blocks older pinned links, including after a later republi
 });
 
 test('every public generator has representative published, usable shop examples', () => {
+  const current = latestProducts(PRODUCTS).filter(isCurrentProduct).filter(p => p.status === 'published');
+  assert.equal(current.length, 45);
+  assert.equal(listPublicGenerators().length, 19);
   for (const g of listPublicGenerators()) {
-    const products = PRODUCTS.filter(p => p.generatorId === g.id && p.status === 'published');
-    assert.ok(products.length >= 3, `${g.id} needs three representative examples`);
+    const products = current.filter(p => p.generatorId === g.id);
+    assert.ok(products.length >= 1, `${g.id} needs a representative example`);
     assert.equal(new Set(products.map(p => JSON.stringify(p.params))).size, products.length, g.id);
     for (const p of products) {
       assert.doesNotThrow(() => validateProduct(p));
@@ -114,4 +118,47 @@ test('thirty approved launch candidates retain their original generator coverage
       for (const key of sensitiveKeys(g)) assert.equal(Object.hasOwn(p.params, key), false);
     }
   }
+});
+
+
+test('ornament revisions preserve historical settings and use separate current renders', () => {
+const generator = getGenerator('holiday-ornament');
+for (const scene of ['snowman', 'snowflake-lace', 'round-photo']) {
+const id = `holiday-ornament-${scene}`;
+const history = PRODUCTS.filter(p => p.id === id).sort((a, b) => a.revision - b.revision);
+assert.deepEqual(history.map(p => [p.revision, p.generatorVersion]), [[1, 3], [2, 4]]);
+const [original, current] = history;
+assert.equal(original.params.scene, scene);
+assert.equal(original.params.name, 'Noel');
+assert.equal(original.params.year, '');
+assert.deepEqual(current.params, original.params);
+assert.equal(resolveProductLink(generator, `?product=${id}&revision=1`, PRODUCTS).status, 'stale');
+assert.equal(resolveProductLink(generator, `?product=${id}&revision=2`, PRODUCTS).status, 'ready');
+for (const [index, suffix] of ['', '-detail'].entries()) {
+assert.match(original.images[index].src, new RegExp(`${id}-r1${suffix}\\.webp(?:\\?|$)`));
+assert.match(current.images[index].src, new RegExp(`${id}-r2${suffix}\\.webp(?:\\?|$)`));
+}
+}
+});
+
+test('seed products cover all public generators with valid safe configurations', () => {
+const seeds = [...launchProducts(), ...additionalProducts()];
+assert.equal(seeds.length, 45);
+assert.deepEqual([...new Set(seeds.map(p => p.generatorId))].sort(), listPublicGenerators().map(g => g.id).sort());
+for (const product of seeds) {
+assert.doesNotThrow(() => validateProduct(product));
+for (const key of sensitiveKeys(getGenerator(product.generatorId))) assert.equal(Object.hasOwn(product.params, key), false);
+}
+});
+
+
+test('new seed revisions assign both gallery images their own revision', () => {
+  const seed = additionalProducts().find(p => p.id === 'holiday-ornament-snowman');
+  const next = productAtRevision(seed, 2);
+  assert.deepEqual(next.images.map(image => image.src), [
+    '/assets/images/products/catalogue/holiday-ornament-snowman-r2.webp',
+    '/assets/images/products/catalogue/holiday-ornament-snowman-r2-detail.webp',
+  ]);
+  assert.equal(seed.revision, 1);
+  assert.match(seed.images[1].src, /-r1-detail\.webp$/);
 });

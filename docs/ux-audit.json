@@ -1,6 +1,6 @@
 {
   "name": "3dprint4.me automated UX and accessibility audit",
-  "generatedAt": "2026-11-17T19:07:04.986769+00:00",
+  "generatedAt": "2026-11-28T21:09:32.339226+00:00",
   "status": "pass",
   "summary": {
     "checks": 289,
@@ -65,14 +65,14 @@
       "profile": "desktop/light 1440\u00d71000",
       "check": "Images",
       "status": "pass",
-      "details": "22 images loaded and each has an alt attribute."
+      "details": "29 images loaded and each has an alt attribute."
     },
     {
       "route": "/",
       "profile": "desktop/light 1440\u00d71000",
       "check": "Accessible control names",
       "status": "pass",
-      "details": "67 visible interactive elements have accessible names."
+      "details": "74 visible interactive elements have accessible names."
     },
     {
       "route": "/",
@@ -107,7 +107,7 @@
       "profile": "desktop/light 1440\u00d71000",
       "check": "Text contrast",
       "status": "pass",
-      "details": "214 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
+      "details": "249 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
     },
     {
       "route": "/services.html",
@@ -737,14 +737,14 @@
       "profile": "desktop/light 1440\u00d71000",
       "check": "Images",
       "status": "pass",
-      "details": "32 images loaded and each has an alt attribute."
+      "details": "47 images loaded and each has an alt attribute."
     },
     {
       "route": "/shop/",
       "profile": "desktop/light 1440\u00d71000",
       "check": "Accessible control names",
       "status": "pass",
-      "details": "59 visible interactive elements have accessible names."
+      "details": "74 visible interactive elements have accessible names."
     },
     {
       "route": "/shop/",
@@ -779,7 +779,7 @@
       "profile": "desktop/light 1440\u00d71000",
       "check": "Text contrast",
       "status": "pass",
-      "details": "192 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
+      "details": "267 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
     },
     {
       "route": "/shop/pumpkin-witch/",
@@ -905,14 +905,14 @@
       "profile": "desktop/light 1440\u00d71000",
       "check": "Images",
       "status": "pass",
-      "details": "14 images loaded and each has an alt attribute."
+      "details": "21 images loaded and each has an alt attribute."
     },
     {
       "route": "/customize/",
       "profile": "desktop/light 1440\u00d71000",
       "check": "Accessible control names",
       "status": "pass",
-      "details": "38 visible interactive elements have accessible names."
+      "details": "45 visible interactive elements have accessible names."
     },
     {
       "route": "/customize/",
@@ -947,7 +947,7 @@
       "profile": "desktop/light 1440\u00d71000",
       "check": "Text contrast",
       "status": "pass",
-      "details": "99 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
+      "details": "134 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
     },
     {
       "route": "/customize/g/route-shield/",
@@ -1073,14 +1073,14 @@
       "profile": "mobile/dark 390\u00d7844",
       "check": "Images",
       "status": "pass",
-      "details": "22 images loaded and each has an alt attribute."
+      "details": "29 images loaded and each has an alt attribute."
     },
     {
       "route": "/",
       "profile": "mobile/dark 390\u00d7844",
       "check": "Accessible control names",
       "status": "pass",
-      "details": "61 visible interactive elements have accessible names."
+      "details": "68 visible interactive elements have accessible names."
     },
     {
       "route": "/",
@@ -1115,7 +1115,7 @@
       "profile": "mobile/dark 390\u00d7844",
       "check": "Text contrast",
       "status": "pass",
-      "details": "204 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
+      "details": "239 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
     },
     {
       "route": "/services.html",
@@ -1745,14 +1745,14 @@
       "profile": "mobile/dark 390\u00d7844",
       "check": "Images",
       "status": "pass",
-      "details": "32 images loaded and each has an alt attribute."
+      "details": "47 images loaded and each has an alt attribute."
     },
     {
       "route": "/shop/",
       "profile": "mobile/dark 390\u00d7844",
       "check": "Accessible control names",
       "status": "pass",
-      "details": "54 visible interactive elements have accessible names."
+      "details": "69 visible interactive elements have accessible names."
     },
     {
       "route": "/shop/",
@@ -1787,7 +1787,7 @@
       "profile": "mobile/dark 390\u00d7844",
       "check": "Text contrast",
       "status": "pass",
-      "details": "186 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
+      "details": "261 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
     },
     {
       "route": "/shop/pumpkin-witch/",
@@ -1913,14 +1913,14 @@
       "profile": "mobile/dark 390\u00d7844",
       "check": "Images",
       "status": "pass",
-      "details": "14 images loaded and each has an alt attribute."
+      "details": "21 images loaded and each has an alt attribute."
     },
     {
       "route": "/customize/",
       "profile": "mobile/dark 390\u00d7844",
       "check": "Accessible control names",
       "status": "pass",
-      "details": "33 visible interactive elements have accessible names."
+      "details": "40 visible interactive elements have accessible names."
     },
     {
       "route": "/customize/",
@@ -1955,7 +1955,7 @@
       "profile": "mobile/dark 390\u00d7844",
       "check": "Text contrast",
       "status": "pass",
-      "details": "93 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
+      "details": "128 solid-background text samples meet WCAG AA contrast; 0 gradient/image samples were excluded from automation."
     },
     {
       "route": "/customize/g/route-shield/",
@@ -2075,12 +2075,12 @@
         "horizontalOverflow": 0,
         "contentWidth": 1440,
         "viewportWidth": 1440,
-        "interactiveCount": 67,
-        "imageCount": 22,
-        "headingCount": 34
+        "interactiveCount": 74,
+        "imageCount": 29,
+        "headingCount": 41
       },
       "contrast": {
-        "checked": 214,
+        "checked": 249,
         "complexSkipped": 0,
         "failures": []
       }
@@ -2355,12 +2355,12 @@
         "horizontalOverflow": 0,
         "contentWidth": 1440,
         "viewportWidth": 1440,
-        "interactiveCount": 59,
-        "imageCount": 32,
-        "headingCount": 35
+        "interactiveCount": 74,
+        "imageCount": 47,
+        "headingCount": 50
       },
       "contrast": {
-        "checked": 192,
+        "checked": 267,
         "complexSkipped": 0,
         "failures": []
       }
@@ -2425,12 +2425,12 @@
         "horizontalOverflow": 0,
         "contentWidth": 1440,
         "viewportWidth": 1440,
-        "interactiveCount": 38,
-        "imageCount": 14,
-        "headingCount": 17
+        "interactiveCount": 45,
+        "imageCount": 21,
+        "headingCount": 24
       },
       "contrast": {
-        "checked": 99,
+        "checked": 134,
         "complexSkipped": 0,
         "failures": []
       }
@@ -2495,12 +2495,12 @@
         "horizontalOverflow": 0,
         "contentWidth": 390,
         "viewportWidth": 390,
-        "interactiveCount": 61,
-        "imageCount": 22,
-        "headingCount": 32
+        "interactiveCount": 68,
+        "imageCount": 29,
+        "headingCount": 39
       },
       "contrast": {
-        "checked": 204,
+        "checked": 239,
         "complexSkipped": 0,
         "failures": []
       }
@@ -2775,12 +2775,12 @@
         "horizontalOverflow": 0,
         "contentWidth": 390,
         "viewportWidth": 390,
-        "interactiveCount": 54,
-        "imageCount": 32,
-        "headingCount": 35
+        "interactiveCount": 69,
+        "imageCount": 47,
+        "headingCount": 50
       },
       "contrast": {
-        "checked": 186,
+        "checked": 261,
         "complexSkipped": 0,
         "failures": []
       }
@@ -2845,12 +2845,12 @@
         "horizontalOverflow": 0,
         "contentWidth": 390,
         "viewportWidth": 390,
-        "interactiveCount": 33,
-        "imageCount": 14,
-        "headingCount": 17
+        "interactiveCount": 40,
+        "imageCount": 21,
+        "headingCount": 24
       },
       "contrast": {
-        "checked": 93,
+        "checked": 128,
         "complexSkipped": 0,
         "failures": []
       }

@@ -21,7 +21,13 @@ BUILT_PAGE = ROOT / "public/customize/g/route-shield/index.html"
 BUILD_TIMEOUT = 30000
 DRAFT_KEY = "3dp-customize:route-shield:v3"
 # Generators past version 1 (their draft key and recorded provenance carry it).
-GENERATOR_VERSIONS = {"route-shield": 3, "wifi-tag": 2, "rating-card": 2, "name-plate": 2, "pumpkin": 9, "skull-keychain": 4, "skeleton-figure": 6, "holiday-ornament": 3}
+GENERATOR_VERSIONS = {"route-shield": 3, "wifi-tag": 2, "rating-card": 2, "name-plate": 2, "pumpkin": 10, "skull-keychain": 4, "skeleton-figure": 6, "holiday-ornament": 4}
+GENERATOR_VERSIONS.update(dict.fromkeys([
+    "holiday-gift-box", "winter-scene-kit", "christmas-tree", "holiday-countdown",
+    "holiday-flexi", "holiday-spinner",
+], 2))
+GENERATOR_VERSIONS['christmas-tree'] = 3
+FONT_DEFAULTS = {'route-shield': ('overpass-black', 'Overpass Black'), 'holiday-countdown': ('poppins-bold', 'Poppins Bold')}
 
 
 @pytest.mark.parametrize('shape', ['cube', 'rectangular', 'spherical', 'triangle'])
@@ -267,8 +273,9 @@ def test_realistic_preview_mobile_reacts_to_edits_offline(browser: Browser, base
         context.close()
 
 
-def test_realistic_failure_recovery_keeps_original_print_bytes(page: Page, base_url: str) -> None:
-    page.goto(base_url + '/customize/g/pumpkin/')
+@pytest.mark.parametrize('generator_id', ['pumpkin','holiday-gift-box','winter-scene-kit','holiday-countdown'])
+def test_realistic_failure_recovery_keeps_original_print_bytes(page: Page, base_url: str, generator_id: str) -> None:
+    page.goto(base_url + f'/customize/g/{generator_id}/')
     wait_ready(page)
 
     def download_bytes():
@@ -329,7 +336,7 @@ def test_browse_product_images_without_starting_customizer(browser: Browser, bas
     requests = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append(request.url))
-    ids = ['name-plate', 'route-shield', 'wifi-tag', 'rating-card', 'display-sign', 'pumpkin', 'gridfinity-base', 'gridfinity-bin', 'infinity-fidget', 'vase', 'skull-keychain', 'skeleton-figure', 'holiday-ornament']
+    ids = GENERATOR_IDS
     try:
         for path, selector, count in [('/', '.cat-tile', len(ids) + 4), ('/customize/', '.cz-card', len(ids))]:
             requests.clear()
@@ -343,7 +350,8 @@ def test_browse_product_images_without_starting_customizer(browser: Browser, bas
                 assert img.evaluate('(img) => img.naturalWidth') >= 600
                 assert len(img.get_attribute('alt')) > 20
             for id in ids:
-                href = f'/shop/?generator={id}' if path == '/' and id not in ('skull-keychain', 'skeleton-figure', 'holiday-ornament') else f'/customize/g/{id}/'
+                direct = {'skull-keychain','skeleton-figure','holiday-ornament'}
+                href = f'/shop/?generator={id}' if path == '/' and id not in direct else f'/customize/g/{id}/'
                 assert page.locator(f'{selector} a[href="{href}"], a{selector}[href="{href}"]').count() == 1
             assert page.locator(selector).filter(has_text='Illustrative render').count() == len(ids) - 2
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -1330,6 +1338,18 @@ def edit_and_wait(page: Page, origin: str, generator_id: str, token: str) -> dic
         key, label, value = "caption", "Caption", f"GREAT {token[:6].upper()}"
     elif generator_id == "name-plate":
         key, label, value = "name", "Name", f"Robin {token[:4].upper()}"
+    elif generator_id == "holiday-spinner":
+        key, label, value = "size_mm", None, str([85, 90, 95, 105][int(token[:4], 16) % 4])
+    elif generator_id == "holiday-flexi":
+        key, label, value = "length_mm", None, str(95 + 10 * (int(token[:4], 16) % 5))
+    elif generator_id == "holiday-countdown":
+        key, label, value = "title", "Display title", f"Noel {token[:4].upper()}"
+    elif generator_id == "christmas-tree":
+        key, label, value = "height_mm", None, str(90 + 20 * (int(token[:4], 16) % 5))
+    elif generator_id == "winter-scene-kit":
+        key, label, value = "name", "Base sign (optional)", f"Noel {token[:4].upper()}"
+    elif generator_id == "holiday-gift-box":
+        key, label, value = "name", "Name (optional)", f"Noel {token[:4].upper()}"
     elif generator_id == "holiday-ornament":
         key, label, value = "name", "Name", f"Noel {token[:4].upper()}"
     elif generator_id == "display-sign":
@@ -1410,15 +1430,200 @@ def test_holiday_ornament_year_and_stencil_controls(page: Page, base_url: str) -
     year.press("Tab")
     wait_settled(page)
     placement.get_by_role("radio", name="On the back").click()
-    wait_settled(page)
-    expect(page.locator("#cz-warnings")).to_contain_text("under the rear face only")
+    expect(page.get_by_role("button", name="Download my model", exact=True)).to_be_disabled()
+    expect(page.locator("#cz-year_finish-error")).to_contain_text("Choose Engraved or Cut through for a flat back.")
     finish.get_by_role("radio", name="Engraved").click()
     wait_settled(page)
-    expect(page.locator("#cz-warnings")).not_to_contain_text("under the rear face only")
+    expect(page.locator("#cz-year_finish-error")).to_have_text("")
+    expect(page.get_by_role("button", name="Download my model", exact=True)).to_be_enabled()
     page.get_by_role("radiogroup", name="Name finish choices").get_by_role("radio", name="Cut through").click()
     placement.get_by_role("radio", name="Below the name").click()
     finish.get_by_role("radio", name="Cut through").click()
     wait_settled(page)
+
+
+@pytest.mark.parametrize("shape,label", [("present", "Wrapped present"), ("evergreen", "Evergreen"), ("stocking", "Stocking")])
+def test_holiday_gift_box_offline_export_and_fit_sample(page: Page, base_url: str, shape: str, label: str) -> None:
+    import zipfile
+    requests = []
+    page.on("request", lambda request: requests.append(request.url))
+    page.goto(f"{base_url}/customize/g/holiday-gift-box/")
+    wait_ready(page)
+    page.context.set_offline(True)
+    page.get_by_role("radiogroup", name="Box shape choices").get_by_role("radio", name=label, exact=True).click()
+    page.get_by_label("Name (optional)", exact=True).fill("Noel")
+    page.get_by_label("Name (optional)", exact=True).press("Tab")
+    wait_settled(page)
+    page.get_by_role("button", name="Realistic preview", exact=True).click()
+    expect(page.locator("#cz-stage")).to_have_attribute("data-presentation-state", "ready", timeout=BUILD_TIMEOUT)
+    expect(page.locator("#cz-presentation-note")).to_contain_text("Assembled display")
+    expect(page.get_by_role("button", name="Continue to request", exact=True)).to_be_enabled()
+    page.get_by_role("button", name="Download my model", exact=True).click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="No, just give me my file", exact=True).click()
+    with zipfile.ZipFile(download.value.path()) as archive:
+        provenance = json.loads(archive.read("Metadata/customizer.json"))
+        assert provenance["shape"] == shape
+        assert provenance["name"] == "Noel"
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == (8 if shape == "stocking" else 6)  # Stocking also has two actual cream cuff regions.
+        if shape == "stocking":
+            assert b"Box stocking cuff" in archive.read("Metadata/model_settings.config")
+            assert b"Lid stocking cuff" in archive.read("Metadata/model_settings.config")
+    page.get_by_role("radiogroup", name="Model to print choices").get_by_role("radio", name="Lid-fit sample", exact=True).click()
+    wait_settled(page)
+    page.get_by_role("button", name="Download my model", exact=True).click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="No, just give me my file", exact=True).click()
+    with zipfile.ZipFile(download.value.path()) as archive:
+        provenance = json.loads(archive.read("Metadata/customizer.json"))
+        assert provenance["model_kind"] == "fit"
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == 2
+    assert all(url.startswith(base_url) or url.startswith("blob:") for url in requests), requests
+    page.context.set_offline(False)
+
+
+@pytest.mark.parametrize("scene,label,count", [("reindeer-sleigh", "Reindeer and sleigh", 11), ("gingerbread-house", "Gingerbread house", 16), ("winter-village", "Winter village", 22)])
+def test_winter_scene_kit_offline_print_layout_and_assembled_preview(page: Page, base_url: str, scene: str, label: str, count: int) -> None:
+    import zipfile
+    page.goto(f"{base_url}/customize/g/winter-scene-kit/")
+    wait_ready(page)
+    page.context.set_offline(True)
+    page.get_by_role("radiogroup", name="Winter scene choices").get_by_role("radio", name=label, exact=True).click()
+    page.get_by_label("Base sign (optional)", exact=True).fill("Noel")
+    page.get_by_label("Base sign (optional)", exact=True).press("Tab")
+    wait_settled(page)
+    page.get_by_role("button", name="Realistic preview", exact=True).click()
+    expect(page.locator("#cz-stage")).to_have_attribute("data-presentation-state", "ready", timeout=BUILD_TIMEOUT)
+    expect(page.locator("#cz-presentation-note")).to_contain_text("Assembled display")
+    page.get_by_role("button", name="Download my model", exact=True).click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="No, just give me my file", exact=True).click()
+    with zipfile.ZipFile(download.value.path()) as archive:
+        provenance = json.loads(archive.read("Metadata/customizer.json"))
+        assert provenance["scene"] == scene
+        assert provenance["name"] == "Noel"
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == count
+    page.get_by_role("radiogroup", name="Model to print choices").get_by_role("radio", name="Tab-and-slot fit sample", exact=True).click()
+    wait_settled(page)
+    page.get_by_role("button", name="Download my model", exact=True).click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="No, just give me my file", exact=True).click()
+    with zipfile.ZipFile(download.value.path()) as archive:
+        assert json.loads(archive.read("Metadata/customizer.json"))["model_kind"] == "fit"
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == 2
+    page.context.set_offline(False)
+
+
+@pytest.mark.parametrize("style,label", [("layered", "Layered evergreen"), ("spiral", "Flowing spiral"), ("ribbed", "Sculpted ribs")])
+def test_christmas_tree_offline_styles_and_light_envelope(page: Page, base_url: str, style: str, label: str) -> None:
+    import zipfile
+    page.goto(f"{base_url}/customize/g/christmas-tree/")
+    wait_ready(page)
+    page.context.set_offline(True)
+    page.get_by_role("radiogroup", name="Tree style choices").get_by_role("radio", name=label, exact=True).click()
+    if style != 'layered':
+        page.get_by_role("radiogroup", name="Lighting choices").get_by_role("radio", name="LED light recess", exact=True).click()
+    wait_settled(page)
+    page.get_by_role("button", name="Download my model", exact=True).click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="No, just give me my file", exact=True).click()
+    with zipfile.ZipFile(download.value.path()) as archive:
+        params = json.loads(archive.read("Metadata/customizer.json"))
+        assert params["style"] == style
+        assert params["lighting"] == ('none' if style == 'layered' else 'led')
+        assert params["light_diameter_mm"] == 38
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == (7 if style == 'layered' else 3)
+    page.context.set_offline(False)
+
+
+@pytest.mark.parametrize("character,label", [("reindeer", "Reindeer"), ("snowman", "Snowman"), ("gingerbread", "Gingerbread friend")])
+def test_holiday_flexi_offline_character_and_joint_sample(page: Page, base_url: str, character: str, label: str) -> None:
+    import zipfile
+    page.goto(f"{base_url}/customize/g/holiday-flexi/")
+    wait_ready(page)
+    page.context.set_offline(True)
+    page.get_by_role("radiogroup", name="Holiday friend choices").get_by_role("radio", name=label, exact=True).click()
+    page.locator('[name="length_mm"]').fill("110")
+    page.locator('[name="body_segments"]').fill("4")
+    page.locator('[name="body_segments"]').press("Tab")
+    wait_settled(page)
+    page.get_by_role("button", name="Download my model", exact=True).click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="No, just give me my file", exact=True).click()
+    with zipfile.ZipFile(download.value.path()) as archive:
+        params = json.loads(archive.read("Metadata/customizer.json"))
+        assert params["character"] == character
+        assert params["body_segments"] == 4
+        assert params["length_mm"] == 110
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") >= 4
+    page.get_by_role("radiogroup", name="Model to print choices").get_by_role("radio", name="Two-link fit sample", exact=True).click()
+    wait_settled(page)
+    page.get_by_role("button", name="Download my model", exact=True).click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="No, just give me my file", exact=True).click()
+    with zipfile.ZipFile(download.value.path()) as archive:
+        assert json.loads(archive.read("Metadata/customizer.json"))["model_kind"] == "fit"
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == 2
+    page.context.set_offline(False)
+
+
+@pytest.mark.parametrize("silhouette,label", [("star", "Star"), ("evergreen", "Evergreen"), ("bauble", "Round bauble")])
+def test_holiday_spinner_offline_rings_and_bearing_sample(page: Page, base_url: str, silhouette: str, label: str) -> None:
+    import zipfile
+    page.goto(f"{base_url}/customize/g/holiday-spinner/")
+    wait_ready(page)
+    page.context.set_offline(True)
+    page.locator('[name="size_mm"]').fill("110")
+    page.locator('[name="ring_count"]').fill("3")
+    page.locator('[name="ring_count"]').press("Tab")
+    page.get_by_role("radiogroup", name="Outer silhouette choices").get_by_role("radio", name=label, exact=True).click()
+    wait_settled(page)
+    page.get_by_role("button", name="Download my model", exact=True).click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="No, just give me my file", exact=True).click()
+    with zipfile.ZipFile(download.value.path()) as archive:
+        params = json.loads(archive.read("Metadata/customizer.json"))
+        assert params["silhouette"] == silhouette
+        assert params["ring_count"] == 3
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == 5
+    page.get_by_role("radiogroup", name="Model to print choices").get_by_role("radio", name="Bearing fit sample", exact=True).click()
+    wait_settled(page)
+    page.get_by_role("button", name="Download my model", exact=True).click()
+    with page.expect_download() as download:
+        page.get_by_role("button", name="No, just give me my file", exact=True).click()
+    with zipfile.ZipFile(download.value.path()) as archive:
+        assert json.loads(archive.read("Metadata/customizer.json"))["model_kind"] == "fit"
+        assert archive.read("3D/3dmodel.model").count(b"<mesh>") == 2
+    page.context.set_offline(False)
+
+
+@pytest.mark.parametrize("days", [12, 24, 25])
+def test_holiday_countdown_offline_every_selected_output_is_complete(page: Page, base_url: str, days: int) -> None:
+    import zipfile
+    page.goto(f"{base_url}/customize/g/holiday-countdown/")
+    wait_ready(page)
+    page.context.set_offline(True)
+    page.locator('[name="width_mm"]').fill("190")
+    page.locator('[name="width_mm"]').press("Tab")
+    page.get_by_role("radiogroup", name="Days in the set choices").get_by_role("radio", name=f"{days} days", exact=True).click()
+    wait_settled(page)
+    for model_kind, label, count in [
+        ("complete", "Complete display and tiles", 2 * days + 8),
+        ("body", "Display body and stand", 5),
+        ("tiles", "Complete tile set and marker", 2 * days + 3),
+        ("fit", "Tile-and-track fit sample", 3),
+    ]:
+        page.get_by_role("radiogroup", name="Model to print choices").get_by_role("radio", name=label, exact=True).click()
+        wait_settled(page)
+        page.get_by_role("button", name="Download my model", exact=True).click()
+        with page.expect_download() as download:
+            page.get_by_role("button", name="No, just give me my file", exact=True).click()
+        with zipfile.ZipFile(download.value.path()) as archive:
+            params = json.loads(archive.read("Metadata/customizer.json"))
+            assert params["model_kind"] == model_kind
+            assert params["days"] == str(days)
+            assert archive.read("3D/3dmodel.model").count(b"<mesh>") == count
+    page.context.set_offline(False)
 
 
 def new_matrix_page(browser: Browser, **context_options) -> Page:
@@ -1668,6 +1873,11 @@ def open_generator(page: Page, base_url: str, generator_id: str) -> None:
     page.get_by_role('button',name='All settings',exact=True).click()
     if generator_id == "wifi-tag":
         page.get_by_label("Network password", exact=True).fill("pw-font-test")
+    if generator_id in {"holiday-gift-box", "winter-scene-kit"}:
+        label = "Name (optional)" if generator_id == "holiday-gift-box" else "Base sign (optional)"
+        page.get_by_label(label, exact=True).fill("Noel")
+        page.get_by_label(label, exact=True).press("Tab")
+        wait_settled(page)
     if generator_id == 'infinity-fidget':
         page.get_by_label('Block 1 writing', exact=True).fill('ABC')
         page.get_by_label('Block 1 writing', exact=True).press('Tab')
@@ -1685,7 +1895,7 @@ def test_every_generator_offers_the_same_font_picker(page: Page, base_url: str, 
     open_generator(page, base_url, generator_id)
     toggle = page.locator("#cz-font-toggle")
     expect(toggle).to_be_visible()
-    expect(toggle).to_have_text("Overpass Black" if generator_id == "route-shield" else "Block (built-in)")
+    expect(toggle).to_have_text(FONT_DEFAULTS.get(generator_id, ('block', 'Block (built-in)'))[1])
     toggle.click()
     assert page.locator("#cz-font-list label").all_text_contents() == FONT_CHOICES
     page.locator("label[for='cz-font-lobster']").click()
@@ -1740,7 +1950,7 @@ def test_an_installed_font_needs_the_confirmation_and_is_never_uploaded(page: Pa
     page.get_by_label(ACK_LABEL).check()
     wait_ready(page)
     draft = page.evaluate(f"sessionStorage.getItem({f'3dp-customize:{generator_id}:v{GENERATOR_VERSIONS.get(generator_id, 1)}'!r}) || ''")
-    assert json.loads(draft)["font"] == ("overpass-black" if generator_id == "route-shield" else "block"), draft
+    assert json.loads(draft)["font"] == FONT_DEFAULTS.get(generator_id, ('block', 'Block (built-in)'))[0], draft
     assert "font_license_ack" not in draft and "Bebas" not in draft, draft
 
 
@@ -2007,10 +2217,14 @@ def test_design_gallery_applies_a_design_and_undo_restores(page: Page, base_url:
     # The guided studio keeps the gallery compact until Browse is requested.
     expect(page.locator("#cz-designs-toggle")).to_have_attribute("aria-expanded", "false")
     page.locator("#cz-designs-toggle").click()
-    expect(page.locator("#cz-designs-current")).to_have_text("Based on Route 66.")
-    expect(page.locator("button.cz-design:not([data-design^='product-'])")).to_have_count(13)
+    expect(page.locator("#cz-designs-current")).to_have_text("Based on Original custom badge.")
+    expect(page.locator("button.cz-design:not([data-design^='product-'])")).to_have_count(14)
     expect(page.locator("button.cz-design[data-design^='product-']")).to_have_count(3)
-    expect(page.locator("button.cz-design[data-design='route-66']")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("button.cz-design[data-design='original']")).to_have_attribute("aria-pressed", "true")
+    page.locator("button.cz-design[data-design='route-66']").click()
+    expect(page.locator("#cz-shape")).to_have_value("us-route")
+    wait_settled(page)
+    page.locator("#cz-designs-toggle").click()
     page.locator("button.cz-design[data-design='i-95']").click()
     expect(page.locator("#cz-lower_text")).to_have_value("95")
     expect(page.locator("#cz-top_text")).to_have_value("INTERSTATE")
@@ -2311,6 +2525,6 @@ def test_festive_pumpkin_presets_offline_preview_download_and_handoff(page: Page
             assert triangles is not None and len(triangles) > 10
     page.context.set_offline(False)
     page.get_by_role("button", name="Continue to request", exact=True).click()
-    expect(page.locator("#customize-notice")).to_have_text("Loaded from the customizer — review and continue.")
+    expect(page.locator("#customize-notice")).to_have_text("Loaded from the customizer — review and continue.", timeout=BUILD_TIMEOUT)
     assert not errors
     assert all(u.startswith(base_url + "/") or u.startswith("blob:") for u in urls)

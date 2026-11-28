@@ -1,8 +1,8 @@
 # Product browsing images
 
-## Current reproducible studio renders (November 12, 2026)
+## Current reproducible studio renders (November 27, 2026)
 
-All ten public customizer categories without a printed photograph now use Blender Cycles renders of the actual generator's finished-preview geometry. Route shield and Display sign retain their printed photographs. The historical AI prompts and capture instructions below describe superseded assets, not the current shipped images.
+Public customizer categories without a printed photograph use Blender Cycles renders of the actual generator's finished-preview geometry. Route shield and Display sign retain their printed photographs. The Christmas collection uses sculptural geometry (version 2, with modular trees at version 3); image-generation concepts are not substituted for printable detail. The historical AI prompts and capture instructions below describe superseded assets, not the current shipped images.
 
 Install the repository's Node dependencies (`npm ci`), Python Pillow (`python -m pip install Pillow`) and Blender 5.2 (the reviewed run used 5.2.3 LTS). Run `npm run products:render`. The command resolves Blender from `BLENDER_BIN`, PATH, or its standard Windows 5.2 installation. It fails if a build or render fails. No renderer runs in the production site. CPU rendering is the portable default. Set `PRODUCT_RENDER_DEVICE=OPTIX` (NVIDIA RTX) or `CUDA` for a supported local GPU; unsupported or unavailable devices fail explicitly rather than silently falling back. The reviewed November 12 regeneration used Blender 5.2.3 LTS with OptiX on an RTX 4090.
 
@@ -15,6 +15,21 @@ Mesh JSON and full-size PNGs stay in ignored `.private/product-renders/`. `scrip
 The finish step also updates both catalogs' image URLs with `?v=<first 16 image hash characters>`. Changed renders get new cache keys automatically, so returning visitors receive the new image without waiting for the ordinary asset cache to expire. Provenance verifies these URL versions along with the input-source fingerprint, including export and finishing scripts.
 
 To add a category, add its default recipe, media entry and home card. The coverage contract fails when a public generator without a photograph lacks a recipe. To add an alternate variant, add a unique URL-safe `id` and a `generator` pointing to an existing generator, plus partial `params`, `elevation` and `azimuth`; the same command writes a separate WebP. Add that image to the relevant gallery explicitly. Recipes must not contain sensitive keys. Run `node --test tests/unit/product-render-recipes.test.mjs tests/unit/product-media.test.mjs`, `npm test`, and `npm run screenshots`; inspect the render board and `screenshots/preview-board.png` at desktop and 390px.
+
+## Christmas suite media
+
+The Christmas suite adds six default images and 23 alternate starting-design
+images from actual local builder geometry. Gift boxes, scene kits, modular trees and countdown
+displays use geometry-only assembled presentation builds; fit samples and tile-set
+outputs retain their printable layout. Renderings illustrate geometry and color,
+not physical fit or successful prints. Local media entries serve both browsing
+catalogues and the studio's starting-design cards, with the same image hash URLs.
+The ordinary recipe, mesh, studio-source and image-byte provenance checks apply.
+
+The layered tree's assembled image contains the same separate keyed tiers and
+flat-printing star as its export. Continuous LED imagery uses the ribbed style;
+layered LED combinations are unavailable. Gift-bow imagery uses the supported
+underside and drafted box rim, with no illustration-only detail.
 
 ## Historical media notes (superseded)
 

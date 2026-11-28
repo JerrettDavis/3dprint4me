@@ -17,7 +17,13 @@ export default function buildReference(p, ctx) {
       const bb = assembled.boundingBox();
       const mask = t(buildTopper(ctx.wasm,p.topper,{clearance:p.hat_clearance_mm,crownDiameter:p.cap_crown_mm,trim:true}));
       const trim = t(assembled.intersect(mask));
-      const main = t(assembled.subtract(mask));
+      let main = t(assembled.subtract(mask));
+      if (p.topper === 'witch') {
+        // Coincident trim boundaries can leave zero-volume sheets after the split.
+        // They are not printable material and create artifacts in previews.
+        const pieces = main.decompose().map(t);
+        main = t(ctx.wasm.Manifold.union(pieces.filter(piece => Math.abs(piece.volume()) > 1e-8)));
+      }
       const delta = ctx.presentation ? [0,0,0] : [p.export_parts === 'hat' ? 0 : 32 - bb.min[0], 0, -bb.min[2]];
       solids.push({ name: `Hat · ${p.topper}`, solid: main.translate(delta), color: p.hat_color });
       if (!trim.isEmpty()) solids.push({ name: `Hat trim · ${p.topper}`, solid: trim.translate(delta), color: p.hat_trim_color });
@@ -45,10 +51,10 @@ export default function buildReference(p, ctx) {
         'Original happy pumpkin: 45.95 × 45.99 × 29.95 mm, unchanged round 4 mm socket. The round peg has adjustable diameter clearance; physical fit has not been print-tested.',
         ...(supportedHat ? ['The flat outer hat base surrounds an internal pumpkin mould with 0.2 mm vertical clearance. The recess and hanging details may need supports when printed upright.' + (p.topper === 'baseball' ? ' The cap uses a separate mounting pin; glue its cap end if needed.' : '')] : []),
         'Size and planning figures describe the laid-out download parts. Realistic preview shows how they assemble.',
-        p.export_parts === 'pumpkin' || p.topper === 'none' ? 'The pumpkin prints without added supports. Inspect bridges and overhangs in the layer preview.' : p.hat_supports ? 'Removable support posts are included beneath the hat seat, brim and hanging details. Print at 0.16 mm layers and remove the support solids after printing. The pumpkin has no added supports. Finished preview hides supports; physical removal has not been tested.' : 'Hat supports are omitted. Inspect the hat seat, brim and hanging details in your slicer and add supports where needed. The pumpkin has no added supports.',
+        p.export_parts === 'pumpkin' || p.topper === 'none' ? 'The pumpkin prints without added supports. Inspect bridges and overhangs in the layer preview.' : p.hat_supports ? 'Removable support posts are included beneath the hat seat, brim and hanging details. Automatic tree supports remain enabled to cover gaps and hanging details; remove both the included posts and generated supports after printing. Print at 0.16 mm layers for the included posts. No included model posts are placed beneath the pumpkin. Finished preview hides supports; physical removal has not been tested.' : 'Included support posts are omitted. Automatic tree supports remain enabled for the hat seat, brim and hanging details; inspect the layer preview and remove generated supports after printing. No included model posts are placed beneath the pumpkin.',
         'Use an LED light only, never a flame.'
       ],
-      slicerSettings: { enable_support: supportedHat && !p.hat_supports ? '1' : '0', support_type: 'tree(auto)', support_on_build_plate_only: '0' }
+      slicerSettings: { enable_support: supportedHat ? '1' : '0', support_type: 'tree(auto)', support_on_build_plate_only: '0' }
     };
   } finally {
     temps.forEach(o => o.delete());

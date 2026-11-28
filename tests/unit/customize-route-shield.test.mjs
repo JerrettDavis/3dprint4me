@@ -20,6 +20,7 @@ const inflateRaw = async (b, max) => new Uint8Array(inflateRawSync(b, { maxOutpu
 test("default parameters validate and build a valid multi-part 3MF", async () => {
   const { ok, errors, value } = validateParams(gen, {});
   assert.ok(ok, errors.join("; "));
+  assert.equal(value.shape, "legacy", "existing route settings retain the original badge by default");
   const out = await buildModel(gen, value, { wasm, font: defaultFont });
   // body, 2 color fields, 2 front texts, back text, QR code and the fixed mark
   assert.deepEqual(out.parts.map(p => p.name).sort(), ["3dprint4.me mark", "Back text", "Lower color field", "Lower text", "QR code", "Shield body", "Upper color field", "Upper text"]);
@@ -62,7 +63,7 @@ test("registry rejects inherited ids and lists public generators", () => {
   assert.equal(getGenerator("toString"), undefined);
   assert.equal(getGenerator("constructor"), undefined);
   assert.equal(getGenerator("nope"), undefined);
-  assert.deepEqual(listPublicGenerators().map(g => g.id), ["holiday-ornament", "skull-keychain", "skeleton-figure", "vase", "infinity-fidget", "route-shield", "wifi-tag", "rating-card", "name-plate", "pumpkin", "display-sign", "gridfinity-base", "gridfinity-bin"]);
+  assert.deepEqual(listPublicGenerators().map(g => g.id), ["holiday-spinner", "holiday-flexi", "holiday-countdown", "christmas-tree", "winter-scene-kit", "holiday-gift-box", "holiday-ornament", "skull-keychain", "skeleton-figure", "vase", "infinity-fidget", "route-shield", "wifi-tag", "rating-card", "name-plate", "pumpkin", "display-sign", "gridfinity-base", "gridfinity-bin"]);
 });
 
 test("listPublicGenerators filters on rights.publishable", () => {

@@ -20,7 +20,7 @@ const requiredRoot = ["vercel.json", "package.json", ".env.example", "integratio
 async function walk(path) {
   const result = [];
   for (const name of await readdir(path)) {
-    if ([".git", "node_modules", ".vercel", "__pycache__", ".pytest_cache"].includes(name)) continue;
+    if ([".git", ".worktrees", "node_modules", ".vercel", "__pycache__", ".pytest_cache"].includes(name)) continue;
     const full = join(path, name);
     const info = await stat(full);
     if (info.isDirectory()) result.push(...await walk(full)); else result.push(full);

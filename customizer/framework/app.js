@@ -14,7 +14,7 @@ import { DUR, enter, play, reducedMotion, setOpen } from "./motion.js";
 import { loadUi, saveUi } from "./ui-state.js";
 import { mountStudio } from './studio-shell.js';
 import { createImageLoader, createLayerTracer, createTracer, drawTracePreview } from "./image-input.js";
-import { createPresentationControls } from './presentation-controls.js';
+import { createPresentationControls, usesAssemblyPresentation, showsAssembledOutput } from './presentation-controls.js';
 import { createWorkerClient } from "./worker-client.js";
 import { buildFailureStatus } from "./build-status.js";
 import { createPreviewFeedback } from "./preview-feedback.js";
@@ -205,10 +205,10 @@ function boot() {
   const presentationClient = createWorkerClient();
   const previewFeedback = createPreviewFeedback(els.stage);
   let hasPreview = false;
-  const presentationControls = createPresentationControls(document.querySelector('.cz-bar'), onPresentationChange);
+  const presentationControls = createPresentationControls(document.querySelector('.cz-bar'), onPresentationChange, { assembled: generator.presentation === 'assembled' });
 
   function presentationPhase(phase) {
-    presentationControls.update(realistic, phase);
+    presentationControls.update(realistic, phase, showsAssembledOutput(generator, state.params));
     if (els.stage) {
       els.stage.dataset.presentationState = realistic ? phase : 'ready';
     }
@@ -245,7 +245,7 @@ function boot() {
     if (!v) { presentationPhase('error'); return; }
     try {
       let parts = result.parts;
-      if (realistic && ['pumpkin', 'display-sign'].includes(generator.id)) {
+      if (realistic && usesAssemblyPresentation(generator)) {
         if (presentationCache?.source !== result) {
           const preview = await presentationClient.build(generator.id, presentationInput.params, { ...presentationInput.options, purpose: 'presentation' });
           if (ticket !== presentationSeq || result !== state.result || !realistic) return;

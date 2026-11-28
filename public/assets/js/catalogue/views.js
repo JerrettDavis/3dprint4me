@@ -1,4 +1,4 @@
-import { productHref, isCurrentProduct } from './contract.js?v=aedca5e5a0dd9e90';
+import { productHref, isCurrentProduct } from './contract.js?v=ba42b60aea0613da';
 
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const esc = escapeHtml;
@@ -43,7 +43,7 @@ ${p.description ? `<p>${esc(p.description)}</p>` : ''}
 ${p.limitations ? `<p><strong>Use and limitations:</strong> ${esc(p.limitations)}</p>` : ''}
     <div class="catalogue-actions"><a class="button primary" href="${esc(productHref(p, { request: true }))}">Request this design</a><a class="button secondary" href="${esc(productHref(p))}">Customize this design</a></div>
     <p class="catalogue-quote-note">Made to order. We confirm materials, scope and price before production. Online estimates are non-binding.</p>
-    ${size ? `<dl class="catalogue-product-facts"><div><dt>Model size</dt><dd>${esc(size)}</dd></div></dl>` : ''}
+${size ? `    <dl class="catalogue-product-facts"><div><dt>Model size</dt><dd>${esc(size)}</dd></div></dl>` : ''}
     <p>Like it as shown? Review the model and request a quote. Want a different size, color or detail? Make it your own first.</p>
     <details class="catalogue-details"><summary>About this preview</summary><p>These images are digital renders of the selected model settings. Printed color and surface finish vary with material and process. Hardware, accessories and physical fit are confirmed separately. Model dimensions describe the design, not a tested fit.</p></details>
     <a class="catalogue-more" href="/shop/?generator=${esc(p.generatorId)}">See more designs from this tool</a>

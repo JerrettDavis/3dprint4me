@@ -25,12 +25,12 @@
     {
       "file": "docs/GENERATORS.md",
       "output": "reference/GENERATORS.md",
-      "sha256": "e7e60a0cc7ef6f95b3562f994762f97d931873de77be0f36b6005d69a0ea9867"
+      "sha256": "efbf6b9a5c94e99b087b834d4a56363dc780523e265cad609f43dc4baa3b3caf"
     },
     {
       "file": "docs/PRODUCT-IMAGES.md",
       "output": "reference/PRODUCT-IMAGES.md",
-      "sha256": "9038c8ddbb526a1aa35593687316f950cd2f3b558e9629b8ceb8bb08266b0d00"
+      "sha256": "e2d927603de1fa56dc9546cae9401d3d33d02e78ddfaa36ad74b6105ffdc41ae"
     },
     {
       "file": "docs/GITHUB-OPERATOR-AUTH.md",

@@ -7,8 +7,25 @@ import { buildModel, buildPresentationModel } from '../../customizer/framework/m
 import { handleBuildRequest } from '../../customizer/framework/worker-core.js';
 import { getGenerator } from '../../public/assets/js/customize/registry.js';
 import { loadBuilder } from '../../customizer/generators/index.js';
+import * as presentationControls from '../../customizer/framework/presentation-controls.js';
+
+test('assembly preview is selected by generator capability while ordinary models stay printable', () => {
+  assert.equal(typeof presentationControls.usesAssemblyPresentation,'function');
+  assert.equal(presentationControls.usesAssemblyPresentation({id:'holiday-gift-box',presentation:'assembled'}),true);
+  assert.equal(presentationControls.usesAssemblyPresentation({id:'holiday-spinner'}),false);
+  assert.equal(presentationControls.usesAssemblyPresentation({id:'pumpkin'}),true);
+  assert.equal(presentationControls.usesAssemblyPresentation({id:'display-sign'}),true);
+});
 
 const wasm = await loadEngine();
+test('assembly caption reflects complete output rather than flat tile and fit samples',()=>{
+  for(const id of ['holiday-gift-box','holiday-countdown','christmas-tree']) {
+    const g={id,presentation:'assembled'};
+    assert.equal(presentationControls.showsAssembledOutput(g,{model_kind:'complete'}),true);
+    assert.equal(presentationControls.showsAssembledOutput(g,{model_kind:'fit'}),false);
+  }
+  assert.equal(presentationControls.showsAssembledOutput({id:'holiday-countdown',presentation:'assembled'},{model_kind:'tiles'}),false);
+});
 const bounds = part => [0, 1, 2].map(axis => {
   const values = part.mesh.vertices.map(v => v[axis]);
   return [Math.min(...values), Math.max(...values)];

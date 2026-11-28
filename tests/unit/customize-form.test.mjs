@@ -77,7 +77,7 @@ test("enum, bool, color and multiline text render the right element types", () =
 
 test("fields are grouped into labelled fieldsets in schema order", () => {
   const legends = [...html.matchAll(/<legend class="cz-legend">([^<]+)<\/legend>/g)].map(m => m[1]);
-  assert.deepEqual(legends, ["Text", "Size and depth", "Text layout", "Back", "Colors"]);
+  assert.deepEqual(legends, ["Size and depth", "Text", "Text layout", "Back", "Colors"]);
 });
 
 test("a generator without groups or rules still renders", () => {

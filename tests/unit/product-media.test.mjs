@@ -41,3 +41,14 @@ test('all home products have shipped raster images and name plate does not reuse
   assert.doesNotMatch(name, /QR code|plate-plug-signs/);
   assert.match(display, /plate-plug-signs\.jpg/);
 });
+
+test('homepage counts and seasonal shop links match the displayed cards', () => {
+  for (const [purpose, label] of [['all', 'All products'], ['business', 'For your business'], ['gifts', 'Gifts &amp; personal'], ['practical', 'Practical parts']]) {
+    const count = purpose === 'all' ? cards.length : cards.filter(card => card.includes(`data-purpose="${purpose}"`)).length;
+    assert.ok(home.includes(`${label} <span>${count}</span>`), `${purpose} count matches its cards`);
+  }
+  assert.ok(home.includes(`${cards.length} starting points`));
+  for (const id of ['holiday-gift-box', 'winter-scene-kit', 'christmas-tree', 'holiday-countdown', 'holiday-flexi', 'holiday-spinner']) {
+    assert.ok(cards.some(card => card.includes(`href="/shop/?generator=${id}"`)), `${id} links to its shop category`);
+  }
+});

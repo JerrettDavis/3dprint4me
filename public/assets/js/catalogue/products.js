@@ -51,12 +51,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/vase-dune-r1.webp?v=1e9426ffd8d59463",
+        "src": "/assets/images/products/catalogue/vase-dune-r1.webp?v=15ed6015aef28a1a",
         "alt": "Dune vase, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/vase-dune-r1-detail.webp?v=779a11ff3d8f4a47",
+        "src": "/assets/images/products/catalogue/vase-dune-r1-detail.webp?v=aa951ad858f71f89",
         "alt": "Dune vase, alternate studio view",
         "kind": "render"
       }
@@ -105,12 +105,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/vase-blossom-r1.webp?v=fcbab8cfcef57939",
+        "src": "/assets/images/products/catalogue/vase-blossom-r1.webp?v=7bfd6ad031360255",
         "alt": "Blossom vase, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/vase-blossom-r1-detail.webp?v=6e75f09d600026cb",
+        "src": "/assets/images/products/catalogue/vase-blossom-r1-detail.webp?v=5befbdfba79ae27e",
         "alt": "Blossom vase, alternate studio view",
         "kind": "render"
       }
@@ -159,12 +159,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/vase-faceted-planter-r1.webp?v=e3ed85d4af3b6688",
+        "src": "/assets/images/products/catalogue/vase-faceted-planter-r1.webp?v=30ef9fb81b6e792a",
         "alt": "Faceted planter, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/vase-faceted-planter-r1-detail.webp?v=e02f7b4aa3334594",
+        "src": "/assets/images/products/catalogue/vase-faceted-planter-r1-detail.webp?v=4be83f4a1e4864dd",
         "alt": "Faceted planter, alternate studio view",
         "kind": "render"
       }
@@ -220,12 +220,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-classic-r1.webp?v=8f2ae06adff9fcf6",
+        "src": "/assets/images/products/catalogue/infinity-fidget-classic-r1.webp?v=9e405a63bdf8e340",
         "alt": "Classic folding fidget, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-classic-r1-detail.webp?v=b13ea5b98dde17c6",
+        "src": "/assets/images/products/catalogue/infinity-fidget-classic-r1-detail.webp?v=ab457f5ee74f3cd5",
         "alt": "Classic folding fidget, alternate studio view",
         "kind": "render"
       }
@@ -281,12 +281,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-knurled-r1.webp?v=6a360380e8a176f0",
+        "src": "/assets/images/products/catalogue/infinity-fidget-knurled-r1.webp?v=c76051ab5df18192",
         "alt": "Knurled folding fidget, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-knurled-r1-detail.webp?v=9919f302082346b9",
+        "src": "/assets/images/products/catalogue/infinity-fidget-knurled-r1-detail.webp?v=fbd21060d1edc72c",
         "alt": "Knurled folding fidget, alternate studio view",
         "kind": "render"
       }
@@ -342,12 +342,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-spheres-r1.webp?v=518b7e9b3362f381",
+        "src": "/assets/images/products/catalogue/infinity-fidget-spheres-r1.webp?v=768e47298899ff7e",
         "alt": "Round-block folding fidget, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/infinity-fidget-spheres-r1-detail.webp?v=1450fa8dc3a66220",
+        "src": "/assets/images/products/catalogue/infinity-fidget-spheres-r1-detail.webp?v=bdc7e30143a29989",
         "alt": "Round-block folding fidget, alternate studio view",
         "kind": "render"
       }
@@ -360,17 +360,19 @@ export const PRODUCTS = [
     "generatorVersion": 3,
     "title": "Route 66 sign",
     "category": "Signs & badges",
-    "summary": "The Mother Road centennial badge. The default.",
+    "summary": "A black-on-white U.S.-route shield celebrating the Mother Road centennial.",
     "status": "published",
     "params": {
+      "shape": "us-route",
       "top_text": "ROUTE",
+      "lower_heading": "",
       "lower_text": "66",
-      "font": "block",
+      "font": "overpass-black",
       "font_license_ack": false,
       "top_font": "inherit",
       "lower_font": "inherit",
       "width_mm": 80,
-      "height_mm": 88,
+      "height_mm": 80,
       "base_thickness_mm": 4,
       "field_height_mm": 0.6,
       "text_height_mm": 1.2,
@@ -387,19 +389,19 @@ export const PRODUCTS = [
       "qr_data": "https://3dprint4.me/",
       "qr_scale_pct": 100,
       "base_color": "#ffffff",
-      "upper_color": "#ef233c",
-      "lower_color": "#2797e8",
-      "text_color": "#ffffff",
+      "upper_color": "#ffffff",
+      "lower_color": "#ffffff",
+      "text_color": "#171717",
       "back_color": "#171717"
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/route-shield-route-66-r1.webp?v=6025ef02f86866c8",
+        "src": "/assets/images/products/catalogue/route-shield-route-66-r1.webp?v=d81b7c0611adf832",
         "alt": "Route 66 sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/route-shield-route-66-r1-detail.webp?v=c5c3fe19eb8bb84e",
+        "src": "/assets/images/products/catalogue/route-shield-route-66-r1-detail.webp?v=896c9331d2a8da85",
         "alt": "Route 66 sign, alternate studio view",
         "kind": "render"
       }
@@ -415,14 +417,16 @@ export const PRODUCTS = [
     "summary": "Maine to Florida along the east coast.",
     "status": "published",
     "params": {
+      "shape": "interstate",
       "top_text": "INTERSTATE",
+      "lower_heading": "",
       "lower_text": "95",
-      "font": "block",
+      "font": "overpass-black",
       "font_license_ack": false,
       "top_font": "inherit",
       "lower_font": "inherit",
       "width_mm": 80,
-      "height_mm": 88,
+      "height_mm": 80,
       "base_thickness_mm": 4,
       "field_height_mm": 0.6,
       "text_height_mm": 1.2,
@@ -439,19 +443,19 @@ export const PRODUCTS = [
       "qr_data": "https://3dprint4.me/",
       "qr_scale_pct": 100,
       "base_color": "#ffffff",
-      "upper_color": "#ef233c",
-      "lower_color": "#2797e8",
+      "upper_color": "#d9261c",
+      "lower_color": "#003f87",
       "text_color": "#ffffff",
       "back_color": "#171717"
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/route-shield-i-95-r1.webp?v=eab9986269cd5376",
+        "src": "/assets/images/products/catalogue/route-shield-i-95-r1.webp?v=6fe755b1a77fa0b6",
         "alt": "Interstate 95 sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/route-shield-i-95-r1-detail.webp?v=44af3f65b2bcbbcc",
+        "src": "/assets/images/products/catalogue/route-shield-i-95-r1-detail.webp?v=67368ad272d7a6ae",
         "alt": "Interstate 95 sign, alternate studio view",
         "kind": "render"
       }
@@ -467,14 +471,16 @@ export const PRODUCTS = [
     "summary": "Black and white US highway shield along the Pacific coast.",
     "status": "published",
     "params": {
-      "top_text": "US",
+      "shape": "us-route",
+      "top_text": "",
+      "lower_heading": "",
       "lower_text": "101",
-      "font": "block",
+      "font": "overpass-black",
       "font_license_ack": false,
       "top_font": "inherit",
       "lower_font": "inherit",
-      "width_mm": 80,
-      "height_mm": 88,
+      "width_mm": 100,
+      "height_mm": 80,
       "base_thickness_mm": 4,
       "field_height_mm": 0.6,
       "text_height_mm": 1.2,
@@ -491,19 +497,19 @@ export const PRODUCTS = [
       "qr_data": "https://3dprint4.me/",
       "qr_scale_pct": 100,
       "base_color": "#ffffff",
-      "upper_color": "#171717",
-      "lower_color": "#171717",
-      "text_color": "#ffffff",
+      "upper_color": "#ffffff",
+      "lower_color": "#ffffff",
+      "text_color": "#171717",
       "back_color": "#171717"
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/route-shield-us-101-r1.webp?v=8f88d6970f63aae7",
+        "src": "/assets/images/products/catalogue/route-shield-us-101-r1.webp?v=4d3884a79db48590",
         "alt": "US 101 sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/route-shield-us-101-r1-detail.webp?v=ec5289caccf74cbf",
+        "src": "/assets/images/products/catalogue/route-shield-us-101-r1-detail.webp?v=66daa4598c3eaef3",
         "alt": "US 101 sign, alternate studio view",
         "kind": "render"
       }
@@ -552,12 +558,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-placard-r1.webp?v=f30783f368f7eb40",
+        "src": "/assets/images/products/catalogue/wifi-tag-placard-r1.webp?v=fc6778d1919753ce",
         "alt": "Guest Wi-Fi placard, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-placard-r1-detail.webp?v=77ad88ce3976a371",
+        "src": "/assets/images/products/catalogue/wifi-tag-placard-r1-detail.webp?v=45c0ce09cf89b297",
         "alt": "Guest Wi-Fi placard, alternate studio view",
         "kind": "render"
       }
@@ -606,12 +612,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-keychain-r1.webp?v=f53253fdce2fdba1",
+        "src": "/assets/images/products/catalogue/wifi-tag-keychain-r1.webp?v=fb52f3e29f5450a4",
         "alt": "Guest Wi-Fi keychain, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-keychain-r1-detail.webp?v=f9a18dc52734710f",
+        "src": "/assets/images/products/catalogue/wifi-tag-keychain-r1-detail.webp?v=59dcf323e3c5b847",
         "alt": "Guest Wi-Fi keychain, alternate studio view",
         "kind": "render"
       }
@@ -660,12 +666,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-card-r1.webp?v=c312f1e385b82fc4",
+        "src": "/assets/images/products/catalogue/wifi-tag-card-r1.webp?v=0a2da80b5afddc01",
         "alt": "Guest Wi-Fi card, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/wifi-tag-card-r1-detail.webp?v=60c49fcacc41a108",
+        "src": "/assets/images/products/catalogue/wifi-tag-card-r1-detail.webp?v=671932f213a0f95a",
         "alt": "Guest Wi-Fi card, alternate studio view",
         "kind": "render"
       }
@@ -712,12 +718,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/rating-card-toilet-r1.webp?v=7f28d5cb8c7b3921",
+        "src": "/assets/images/products/catalogue/rating-card-toilet-r1.webp?v=651ad72439cd1f9a",
         "alt": "Throne review card, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/rating-card-toilet-r1-detail.webp?v=0afb1d894626bd88",
+        "src": "/assets/images/products/catalogue/rating-card-toilet-r1-detail.webp?v=6ef87556a06d3699",
         "alt": "Throne review card, alternate studio view",
         "kind": "render"
       }
@@ -764,12 +770,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/rating-card-mug-r1.webp?v=318d0641b36be8d8",
+        "src": "/assets/images/products/catalogue/rating-card-mug-r1.webp?v=f7bb0adf86a9b6dd",
         "alt": "Coffee review card, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/rating-card-mug-r1-detail.webp?v=8a25df26b17c9e8c",
+        "src": "/assets/images/products/catalogue/rating-card-mug-r1-detail.webp?v=2d8b1438c772bc93",
         "alt": "Coffee review card, alternate studio view",
         "kind": "render"
       }
@@ -816,12 +822,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/rating-card-five-star-r1.webp?v=9a2389e2c8e045ea",
+        "src": "/assets/images/products/catalogue/rating-card-five-star-r1.webp?v=c4a9113eed373891",
         "alt": "Five-star review card, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/rating-card-five-star-r1-detail.webp?v=a9238e6d6fd83773",
+        "src": "/assets/images/products/catalogue/rating-card-five-star-r1-detail.webp?v=cb5d6c4f809a76c6",
         "alt": "Five-star review card, alternate studio view",
         "kind": "render"
       }
@@ -859,12 +865,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/name-plate-classic-r1.webp?v=5ab7642bcd4e02b8",
+        "src": "/assets/images/products/catalogue/name-plate-classic-r1.webp?v=51cc591b06ced1b0",
         "alt": "Classic name sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/name-plate-classic-r1-detail.webp?v=1f8e8eb287a86cd1",
+        "src": "/assets/images/products/catalogue/name-plate-classic-r1-detail.webp?v=1c28c0977297fa98",
         "alt": "Classic name sign, alternate studio view",
         "kind": "render"
       }
@@ -902,12 +908,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/name-plate-keychain-r1.webp?v=fe90b49315a04cc1",
+        "src": "/assets/images/products/catalogue/name-plate-keychain-r1.webp?v=18d6ded95e8c54b9",
         "alt": "Name keychain, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/name-plate-keychain-r1-detail.webp?v=6e225e01cc6caa4a",
+        "src": "/assets/images/products/catalogue/name-plate-keychain-r1-detail.webp?v=13f16c78f43be9a1",
         "alt": "Name keychain, alternate studio view",
         "kind": "render"
       }
@@ -945,12 +951,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/name-plate-office-r1.webp?v=c13ddcc26ebc974b",
+        "src": "/assets/images/products/catalogue/name-plate-office-r1.webp?v=301f7b40f8e2a7a6",
         "alt": "Office name sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/name-plate-office-r1-detail.webp?v=2f520351b19b37fd",
+        "src": "/assets/images/products/catalogue/name-plate-office-r1-detail.webp?v=e4bf0cbad4ce2e24",
         "alt": "Office name sign, alternate studio view",
         "kind": "render"
       }
@@ -960,7 +966,7 @@ export const PRODUCTS = [
     "id": "pumpkin-cute",
     "revision": 1,
     "generatorId": "pumpkin",
-    "generatorVersion": 9,
+    "generatorVersion": 10,
     "title": "Cute pumpkin",
     "category": "Seasonal",
     "summary": "A solid pumpkin with an inlaid cute face and a green stem. The default.",
@@ -1029,12 +1035,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/pumpkin-cute-r1.webp?v=756c38876ae1290a",
+        "src": "/assets/images/products/catalogue/pumpkin-cute-r1.webp?v=076cb97965b68b34",
         "alt": "Cute pumpkin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/pumpkin-cute-r1-detail.webp?v=dbb395e569ccfcbb",
+        "src": "/assets/images/products/catalogue/pumpkin-cute-r1-detail.webp?v=eb8b6b6bfa86c981",
         "alt": "Cute pumpkin, alternate studio view",
         "kind": "render"
       }
@@ -1044,7 +1050,7 @@ export const PRODUCTS = [
     "id": "pumpkin-witch",
     "revision": 1,
     "generatorId": "pumpkin",
-    "generatorVersion": 9,
+    "generatorVersion": 10,
     "title": "Little witch pumpkin",
     "category": "Seasonal",
     "summary": "The original happy pumpkin with a curled witch hat, buckle and sculpted star.",
@@ -1113,12 +1119,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/pumpkin-witch-r1.webp?v=2b6afca3e9ff5b08",
+        "src": "/assets/images/products/catalogue/pumpkin-witch-r1.webp?v=da62b82db3599f3f",
         "alt": "Little witch pumpkin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/pumpkin-witch-r1-detail.webp?v=b386d416e5d78fef",
+        "src": "/assets/images/products/catalogue/pumpkin-witch-r1-detail.webp?v=042c6eded10ec6dc",
         "alt": "Little witch pumpkin, alternate studio view",
         "kind": "render"
       }
@@ -1128,7 +1134,7 @@ export const PRODUCTS = [
     "id": "pumpkin-lattice",
     "revision": 1,
     "generatorId": "pumpkin",
-    "generatorVersion": 9,
+    "generatorVersion": 10,
     "title": "Lattice pumpkin lantern",
     "category": "Seasonal",
     "summary": "A hollow pumpkin with diamond cut-outs.",
@@ -1197,12 +1203,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/pumpkin-lattice-r1.webp?v=fc5aaff87b8e0d33",
+        "src": "/assets/images/products/catalogue/pumpkin-lattice-r1.webp?v=de8fdb35e25a4bc6",
         "alt": "Lattice pumpkin lantern, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/pumpkin-lattice-r1-detail.webp?v=2d613111f5511a2d",
+        "src": "/assets/images/products/catalogue/pumpkin-lattice-r1-detail.webp?v=0f3cbe03bdd77784",
         "alt": "Lattice pumpkin lantern, alternate studio view",
         "kind": "render"
       }
@@ -1474,12 +1480,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/display-sign-starter-r1.webp?v=ae462056fcd42ae8",
+        "src": "/assets/images/products/catalogue/display-sign-starter-r1.webp?v=613daa5552a3b52d",
         "alt": "Business counter sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/display-sign-starter-r1-detail.webp?v=06b0aa946886661e",
+        "src": "/assets/images/products/catalogue/display-sign-starter-r1-detail.webp?v=439760239ccf2178",
         "alt": "Business counter sign, alternate studio view",
         "kind": "render"
       }
@@ -1751,12 +1757,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/display-sign-no-cards-r1.webp?v=14bbbf0be86194d6",
+        "src": "/assets/images/products/catalogue/display-sign-no-cards-r1.webp?v=21a39cba8eef2053",
         "alt": "Welcome table sign, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/display-sign-no-cards-r1-detail.webp?v=016f02959549aa43",
+        "src": "/assets/images/products/catalogue/display-sign-no-cards-r1-detail.webp?v=96f93ba95aa19e7c",
         "alt": "Welcome table sign, alternate studio view",
         "kind": "render"
       }
@@ -2028,12 +2034,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/display-sign-sign-only-r1.webp?v=15bfdba70c43954b",
+        "src": "/assets/images/products/catalogue/display-sign-sign-only-r1.webp?v=a462001d7a753f3e",
         "alt": "Business sign panel, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/display-sign-sign-only-r1-detail.webp?v=949ca540e439db87",
+        "src": "/assets/images/products/catalogue/display-sign-sign-only-r1-detail.webp?v=2271b29411bc1c6d",
         "alt": "Business sign panel, alternate studio view",
         "kind": "render"
       }
@@ -2065,12 +2071,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-standard-r1.webp?v=17e5c7ea0177a061",
+        "src": "/assets/images/products/catalogue/gridfinity-base-standard-r1.webp?v=6d676c5c4a99bec4",
         "alt": "Gridfinity baseplate, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-standard-r1-detail.webp?v=59a2dad9002e276b",
+        "src": "/assets/images/products/catalogue/gridfinity-base-standard-r1-detail.webp?v=6d5c240b23b11568",
         "alt": "Gridfinity baseplate, alternate studio view",
         "kind": "render"
       }
@@ -2102,12 +2108,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-light-r1.webp?v=39c2c02766890ef4",
+        "src": "/assets/images/products/catalogue/gridfinity-base-light-r1.webp?v=299b3f98d0501944",
         "alt": "Light Gridfinity baseplate, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-light-r1-detail.webp?v=f9d7c23a015641cf",
+        "src": "/assets/images/products/catalogue/gridfinity-base-light-r1-detail.webp?v=75f95cca6014e72f",
         "alt": "Light Gridfinity baseplate, alternate studio view",
         "kind": "render"
       }
@@ -2139,12 +2145,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-magnetic-r1.webp?v=4e4fc37320c15055",
+        "src": "/assets/images/products/catalogue/gridfinity-base-magnetic-r1.webp?v=3a8d37e1b1202d3c",
         "alt": "Magnetic Gridfinity baseplate, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-base-magnetic-r1-detail.webp?v=40f37129585a2e5d",
+        "src": "/assets/images/products/catalogue/gridfinity-base-magnetic-r1-detail.webp?v=5299ecfbb820d756",
         "alt": "Magnetic Gridfinity baseplate, alternate studio view",
         "kind": "render"
       }
@@ -2177,12 +2183,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-standard-r1.webp?v=48249665318cd1eb",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-standard-r1.webp?v=ace5d3ef603b8adb",
         "alt": "Gridfinity storage bin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-standard-r1-detail.webp?v=a55ee1103d13522d",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-standard-r1-detail.webp?v=a9b0739d28dce1a2",
         "alt": "Gridfinity storage bin, alternate studio view",
         "kind": "render"
       }
@@ -2215,12 +2221,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-divided-r1.webp?v=8ef09dd88c288ec1",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-divided-r1.webp?v=a85f56feda3f430a",
         "alt": "Divided Gridfinity bin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-divided-r1-detail.webp?v=10a86b15e621dd27",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-divided-r1-detail.webp?v=7854449fbaf19103",
         "alt": "Divided Gridfinity bin, alternate studio view",
         "kind": "render"
       }
@@ -2253,12 +2259,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-labeled-r1.webp?v=8d4f2f8029da5673",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-labeled-r1.webp?v=ddb9e7768eb095cf",
         "alt": "Label-ready Gridfinity bin, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/gridfinity-bin-labeled-r1-detail.webp?v=d546f4684cd34e86",
+        "src": "/assets/images/products/catalogue/gridfinity-bin-labeled-r1-detail.webp?v=5ec7f3cb8aee844d",
         "alt": "Label-ready Gridfinity bin, alternate studio view",
         "kind": "render"
       }
@@ -2397,12 +2403,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/skull-keychain-loop-r1.webp?v=4e5f2fd805b109b8",
+        "src": "/assets/images/products/catalogue/skull-keychain-loop-r1.webp?v=52fe7c709c6715e0",
         "alt": "Reinforced skull keychain, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/skull-keychain-loop-r1-detail.webp?v=84ebe72276bc9361",
+        "src": "/assets/images/products/catalogue/skull-keychain-loop-r1-detail.webp?v=67f24515a33aa849",
         "alt": "Reinforced skull keychain, alternate studio view",
         "kind": "render"
       }
@@ -2436,12 +2442,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/skull-keychain-engraved-r1.webp?v=d445871b37154a09",
+        "src": "/assets/images/products/catalogue/skull-keychain-engraved-r1.webp?v=f23541a5dfa05d12",
         "alt": "Single-color skull keychain, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/skull-keychain-engraved-r1-detail.webp?v=e391481c55681fac",
+        "src": "/assets/images/products/catalogue/skull-keychain-engraved-r1-detail.webp?v=e8b4f3bb8de94b44",
         "alt": "Single-color skull keychain, alternate studio view",
         "kind": "render"
       }
@@ -2475,12 +2481,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/skull-keychain-large-r1.webp?v=c02ccf1919caed72",
+        "src": "/assets/images/products/catalogue/skull-keychain-large-r1.webp?v=2c3a5c733ffa180f",
         "alt": "Large skull bag charm, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/skull-keychain-large-r1-detail.webp?v=4109480fc8e32fce",
+        "src": "/assets/images/products/catalogue/skull-keychain-large-r1-detail.webp?v=962a7b7f95d336ee",
         "alt": "Large skull bag charm, alternate studio view",
         "kind": "render"
       }
@@ -2547,12 +2553,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/skeleton-figure-fused-r1.webp?v=3b8a7f5f253afad3",
+        "src": "/assets/images/products/catalogue/skeleton-figure-fused-r1.webp?v=92bbe1217049ad7c",
         "alt": "Flat-back skeleton figure, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/skeleton-figure-fused-r1-detail.webp?v=e562788732a64302",
+        "src": "/assets/images/products/catalogue/skeleton-figure-fused-r1-detail.webp?v=22b3887889fd8e8a",
         "alt": "Flat-back skeleton figure, alternate studio view",
         "kind": "render"
       }
@@ -2619,12 +2625,12 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/skeleton-figure-threaded-r1.webp?v=d0c6609fdd6f7da7",
+        "src": "/assets/images/products/catalogue/skeleton-figure-threaded-r1.webp?v=9e010e7379b708ff",
         "alt": "Screw-on head skeleton, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/skeleton-figure-threaded-r1-detail.webp?v=bf3eccff45855c2c",
+        "src": "/assets/images/products/catalogue/skeleton-figure-threaded-r1-detail.webp?v=6fea01de771b969f",
         "alt": "Screw-on head skeleton, alternate studio view",
         "kind": "render"
       }
@@ -2691,13 +2697,338 @@ export const PRODUCTS = [
     },
     "images": [
       {
-        "src": "/assets/images/products/catalogue/skeleton-figure-flex-r1.webp?v=6fcff8ffe7877f25",
+        "src": "/assets/images/products/catalogue/skeleton-figure-flex-r1.webp?v=6909de8e66600932",
         "alt": "Interlocked flexi skeleton, studio render",
         "kind": "render"
       },
       {
-        "src": "/assets/images/products/catalogue/skeleton-figure-flex-r1-detail.webp?v=85b5c8a86606b7e0",
+        "src": "/assets/images/products/catalogue/skeleton-figure-flex-r1-detail.webp?v=e04c93c6ef0b7f3c",
         "alt": "Interlocked flexi skeleton, alternate studio view",
+        "kind": "render"
+      }
+    ]
+  },
+  {
+    "id": "holiday-ornament-snowman",
+    "revision": 2,
+    "generatorId": "holiday-ornament",
+    "generatorVersion": 4,
+    "title": "Snowman name ornament",
+    "category": "Seasonal",
+    "summary": "A scarf, a top hat and falling snow.",
+    "status": "published",
+    "params": {
+      "scene": "snowman",
+      "name": "Noel",
+      "font": "pacifico",
+      "name_finish": "raised",
+      "year": "",
+      "year_side": "front",
+      "year_finish": "raised",
+      "diameter_mm": 80,
+      "plate_color": "#80253f",
+      "snow_color": "#fff5db",
+      "accent_color": "#ffb36b"
+    },
+    "images": [
+      {
+        "src": "/assets/images/products/catalogue/holiday-ornament-snowman-r2.webp?v=129e7dac013a2b23",
+        "alt": "Snowman name ornament, studio render",
+        "kind": "render"
+      },
+      {
+        "src": "/assets/images/products/catalogue/holiday-ornament-snowman-r2-detail.webp?v=df0f35d8c93b84d9",
+        "alt": "Snowman name ornament, alternate studio view",
+        "kind": "render"
+      }
+    ]
+  },
+  {
+    "id": "holiday-ornament-snowflake-lace",
+    "revision": 2,
+    "generatorId": "holiday-ornament",
+    "generatorVersion": 4,
+    "title": "Snowflake lace ornament",
+    "category": "Seasonal",
+    "summary": "An open snowflake joined to the ring at six points.",
+    "status": "published",
+    "params": {
+      "scene": "snowflake-lace",
+      "name": "Noel",
+      "font": "alex-brush",
+      "name_finish": "raised",
+      "year": "",
+      "year_side": "front",
+      "year_finish": "raised",
+      "diameter_mm": 80,
+      "plate_color": "#20526e",
+      "snow_color": "#fff5db",
+      "accent_color": "#ffb36b"
+    },
+    "images": [
+      {
+        "src": "/assets/images/products/catalogue/holiday-ornament-snowflake-lace-r2.webp?v=14fc97d952c53af0",
+        "alt": "Snowflake lace ornament, studio render",
+        "kind": "render"
+      },
+      {
+        "src": "/assets/images/products/catalogue/holiday-ornament-snowflake-lace-r2-detail.webp?v=fb906bd734755fa8",
+        "alt": "Snowflake lace ornament, alternate studio view",
+        "kind": "render"
+      }
+    ]
+  },
+  {
+    "id": "holiday-ornament-round-photo",
+    "revision": 2,
+    "generatorId": "holiday-ornament",
+    "generatorVersion": 4,
+    "title": "Round photo ornament",
+    "category": "Seasonal",
+    "summary": "A round window with a recessed seat for a paper photo.",
+    "status": "published",
+    "params": {
+      "scene": "round-photo",
+      "name": "Noel",
+      "font": "alex-brush",
+      "name_finish": "raised",
+      "year": "",
+      "year_side": "front",
+      "year_finish": "raised",
+      "diameter_mm": 80,
+      "plate_color": "#772d43",
+      "snow_color": "#fff5db",
+      "accent_color": "#efb47c"
+    },
+    "images": [
+      {
+        "src": "/assets/images/products/catalogue/holiday-ornament-round-photo-r2.webp?v=907a6b0a9842a137",
+        "alt": "Round photo ornament, studio render",
+        "kind": "render"
+      },
+      {
+        "src": "/assets/images/products/catalogue/holiday-ornament-round-photo-r2-detail.webp?v=0dd019f58684aadc",
+        "alt": "Round photo ornament, alternate studio view",
+        "kind": "render"
+      }
+    ]
+  },
+  {
+    "id": "holiday-gift-box-present",
+    "revision": 1,
+    "generatorId": "holiday-gift-box",
+    "generatorVersion": 2,
+    "title": "Wrapped gift box",
+    "category": "Seasonal",
+    "summary": "A rounded box with dimensional wrapping, an attachable bow and a lift-off lid.",
+    "status": "published",
+    "params": {
+      "shape": "present",
+      "model_kind": "box",
+      "inner_width_mm": 65,
+      "inner_length_mm": 90,
+      "inner_height_mm": 25,
+      "wall_mm": 2,
+      "lid_clearance_mm": 0.3,
+      "insert": "none",
+      "name": "",
+      "font": "block",
+      "font_license_ack": false,
+      "body_color": "#8b2942",
+      "detail_color": "#e5b85c",
+      "name_color": "#fff4da"
+    },
+    "images": [
+      {
+        "src": "/assets/images/products/catalogue/holiday-gift-box-present-r1.webp?v=e73c8a2e386d9f64",
+        "alt": "Wrapped gift box, studio render",
+        "kind": "render"
+      },
+      {
+        "src": "/assets/images/products/catalogue/holiday-gift-box-present-r1-detail.webp?v=e7a5d8215d8b862e",
+        "alt": "Wrapped gift box, alternate studio view",
+        "kind": "render"
+      }
+    ]
+  },
+  {
+    "id": "winter-scene-kit-reindeer-sleigh",
+    "revision": 1,
+    "generatorId": "winter-scene-kit",
+    "generatorVersion": 2,
+    "title": "Reindeer and sleigh scene",
+    "category": "Seasonal",
+    "summary": "A rounded antlered deer and curved high-sided sleigh with curled runners. The basket uses craft adhesive.",
+    "status": "published",
+    "params": {
+      "scene": "reindeer-sleigh",
+      "model_kind": "kit",
+      "width_mm": 140,
+      "thickness_mm": 2.4,
+      "slot_clearance_mm": 0.2,
+      "name": "",
+      "font": "block",
+      "font_license_ack": false,
+      "main_color": "#9b5e3c",
+      "detail_color": "#245744",
+      "snow_color": "#f4f0e6",
+      "accent_color": "#a72e3b",
+      "sign_color": "#fff4da"
+    },
+    "images": [
+      {
+        "src": "/assets/images/products/catalogue/winter-scene-kit-reindeer-sleigh-r1.webp?v=21a7878b51306308",
+        "alt": "Reindeer and sleigh scene, studio render",
+        "kind": "render"
+      },
+      {
+        "src": "/assets/images/products/catalogue/winter-scene-kit-reindeer-sleigh-r1-detail.webp?v=d41f75dc3aa2c0a8",
+        "alt": "Reindeer and sleigh scene, alternate studio view",
+        "kind": "render"
+      }
+    ]
+  },
+  {
+    "id": "christmas-tree-layered",
+    "revision": 1,
+    "generatorId": "christmas-tree",
+    "generatorVersion": 3,
+    "title": "Layered evergreen tree",
+    "category": "Seasonal",
+    "summary": "Stack separately printed scalloped boughs and a slot-in star.",
+    "status": "published",
+    "params": {
+      "style": "layered",
+      "height_mm": 120,
+      "diameter_mm": 70,
+      "tiers": 5,
+      "twist_degrees": 60,
+      "topper": "star",
+      "model_kind": "tree",
+      "joint_clearance_mm": 0.25,
+      "lighting": "none",
+      "light_diameter_mm": 38,
+      "light_height_mm": 20,
+      "body_color": "#245744",
+      "base_color": "#734b36",
+      "topper_color": "#e5b85c"
+    },
+    "images": [
+      {
+        "src": "/assets/images/products/catalogue/christmas-tree-layered-r1.webp?v=9137db5b4e890b8f",
+        "alt": "Layered evergreen tree, studio render",
+        "kind": "render"
+      },
+      {
+        "src": "/assets/images/products/catalogue/christmas-tree-layered-r1-detail.webp?v=00613ef017fb970e",
+        "alt": "Layered evergreen tree, alternate studio view",
+        "kind": "render"
+      }
+    ]
+  },
+  {
+    "id": "holiday-countdown-tree",
+    "revision": 1,
+    "generatorId": "holiday-countdown",
+    "generatorVersion": 2,
+    "title": "Christmas countdown tree",
+    "category": "Seasonal",
+    "summary": "A crowned tree display with all 24 tiles and a sliding star marker.",
+    "status": "published",
+    "params": {
+      "style": "tree",
+      "days": "24",
+      "marked_day": 24,
+      "width_mm": 160,
+      "tile_size_mm": 16,
+      "slot_clearance_mm": 0.25,
+      "title": "Days until Christmas",
+      "font": "poppins-bold",
+      "font_license_ack": false,
+      "model_kind": "complete",
+      "display_color": "#245744",
+      "tile_color": "#fff4da",
+      "writing_color": "#8b2942",
+      "marker_color": "#e5b85c"
+    },
+    "images": [
+      {
+        "src": "/assets/images/products/catalogue/holiday-countdown-tree-r1.webp?v=f3ed850ea682ef3c",
+        "alt": "Christmas countdown tree, studio render",
+        "kind": "render"
+      },
+      {
+        "src": "/assets/images/products/catalogue/holiday-countdown-tree-r1-detail.webp?v=e9654d77937acdc2",
+        "alt": "Christmas countdown tree, alternate studio view",
+        "kind": "render"
+      }
+    ]
+  },
+  {
+    "id": "holiday-flexi-reindeer",
+    "revision": 1,
+    "generatorId": "holiday-flexi",
+    "generatorVersion": 2,
+    "title": "Articulated reindeer friend",
+    "category": "Seasonal",
+    "summary": "Full rounded torso, expressive muzzle, broad ears and branching antlers.",
+    "status": "published",
+    "params": {
+      "character": "reindeer",
+      "length_mm": 100,
+      "body_segments": 3,
+      "clearance_mm": 0.35,
+      "attachment": "none",
+      "model_kind": "character",
+      "body_color": "#9b5e3c",
+      "face_color": "#25201e",
+      "accent_color": "#b22f40",
+      "trim_color": "#f6dfb1",
+      "nose_color": "#d94738"
+    },
+    "images": [
+      {
+        "src": "/assets/images/products/catalogue/holiday-flexi-reindeer-r1.webp?v=94857e438d99d103",
+        "alt": "Articulated reindeer friend, studio render",
+        "kind": "render"
+      },
+      {
+        "src": "/assets/images/products/catalogue/holiday-flexi-reindeer-r1-detail.webp?v=b35ebf0f1956012d",
+        "alt": "Articulated reindeer friend, alternate studio view",
+        "kind": "render"
+      }
+    ]
+  },
+  {
+    "id": "holiday-spinner-star",
+    "revision": 1,
+    "generatorId": "holiday-spinner",
+    "generatorVersion": 2,
+    "title": "Holiday star spinner",
+    "category": "Seasonal",
+    "summary": "A broad star frame with nested rings and a turning star.",
+    "status": "published",
+    "params": {
+      "silhouette": "star",
+      "center": "star",
+      "size_mm": 100,
+      "ring_count": 2,
+      "clearance_mm": 0.35,
+      "attachment": "loop",
+      "model_kind": "ornament",
+      "frame_color": "#8b2942",
+      "ring_color": "#fff4da",
+      "center_color": "#e5b85c"
+    },
+    "images": [
+      {
+        "src": "/assets/images/products/catalogue/holiday-spinner-star-r1.webp?v=09758b709301ab94",
+        "alt": "Holiday star spinner, studio render",
+        "kind": "render"
+      },
+      {
+        "src": "/assets/images/products/catalogue/holiday-spinner-star-r1-detail.webp?v=777749b1b58d9d32",
+        "alt": "Holiday star spinner, alternate studio view",
         "kind": "render"
       }
     ]

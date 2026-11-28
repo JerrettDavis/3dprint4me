@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "inputSha256": "00d4f517ecfd8c0a4d2b4319c9f1f5f0bd04a51d8728791d99c525c68a4ed281",
+  "inputSha256": "06531291739d6614e9ef3e51a3c4cecf7e4f28ac462d94789557f56b99bbb2a8",
   "renders": [
     {
       "id": "name-plate",
@@ -12,8 +12,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "22a37c0111265c9b5315a4d0903f93286fa6f48fe0cece6d8f45b4d9d8ca2c25",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "1f50c2ecbf429fa21114d87ac9e72239d0935b7975b8c334f7d42ba1d781c968"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "1fad0c2bfecbd8683ede13f2478b9fc90e5bd6aa176fb6bc167b508fefbca28f"
     },
     {
       "id": "wifi-tag",
@@ -26,9 +26,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "980bd01a1bd3fd263aaf511c2c938d6c81d1dd48e56287a7ed9d7abb0dd2bc26",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "907258093887f00ff89f35b7e6127c947d90e3399fd6196c55109c663f371dcd"
+      "meshSha256": "0d996844a65f57e33dab8c10727e2248b1444cf27c137a9f476d47f560567759",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "42fd0a9805eed14e5a2f7b15f14168958620cc3261bd99157c9507e638b0c8ae"
     },
     {
       "id": "rating-card",
@@ -44,8 +44,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "eb1a103928711ab7c1d103ad760030856c774d0aee67f90aad5952b9a82db41f",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "06593028671da03b2ebfcfc11471528d2dc80ccc96138802399fdf4e8512897c"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "17fd30070cac1d0d3291d217e34c8c80688f4b9590f96fb34af767354a309cc3"
     },
     {
       "id": "pumpkin",
@@ -56,9 +56,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "d0a08f688c7489698397cd0141057e23ecf90966be52c035dd5257e19a700bd1",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "f6b6fa81419c0cabf5be33a940fe3ed691e2db834f7263ecc3949af03ae19faa"
+      "meshSha256": "9636f28b6d45c082dfd7d937c6ff249c9eb42589666d7d49df1c34810065ddeb",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "dc10221c42909d7971b72673c07524995df49004127e03a0a836b4ae5aa6f9d0"
     },
     {
       "id": "infinity-fidget",
@@ -70,8 +70,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "04add00565a2212ccc0dbe6cc7373c39c1b4193b6ed5871ea1ac1fddb4c42897",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "b85a7b3da093124e78b4a5b4c9a2f49ba4a61fea3c38a20347f1103913df4791"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "75702c3a36c2e902bdee367f03d8620aeba4df70746c5cb32339a5a6efa87348"
     },
     {
       "id": "gridfinity-base",
@@ -83,8 +83,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "5c5545bf866d01baccc730ee80d1c877b81771bd7fe411d7071f9a4e6c9d6592",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "45634c9bd7c88d59e26b3adac35ff4468188c78ac5c4917f625a981900690c1b"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "6185e54e2fe077c745908ef4ab62bedb24815705d2d93fb563c252d6a12acb45"
     },
     {
       "id": "gridfinity-bin",
@@ -96,8 +96,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "9e09114e4068bd4a880902342f7f7aa405f250ced590904e8e4134584e01e6ea",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "c1f9ced5aeea3d5f5b1e2fc7c27f404a39cb24d9181b171a179b2d2f6c9e910d"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "47cfc1ca7467988b90bb7a0f4fe0551545a5105e8e95495fea3d42f7d0c80d3e"
     },
     {
       "id": "vase",
@@ -111,8 +111,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "ed4efddadce3865a07fdceff39bbdcce9a4c388512251a9fdcaf883586f98c66",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "04d3b39849297ea151d0bc956507f5d5537b74fe79a13661920440ee21456b2f"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "d9924b55021411cbb6f7a0db414ead6ab43d5bd51ad32d40377fd0838167f6d8"
     },
     {
       "id": "skull-keychain",
@@ -123,22 +123,22 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "a61041be3ca8aeacb8f93f92cb15c78e68fef000a848c43332a94f3e3cd59ad7",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "8816bb6f075e526d5f7ec433163286e45adc28fd80867873f394d96ec8b7e87f"
+      "meshSha256": "7390e4d692ae24616a57e3ba7b6b83aada027866afd5bcc19af47fbc0686df96",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "6ef145ec552409913c622e082f50161721c2d8f1e64452f190f77038683091b7"
     },
     {
       "id": "skeleton-figure",
       "recipe": {
         "id": "skeleton-figure",
         "params": {},
-        "elevation": 70,
+        "elevation": 65,
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "31977d1fb7babe6230d39bfb38f50df82d772c551e70d05b4491529a18773872",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "30d7bf1d7a2aeb9b207958dfe17e74ad4a0632dc728277618df2016df16c0743"
+      "meshSha256": "01098bb45dcb25e4b677867b26f5b3fe35459fcb48704fb210422dd4724e7aaf",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "22993702cfed7e7f9f694460dc18efb4c83842650434d82ce7de4469a2c0a07a"
     },
     {
       "id": "holiday-ornament",
@@ -150,8 +150,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "84de411b690dd7392c2067acb27b07fe814c33caa3047874b5ecc296e6ae1ab4",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "03c644c4a63a8ea9dad589f550aa855f7d7724666fc8b5fb26892ab8785291ef"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "0e07ac1623ac41f76674efe46ffe8f1a6f88a0dd3d5fd2e1d22fc816e98e8e45"
     },
     {
       "id": "holiday-ornament-sledding",
@@ -168,9 +168,9 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "340cbcdfe00c10cffdbbca1e9f06a38ebb3d314700b1b8d5ffe4f3680117ce10",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "a26f2104fc9c6b84c9897c99d1c4a82905d115720b8a6e9602a85922bb62c6f4"
+      "meshSha256": "de7521f38f2a312b3a48e87920cecd2b169efbb0ef7eed079feb51c27d0ccf60",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "be4d9194daa1265bccc4aa71391e920a2a33aa67fe8c8d0c956a5e36a6fae17e"
     },
     {
       "id": "holiday-ornament-reindeer",
@@ -188,8 +188,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "c2184c720159b95e52cdba80296b2500ef984627435d36ccddddefa7126e74b1",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "f5fa591713b61012a6e7744284e42e1de1f171e2b44cd2ee766c0cbc544929b5"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "4c02d6be0dee8713fd7994f42381e8303025954aacbef9e7ed359d756399fa54"
     },
     {
       "id": "holiday-ornament-winter-tree",
@@ -207,8 +207,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "e2aa8f361c0249daa1fdc9b8ae6832aeb9eecbcec226b044a46aae4cf73d5c38",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "4aa6069968ad368e5f757ed884518740ccd79dbbc6a53d89b5b4a4eceff5b114"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "9e2d6123eb37e1c1849ff67b4f0ea8a1461d2f3507658dcea14db326c15eb051"
     },
     {
       "id": "holiday-ornament-snowflake-lace",
@@ -225,9 +225,9 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "07089b451288939adccb139a782ed3db456ecbc996b9a2373da32b2736eb4407",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "dce79c0b0d6122a92f83c5a25cdfca4421e543c53230270a886dd3a8e2b2e8ce"
+      "meshSha256": "78defbd11fe8f200e09d868bf64ac43a4225ae34fb5a304bc80fca942a3e9c4b",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "f0f3b32b4cf0f89761acf225e58e3758ea2120e13e4f98eed2cb8b97139d4c6e"
     },
     {
       "id": "holiday-ornament-woodland-cutout",
@@ -244,9 +244,9 @@
         "azimuth": -90
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "910d9decbe142d042c0db758e05e796756eeef029bac4ed0d69ef58896e525ee",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "a8fb250645e9de174792413c96c26d797db26bf86a15d3ae40b422dc5b9551de"
+      "meshSha256": "1329d0e537a3e7c0509054607b07a069e4eb75cf240a9694ef545fab5e385fcd",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "95ac784470279cc5e3a320460d59501c4bffb1036f6bf9ebdae5f59c7939d460"
     },
     {
       "id": "holiday-ornament-round-photo",
@@ -264,8 +264,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "40eb04128df4e18c14ccdfc5b2029ff08dd2ee3f791a4113f449190391cff8f9",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "be24a21a8fd77806335c70ec20dbc5521c61e2f1daa0e110e4c684890f60af46"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "e09d769d72e1359fa8408817e2da4f4019fa1fcc11840b0431ef76b89eeaafce"
     },
     {
       "id": "holiday-ornament-square-photo",
@@ -283,8 +283,471 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "78f25dc18c0eacf76c5c5c16bf96b06ffeb3ba85438deb3b016a2f246beac704",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "4b5d457d00bffda7de13397d965636ee013514d2f9aae90163c8b0c48f03c0ae"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "a124544de803a74cd7fd3221f6b9f5357dfff8031dbdd712075d366448c139eb"
+    },
+    {
+      "id": "holiday-gift-box",
+      "recipe": {
+        "id": "holiday-gift-box",
+        "params": {},
+        "elevation": 40,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "e2c73849fc863e1cb68009757f6580bd56df3881a390b4ee89fec602ab186220",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "5ed86474273a5c010c862bf9389248ae0bc4aa22abefa2c934ba1b40815e8da4"
+    },
+    {
+      "id": "holiday-gift-box-evergreen",
+      "recipe": {
+        "id": "holiday-gift-box-evergreen",
+        "generator": "holiday-gift-box",
+        "params": {
+          "shape": "evergreen",
+          "body_color": "#245744"
+        },
+        "elevation": 40,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "28b6b227e52148697bb8dca5182f81092d0a12493acbdbbeae64147315b33fa8",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "ab1f694209313c0020dafd73017c25b2ff8ea333d4a5a91e1970b69cf4c967fa"
+    },
+    {
+      "id": "holiday-gift-box-stocking",
+      "recipe": {
+        "id": "holiday-gift-box-stocking",
+        "generator": "holiday-gift-box",
+        "params": {
+          "shape": "stocking",
+          "body_color": "#a52f36"
+        },
+        "elevation": 40,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "3a15f00dd12920a7cf8422df15e9acc9ecd1b71a17b2627847ec0340794be789",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "d112b76603b50eb7f94a676cd62fd49a09a98eeb0c1ac4c30ca6a7b58bf7d4f1"
+    },
+    {
+      "id": "holiday-gift-box-gift-card",
+      "recipe": {
+        "id": "holiday-gift-box-gift-card",
+        "generator": "holiday-gift-box",
+        "params": {
+          "insert": "gift-card"
+        },
+        "elevation": 60,
+        "azimuth": -65,
+        "pose": "open-box"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "2a775777fd7d937a1a6e7fdd514532b9a57b4c591c133757f22f8aa5ec2ca2c0",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "56231e03618fb53a678729b802b420a34fd825d0fd727cacc988899a60804e2f"
+    },
+    {
+      "id": "holiday-gift-box-fit-sample",
+      "recipe": {
+        "id": "holiday-gift-box-fit-sample",
+        "generator": "holiday-gift-box",
+        "params": {
+          "model_kind": "fit"
+        },
+        "elevation": 55,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "b6e024909c60e60cb337c06b542bbea9dab0155a0f96e18f53b41bbd8b22cd43",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "7d896330400a59bbc9d4b9397fdd38d793d38e62acab4b673f95dfd9712da893"
+    },
+    {
+      "id": "winter-scene-kit",
+      "recipe": {
+        "id": "winter-scene-kit",
+        "params": {},
+        "elevation": 35,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "d2ce4b442e5f92063eae1d7b6ea587ffcda438b61b531475bd82eda8a072129a",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "ee3dad9e7b2bdbef2f88ee0c01c15adf0db5dc7fe946a67567bf0001e220f07f"
+    },
+    {
+      "id": "winter-scene-kit-gingerbread-house",
+      "recipe": {
+        "id": "winter-scene-kit-gingerbread-house",
+        "generator": "winter-scene-kit",
+        "params": {
+          "scene": "gingerbread-house"
+        },
+        "elevation": 35,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "4950f2c66b48b0ebc52391738543fd4ba28c392072bd1442310ba3471bf87c37",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "748b086ae42c9329be4b3387f45ccdab028b072d03029ef87c065764739bb2a8"
+    },
+    {
+      "id": "winter-scene-kit-winter-village",
+      "recipe": {
+        "id": "winter-scene-kit-winter-village",
+        "generator": "winter-scene-kit",
+        "params": {
+          "scene": "winter-village"
+        },
+        "elevation": 35,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "af053aa793b192212a83aaa2351a8b0e3a88cdb62b18cdebe745f919011feef6",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "db231f6f98dc2ef61bb1250f3a6deed702f157d792adaa7c96c8209fe76aa820"
+    },
+    {
+      "id": "winter-scene-kit-fit-sample",
+      "recipe": {
+        "id": "winter-scene-kit-fit-sample",
+        "generator": "winter-scene-kit",
+        "params": {
+          "model_kind": "fit"
+        },
+        "elevation": 45,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "2ccd78b43f945272c8e4b91a5fa35154f42b785c0447c9e804222bedd6ab7ca4",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "ba3eedb9f007d8f96b93a68409bd1e730d9b0981e6a0afe6d5e6db2fd093bb29"
+    },
+    {
+      "id": "christmas-tree",
+      "recipe": {
+        "id": "christmas-tree",
+        "params": {},
+        "elevation": 22,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "9f57d0022303d49ca8d3b749877a89cf925c16beb6e64975656ba17bae58d3c2",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "7ce4b788cfcf19fd249f219a2222d9a2b91657427e33099a60b3f1088595f480"
+    },
+    {
+      "id": "christmas-tree-spiral",
+      "recipe": {
+        "id": "christmas-tree-spiral",
+        "generator": "christmas-tree",
+        "params": {
+          "style": "spiral"
+        },
+        "elevation": 22,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "3fbfc0e18b531c3d28f50ff6085fcf93cc4eea2270c82e1624a26137f7421247",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "5861b4cff502c9e593a71ab022a8f9fae5f39179b12da8a32ba96c54b9d0f3fe"
+    },
+    {
+      "id": "christmas-tree-ribbed",
+      "recipe": {
+        "id": "christmas-tree-ribbed",
+        "generator": "christmas-tree",
+        "params": {
+          "style": "ribbed"
+        },
+        "elevation": 22,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "c32091b80ab31b3630fcf7ab85628ca8e0ad9aa2d87a214b52cf03be4f617039",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "75376c2e3159a4d6497152a9e6582476b5a12b6c604e2d4b84f30a12846b067b"
+    },
+    {
+      "id": "christmas-tree-led-tree",
+      "recipe": {
+        "id": "christmas-tree-led-tree",
+        "generator": "christmas-tree",
+        "params": {
+          "style": "ribbed",
+          "lighting": "led"
+        },
+        "elevation": 22,
+        "azimuth": -65,
+        "inspection": "underside-inset"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "0a9ee5b198d28c99cea7e5e3db39867d0698c4dd8d5ddcc94281dd6fdc6d3b8a",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "d94c25d0fed880af17d894336a28405e9a85ee873f491a40539b63aebf54f569"
+    },
+    {
+      "id": "holiday-countdown",
+      "recipe": {
+        "id": "holiday-countdown",
+        "params": {},
+        "elevation": 22,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "25315ecc440a63fb464b691755f33ea5f5f88a785f9a2010cf78d393aac20438",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "3b8323fb3385637b7684199871316e30ae0ef618a660ec5abbf5d7c3180754ae"
+    },
+    {
+      "id": "holiday-countdown-mantel",
+      "recipe": {
+        "id": "holiday-countdown-mantel",
+        "generator": "holiday-countdown",
+        "params": {
+          "style": "mantel"
+        },
+        "elevation": 22,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "61c994e4c69a57fb20aabbef06a66175127a72faa4467b841f0ebb7009935beb",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "d11f06dc0899d8f7c43208e7c3c3c65856ff1170bbc29eb051756dc481a77b1a"
+    },
+    {
+      "id": "holiday-countdown-twelve-days",
+      "recipe": {
+        "id": "holiday-countdown-twelve-days",
+        "generator": "holiday-countdown",
+        "params": {
+          "days": "12",
+          "marked_day": 12
+        },
+        "elevation": 22,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "884c04f98bdd59836629652de38d53b4cb63ad7c8d01babb3e032c0bf779b0a3",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "db9aeee3733d9b0d101ebbfa9cb9d2052bdfd782d3888a6a5c90f01b009283ef"
+    },
+    {
+      "id": "holiday-countdown-twenty-five-days",
+      "recipe": {
+        "id": "holiday-countdown-twenty-five-days",
+        "generator": "holiday-countdown",
+        "params": {
+          "days": "25",
+          "marked_day": 25,
+          "width_mm": 190
+        },
+        "elevation": 22,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "03dde3de4a1614d3ed44dc9e4bd30021bc83454cb8c07cbfc3264cf9a22884f8",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "7d4e04f7d9498bbbcc1d7a651dd6578874bc14bb1e964143752028a2ff86e937"
+    },
+    {
+      "id": "holiday-countdown-fit-sample",
+      "recipe": {
+        "id": "holiday-countdown-fit-sample",
+        "generator": "holiday-countdown",
+        "params": {
+          "model_kind": "fit"
+        },
+        "elevation": 55,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "f344bb1d0dde2398d7cc9451e380037b8d908568be623dde8fde40da380512b1",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "8820982f516546862c744dd74c06677068f7300737dd1b0ce39c7ddeee767a96"
+    },
+    {
+      "id": "holiday-flexi",
+      "recipe": {
+        "id": "holiday-flexi",
+        "params": {},
+        "elevation": 70,
+        "azimuth": 180
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "cc2ea7f7b1acb09994551db9ec9942373769a53725cd60bef6215d72dd1509d5",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "fae51b96c9899ed4b5aa01f9c2cf02e0d5e01f55003393f6f64cd3d26cacef5e"
+    },
+    {
+      "id": "holiday-flexi-snowman",
+      "recipe": {
+        "id": "holiday-flexi-snowman",
+        "generator": "holiday-flexi",
+        "params": {
+          "character": "snowman",
+          "body_color": "#fff4da",
+          "nose_color": "#e27c27"
+        },
+        "elevation": 70,
+        "azimuth": 180
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "74ba8bfe9f8eee93c170b6522b70bf9f66e509198f3e4cc40d2bf39e27cffd3f",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "a26c0353f3177faabfb9b698efa9e5d953548406468c465e91ee9131929c6227"
+    },
+    {
+      "id": "holiday-flexi-gingerbread",
+      "recipe": {
+        "id": "holiday-flexi-gingerbread",
+        "generator": "holiday-flexi",
+        "params": {
+          "character": "gingerbread",
+          "body_color": "#9b5e3c",
+          "accent_color": "#b22f40",
+          "trim_color": "#fff4da"
+        },
+        "elevation": 70,
+        "azimuth": 180
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "cb753eb63196226463c2e5cd72f53e72f3c2d66bfe880d07285a719257ac5f0c",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "bbf7af0bcf68e7b411fe2b3c403f68272af991b082735eec445d9f041d12c22b"
+    },
+    {
+      "id": "holiday-flexi-fit-sample",
+      "recipe": {
+        "id": "holiday-flexi-fit-sample",
+        "generator": "holiday-flexi",
+        "params": {
+          "model_kind": "fit"
+        },
+        "elevation": 55,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "3582e0d7c92d576367bf315b574231221cc8602e5ff17ccfe348aff990591039",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "2002bc36c70c4e2d00a98e5d8f8fbbaa3b5b20ca87a1371ee586c9eb5d324e77"
+    },
+    {
+      "id": "holiday-spinner",
+      "recipe": {
+        "id": "holiday-spinner",
+        "params": {},
+        "elevation": 65,
+        "azimuth": -90
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "d1d2bde2fb406c722b859589d7ea04b6dceeceb557c4c5e45587273476bbd4d1",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "0c03a8bcb201bddb8711c1aa393fab58c6671810be1da83febb82f950aef1716"
+    },
+    {
+      "id": "holiday-spinner-evergreen",
+      "recipe": {
+        "id": "holiday-spinner-evergreen",
+        "generator": "holiday-spinner",
+        "params": {
+          "silhouette": "evergreen",
+          "frame_color": "#245744"
+        },
+        "elevation": 65,
+        "azimuth": -90
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "7d734d591c921b9fbcf0ed780fd941c80ca7c952a42ff9767a91c736fa4cf706",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "d8016d7a766e1d1975bb2dd3fcaa335e4d610c2f32b242cb495c11fde49581a3"
+    },
+    {
+      "id": "holiday-spinner-bauble",
+      "recipe": {
+        "id": "holiday-spinner-bauble",
+        "generator": "holiday-spinner",
+        "params": {
+          "silhouette": "bauble"
+        },
+        "elevation": 65,
+        "azimuth": -90
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "378c5b5017c3ed1050242ec0a84e1064dd9da062b9907462cbc12c9222d15339",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "cedcd173f3a32f41451c21ee4b23b4b20ddc951fe565262ba7a42c1731da7654"
+    },
+    {
+      "id": "holiday-spinner-snowflake",
+      "recipe": {
+        "id": "holiday-spinner-snowflake",
+        "generator": "holiday-spinner",
+        "params": {
+          "silhouette": "bauble",
+          "center": "snowflake"
+        },
+        "elevation": 65,
+        "azimuth": -90
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "be189336e0e922b5af3d4537648c0cb2cbcc58f3dd9b70196601f82dd96b39eb",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "79fdba65138c69c5579e809c13c8aa70e0ef8e5681b0a33818e51141b8061298"
+    },
+    {
+      "id": "holiday-spinner-gift",
+      "recipe": {
+        "id": "holiday-spinner-gift",
+        "generator": "holiday-spinner",
+        "params": {
+          "center": "gift"
+        },
+        "elevation": 65,
+        "azimuth": -90
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "ea5a2420647e95e11b5dbe837a7d734b2987da8eb3fa8d70d3ca837b867030e9",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "df551625d8d39ac33ffa3f7e018553aaee0231aaafa925d3ee4a39ef55379a44"
+    },
+    {
+      "id": "holiday-spinner-three-rings",
+      "recipe": {
+        "id": "holiday-spinner-three-rings",
+        "generator": "holiday-spinner",
+        "params": {
+          "size_mm": 110,
+          "ring_count": 3,
+          "silhouette": "bauble"
+        },
+        "elevation": 65,
+        "azimuth": -90
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "26cee0c82143cac930d25cbbfb34fbec6da44254c049489a8fb40a6f5f64d17d",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "b8f297e4987520ba632c43948b0009c6fc9bab40fda7f7d743abdd1afbfa1379"
+    },
+    {
+      "id": "holiday-spinner-fit-sample",
+      "recipe": {
+        "id": "holiday-spinner-fit-sample",
+        "generator": "holiday-spinner",
+        "params": {
+          "model_kind": "fit"
+        },
+        "elevation": 55,
+        "azimuth": -65
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "ffc7c7e7c56d2098441100f4d473fca5c44e7b95eb61628c5aa63bc5d62e1912",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "548ab4613a37c26dad8937e7e46d168f95b25c53fa65a69846f29448be75b3d9"
     },
     {
       "id": "catalogue-vase-dune-r1",
@@ -338,8 +801,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "c44c0e21486f6e5ec462e17e704c237ad1d80a54896c41fbfbf4da2ca019cb4e",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "1e9426ffd8d594637f0b1e4aa505f5a2ef8cc02e9946b214fbcd9bfdd0c3665a"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "15ed6015aef28a1accb6756210d5faa3ae6f377dbc3e96d8e67b6876f92fbd09"
     },
     {
       "id": "catalogue-vase-dune-r1-detail",
@@ -393,8 +856,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "53171d9c21b6f1897a4e8bd9dd61c7dcdef7a2543a3bf9ceb4efff651d5d793a",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "779a11ff3d8f4a474f2f42a1589a7a903318a00c251975b3f3c052e850b13197"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "aa951ad858f71f89832ff23728c7fed84c44102f3feaa857e78a62800b9bfea4"
     },
     {
       "id": "catalogue-vase-blossom-r1",
@@ -440,8 +903,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "505ae34bf4c313b252603f563c2104a20d691da35676245ae7927dca433a46fc",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "fcbab8cfcef57939bbdf0571710d4a96b4556a820d908142db9017613c5e1fdf"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "7bfd6ad031360255e3cc36106bdcaeca427c3b73a0b240b11c3e3c48433121ca"
     },
     {
       "id": "catalogue-vase-blossom-r1-detail",
@@ -487,8 +950,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "68cedae868256e8b9fedbf79ebb48cdb46cbeaf91a64a5bc23801bbec9b132e6",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "6e75f09d600026cb5bb3c93b4739cb6b69a66f55b2a8db1e8d1b4ffbba4a4387"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "5befbdfba79ae27e5e46c1a4a2589f0b086c6386be52710bae7fb5e8befb3b48"
     },
     {
       "id": "catalogue-vase-faceted-planter-r1",
@@ -534,8 +997,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "b504490c38ecd7d64003800619a9c6600e805a10a662210a52587a562f811a88",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "e3ed85d4af3b6688e49bf51cf669d86ad7bb77272604b3b383c3ef42df433519"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "30ef9fb81b6e792a8e49429fb2385c1d5b273f8b282a65766ff5646b57d69af2"
     },
     {
       "id": "catalogue-vase-faceted-planter-r1-detail",
@@ -581,8 +1044,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "a6c2e878d97501a709ae75dfdc1c3f0a3820e1856f5b7fd3e15bf8ac1b72a0bb",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "e02f7b4aa3334594d95326d5361366bd13060d54b761cc4815e1791b3f764a66"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "4be83f4a1e4864dd679008602d11e21fe0bdf958961f5d2e0db200f03533f8b6"
     },
     {
       "id": "catalogue-infinity-fidget-classic-r1",
@@ -635,8 +1098,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "77e5be86831a43dff8136a854fd5a9c2aae67a3e3eb4320abc72ca7ba9ece4de",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "8f2ae06adff9fcf6cb141a74c39cf99cb7b2b70d2d48bf319629a7f31a605601"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "9e405a63bdf8e34042f19f423be9b9818ce423e02e2bcc2377ce78f5db8ce1c0"
     },
     {
       "id": "catalogue-infinity-fidget-classic-r1-detail",
@@ -689,8 +1152,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "d1ce0a4cf311bce3f189ea52efb903ced16aa433750aaca081a72fcd18d4af7a",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "b13ea5b98dde17c682263777e7ae49022755b26b727c86a044ed9244730bd1ac"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "ab457f5ee74f3cd5f2d5ccdbd318e40ba126cbaacb3957bc63e74741929a0803"
     },
     {
       "id": "catalogue-infinity-fidget-knurled-r1",
@@ -743,8 +1206,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "ec9efb522f32089c1042404b38e351fd7c4f14b9a7d492a09b593fd7c7b331bc",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "6a360380e8a176f056701fdbe43ce351a5d565e914363c9f79a51504f105cdd4"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "c76051ab5df181926021a5edce7fa98ec8803ae274a06f5fa849b2663ef12780"
     },
     {
       "id": "catalogue-infinity-fidget-knurled-r1-detail",
@@ -797,8 +1260,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "a95904fa0ed50b03cf8b51036329d4d3da5656608fcd8981290e796edc129b5d",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "9919f302082346b9b084b1779c5e0cc6b0ebf01af93048be7396283d568040e4"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "fbd21060d1edc72cfa5b9b8e0da162ec0f90218503cc1345eac123bbf14e3311"
     },
     {
       "id": "catalogue-infinity-fidget-spheres-r1",
@@ -851,8 +1314,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "b0cb9cc36454f36430e7560453a5d2fe61cbe39d79b39512910c18126eed7d8a",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "518b7e9b3362f381dac6692c4c7a77a6adb35994d4d98d059a4e14bcd6e2bed7"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "768e47298899ff7e4fabeab75925e1cb707dcf641e599bb201bb76bbabe5dc99"
     },
     {
       "id": "catalogue-infinity-fidget-spheres-r1-detail",
@@ -905,8 +1368,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "4e2a235e1bb5ec826e60e8c2e46501f6620c7535e41590f88223f476cd721069",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "1450fa8dc3a6622050718a492240a17ced6814112151d709ddb58b09f304d5ad"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "bdc7e30143a29989426a44817cb07a4be644a6b93db9182a9b542c15a69aee70"
     },
     {
       "id": "catalogue-route-shield-route-66-r1",
@@ -914,15 +1377,16 @@
         "id": "catalogue-route-shield-route-66-r1",
         "generator": "route-shield",
         "params": {
+          "shape": "us-route",
           "top_text": "ROUTE",
           "lower_heading": "",
           "lower_text": "66",
-          "font": "block",
+          "font": "overpass-black",
           "font_license_ack": false,
           "top_font": "inherit",
           "lower_font": "inherit",
           "width_mm": 80,
-          "height_mm": 88,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -939,20 +1403,20 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#ef233c",
-          "lower_color": "#2797e8",
-          "text_color": "#ffffff",
+          "upper_color": "#ffffff",
+          "lower_color": "#ffffff",
+          "text_color": "#171717",
           "back_color": "#171717"
         },
         "elevation": 55,
         "azimuth": -65,
         "output": "catalogue/route-shield-route-66-r1.webp",
-        "configurationSha256": "27d7aa872e6eb97618d185027691451e144c1e1029e932ede6ef055962e94bb3"
+        "configurationSha256": "ab9b3d7221c748f0c54d2f1204a1487b36ef63fee1dd604caed849f4c2fd108c"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "c76ff83d4abf8c087d619f5ab19e19ac3a90b2b1a6e7e1779a7d8302cd4dd9cc",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "6025ef02f86866c81bf8aade5d77b2642ec8d352594be997e18540028085a5d7"
+      "meshSha256": "33fc5220ff8c431380df2825cf040357b5fadc7435e87b49df74906e63388ade",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "d81b7c0611adf832534113c7420cf11c35b955b288e874f927d1ccacfe5faafc"
     },
     {
       "id": "catalogue-route-shield-route-66-r1-detail",
@@ -960,15 +1424,16 @@
         "id": "catalogue-route-shield-route-66-r1-detail",
         "generator": "route-shield",
         "params": {
+          "shape": "us-route",
           "top_text": "ROUTE",
           "lower_heading": "",
           "lower_text": "66",
-          "font": "block",
+          "font": "overpass-black",
           "font_license_ack": false,
           "top_font": "inherit",
           "lower_font": "inherit",
           "width_mm": 80,
-          "height_mm": 88,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -985,20 +1450,21 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#ef233c",
-          "lower_color": "#2797e8",
-          "text_color": "#ffffff",
+          "upper_color": "#ffffff",
+          "lower_color": "#ffffff",
+          "text_color": "#171717",
           "back_color": "#171717"
         },
         "elevation": 80,
         "azimuth": -90,
+        "pose": "back",
         "output": "catalogue/route-shield-route-66-r1-detail.webp",
-        "configurationSha256": "27d7aa872e6eb97618d185027691451e144c1e1029e932ede6ef055962e94bb3"
+        "configurationSha256": "ab9b3d7221c748f0c54d2f1204a1487b36ef63fee1dd604caed849f4c2fd108c"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "95399101269f4fd8b19eba6216e32973c498e45237519f3b7bb08164b66d7296",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "c5c3fe19eb8bb84ed7cd404ee7eaea79f88d335b7272ddb0239024319c09580b"
+      "meshSha256": "7cf6c28c2ae40caa18876483a7e3ecb738531bda22af8487a39c74f98e1c3141",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "896c9331d2a8da8508a83e6951b50c356357381a8ec365782257286ea07469cf"
     },
     {
       "id": "catalogue-route-shield-i-95-r1",
@@ -1006,15 +1472,16 @@
         "id": "catalogue-route-shield-i-95-r1",
         "generator": "route-shield",
         "params": {
+          "shape": "interstate",
           "top_text": "INTERSTATE",
           "lower_heading": "",
           "lower_text": "95",
-          "font": "block",
+          "font": "overpass-black",
           "font_license_ack": false,
           "top_font": "inherit",
           "lower_font": "inherit",
           "width_mm": 80,
-          "height_mm": 88,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1031,20 +1498,20 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#ef233c",
-          "lower_color": "#2797e8",
+          "upper_color": "#d9261c",
+          "lower_color": "#003f87",
           "text_color": "#ffffff",
           "back_color": "#171717"
         },
         "elevation": 55,
         "azimuth": -65,
         "output": "catalogue/route-shield-i-95-r1.webp",
-        "configurationSha256": "1c6d7ffba74aa5031528f2860537f6442d6531aa1e0d1e56ef4207556c9cbe62"
+        "configurationSha256": "e6a50d490c636a8f604a61a5dd2503896ad0471c9f5825d12c2967925ec9abe6"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "62d0ffaae8460b23a8dc9278a562251f3f7536d3a414ee72a45a2ad991f11266",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "eab9986269cd5376eeffe60b5754b99efca4f3183fe0ce7daab4cc6933ca8d6b"
+      "meshSha256": "9d99f0270585400b83d6d0b929afaeb9ace50a6cf8d13c08b37f49dca264c872",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "6fe755b1a77fa0b651bf44b8a9390c290369172d6586a53bf6967cf3e6ab0bae"
     },
     {
       "id": "catalogue-route-shield-i-95-r1-detail",
@@ -1052,15 +1519,16 @@
         "id": "catalogue-route-shield-i-95-r1-detail",
         "generator": "route-shield",
         "params": {
+          "shape": "interstate",
           "top_text": "INTERSTATE",
           "lower_heading": "",
           "lower_text": "95",
-          "font": "block",
+          "font": "overpass-black",
           "font_license_ack": false,
           "top_font": "inherit",
           "lower_font": "inherit",
           "width_mm": 80,
-          "height_mm": 88,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1077,20 +1545,21 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#ef233c",
-          "lower_color": "#2797e8",
+          "upper_color": "#d9261c",
+          "lower_color": "#003f87",
           "text_color": "#ffffff",
           "back_color": "#171717"
         },
         "elevation": 80,
         "azimuth": -90,
+        "pose": "back",
         "output": "catalogue/route-shield-i-95-r1-detail.webp",
-        "configurationSha256": "1c6d7ffba74aa5031528f2860537f6442d6531aa1e0d1e56ef4207556c9cbe62"
+        "configurationSha256": "e6a50d490c636a8f604a61a5dd2503896ad0471c9f5825d12c2967925ec9abe6"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "84b1ae8d23147eca5b0d25cdcbf171357cb779343d45531e28f96f1d34eca150",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "44af3f65b2bcbbcc36a64facef012ea02c4e852d60d9e6448394d6042dac4e8e"
+      "meshSha256": "640d3d80c3cb308ff4dd8bd35d121d84e521ff9405243a6ed1ea355dd22c986b",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "67368ad272d7a6ae05d4c814ce5ed374c6043e3a249f346a74387462015480d4"
     },
     {
       "id": "catalogue-route-shield-us-101-r1",
@@ -1098,15 +1567,16 @@
         "id": "catalogue-route-shield-us-101-r1",
         "generator": "route-shield",
         "params": {
-          "top_text": "US",
+          "shape": "us-route",
+          "top_text": "",
           "lower_heading": "",
           "lower_text": "101",
-          "font": "block",
+          "font": "overpass-black",
           "font_license_ack": false,
           "top_font": "inherit",
           "lower_font": "inherit",
-          "width_mm": 80,
-          "height_mm": 88,
+          "width_mm": 100,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1123,20 +1593,20 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#171717",
-          "lower_color": "#171717",
-          "text_color": "#ffffff",
+          "upper_color": "#ffffff",
+          "lower_color": "#ffffff",
+          "text_color": "#171717",
           "back_color": "#171717"
         },
         "elevation": 55,
         "azimuth": -65,
         "output": "catalogue/route-shield-us-101-r1.webp",
-        "configurationSha256": "03b19436f419fff4008f51bdaf2a25122f186db97a9134c4aee51f40736ce1c6"
+        "configurationSha256": "fd91d6384d1537322aab06376783d4001bc19e4b42c77bdc7fdf4af55f107c5c"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "f87c2245258755d8383eb24eab67aa79d8c14ae632c3636da88785372c64c16a",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "8f88d6970f63aae73f35d7f19bdaaa158eabe29191d3463229125f8433a7d6ac"
+      "meshSha256": "1d93371af80a84a277c60326dc0ab7b5868880935a84f9d8bbb9dde81a641543",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "4d3884a79db48590edb88b46a4bd566f5800447b7a84188b1926c8de07b06fb4"
     },
     {
       "id": "catalogue-route-shield-us-101-r1-detail",
@@ -1144,15 +1614,16 @@
         "id": "catalogue-route-shield-us-101-r1-detail",
         "generator": "route-shield",
         "params": {
-          "top_text": "US",
+          "shape": "us-route",
+          "top_text": "",
           "lower_heading": "",
           "lower_text": "101",
-          "font": "block",
+          "font": "overpass-black",
           "font_license_ack": false,
           "top_font": "inherit",
           "lower_font": "inherit",
-          "width_mm": 80,
-          "height_mm": 88,
+          "width_mm": 100,
+          "height_mm": 80,
           "base_thickness_mm": 4,
           "field_height_mm": 0.6,
           "text_height_mm": 1.2,
@@ -1169,20 +1640,21 @@
           "qr_data": "https://3dprint4.me/",
           "qr_scale_pct": 100,
           "base_color": "#ffffff",
-          "upper_color": "#171717",
-          "lower_color": "#171717",
-          "text_color": "#ffffff",
+          "upper_color": "#ffffff",
+          "lower_color": "#ffffff",
+          "text_color": "#171717",
           "back_color": "#171717"
         },
         "elevation": 80,
         "azimuth": -90,
+        "pose": "back",
         "output": "catalogue/route-shield-us-101-r1-detail.webp",
-        "configurationSha256": "03b19436f419fff4008f51bdaf2a25122f186db97a9134c4aee51f40736ce1c6"
+        "configurationSha256": "fd91d6384d1537322aab06376783d4001bc19e4b42c77bdc7fdf4af55f107c5c"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "d60bb92d9ab83c73f022eabef018f8a093f52ce910274ef1c1fc4f95900eca7e",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "ec5289caccf74cbf397671f55ec499c420b73738bc4d1bc89ae3b15a06240211"
+      "meshSha256": "a36ef2be1c9d911892b64c431b8b01080a7b247f2d3fa30efb6afe50a8e14b5c",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "66daa4598c3eaef3fd9d19886bfca528bcdaa90c1dc3eb5b8d353a80e7069a67"
     },
     {
       "id": "catalogue-wifi-tag-placard-r1",
@@ -1227,9 +1699,9 @@
         "configurationSha256": "f0ede4d7668dd49dea4a5f391958d447483ed0c9269508efe776f1ab1d77c6c3"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "0470f9331f3a4eef2bf9838d380fbc041ca1346aac42e524330bf32005566ebb",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "f30783f368f7eb405421562a704798728d06c6cb90a65dae2589224f5bcee3c4"
+      "meshSha256": "4534aa06d2ecc9ceb04b3f8f6373f61ed7b2f590cbf807c90db37bd38fef9c17",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "fc6778d1919753ce4fcf308794e987e8faa7061a70e452e933aa90b7d433fc6d"
     },
     {
       "id": "catalogue-wifi-tag-placard-r1-detail",
@@ -1274,9 +1746,9 @@
         "configurationSha256": "f0ede4d7668dd49dea4a5f391958d447483ed0c9269508efe776f1ab1d77c6c3"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "d58b4649fe97c46eb077b944f93f75f96071065951be42b15666e1bad1598b75",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "77ad88ce3976a371f3375f27ea0039cd75567a08f858f54e9e9a12807ce87ced"
+      "meshSha256": "2fafc813e2c69040e48e71b8eb5fee5ef6882372e63bac9173cbdbb6a15dcb1a",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "45c0ce09cf89b297b5b5c8b07c46865f1eb3bcc969cb913806e8c1ad4f06c947"
     },
     {
       "id": "catalogue-wifi-tag-keychain-r1",
@@ -1321,9 +1793,9 @@
         "configurationSha256": "dcf82857feb92c045cc57b47583f46a1ffac6ddbf8e2ebe1a2098340c4d00385"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "f150aed406917de46ecff8e07e5fbe760c395d601afc627bcd7770a9e27ecc7d",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "f53253fdce2fdba1d7211e5315304b62d2ea64943deeb743bf093225eeb2c8e8"
+      "meshSha256": "8e0b0fb8488e915fbb2fd333a5fbd3e0dff967349c00ea6bedd0112348fa02e7",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "fb52f3e29f5450a4d3f6ef583eae142b5d47117254b786d0fec992fc31148bb4"
     },
     {
       "id": "catalogue-wifi-tag-keychain-r1-detail",
@@ -1368,9 +1840,9 @@
         "configurationSha256": "dcf82857feb92c045cc57b47583f46a1ffac6ddbf8e2ebe1a2098340c4d00385"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "65e9b0c2fef65246469c4d1d5cad97c2b09b42d2b9554bcc5700b7c213513106",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "f9a18dc52734710f4c5f092a166c2c596ffd23fdcadaf46379e98d055ce2664f"
+      "meshSha256": "e19aa190cf72662c075b1b1bca3eceea53f9a2818ea270de6bc5338585f35d38",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "59dcf323e3c5b847821ab0a2cee00e65e0a73f3a0267e36a37a2935e7ca10c15"
     },
     {
       "id": "catalogue-wifi-tag-card-r1",
@@ -1415,9 +1887,9 @@
         "configurationSha256": "3a65aa7cfda5df885e226b8210f9b918a752d52996faf123f71661aef2380afb"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "50a39e3f7decfc7099b3754965826adf86a6c6f8d9a632c8f340ba02d2d1db7e",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "c312f1e385b82fc4e525aea27b841c63c8b85c7f77b0faad9cdacbe7677028ef"
+      "meshSha256": "a5c438fc5e076e875e629b89ecf062dcc0bcfc4e96446ce827c7b0718b2a1332",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "0a2da80b5afddc01aedd446d0296cb997f1136a7bcb09ab83132d70e9458c6eb"
     },
     {
       "id": "catalogue-wifi-tag-card-r1-detail",
@@ -1462,9 +1934,9 @@
         "configurationSha256": "3a65aa7cfda5df885e226b8210f9b918a752d52996faf123f71661aef2380afb"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "36fc7aa3ad3aa17772e55607cf5e832ea18cb587cc342a873b018457763b5ea8",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "60c49fcacc41a108a383e588b597d0a5eb640eb5836d3da063134db59defe667"
+      "meshSha256": "5abd1346ad749c9bff4b5195c7c405d6c8fdda193167af213ce0b70cdff7492c",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "671932f213a0f95ad862823238a28cf45ef5c8835431473f4acaa04b7a618c4f"
     },
     {
       "id": "catalogue-rating-card-toilet-r1",
@@ -1508,8 +1980,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "310ac3e39a640223b16800673b0075596315b56a151720c7bfece3cbd43d5495",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "7f28d5cb8c7b39214271f878ce85d37c8d28381c352d913be268872bdc01d501"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "651ad72439cd1f9a29bede698764b753d6dc888f4acbf2dae45758555573c31c"
     },
     {
       "id": "catalogue-rating-card-toilet-r1-detail",
@@ -1553,8 +2025,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "4d1d2a18ef9767af465305ffb98176d85840beb5199deaaaefc9d3e15bb0726e",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "0afb1d894626bd88a2befd5e7811b97c401c25433f76fcddb52f53d51b94c261"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "6ef87556a06d3699424b6b8a9b299b731d55e8d4839e0d746b4e84357c999334"
     },
     {
       "id": "catalogue-rating-card-mug-r1",
@@ -1598,8 +2070,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "61075311db763c790eddd7e8ccd3ebc2195711a14c7cb91492f739a81355cd3f",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "318d0641b36be8d87aa56621e98b5e76794a7fb4df40a62454b3ab4bf831fba8"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "f7bb0adf86a9b6ddf80ef098de4a285840912c0be12495a8563f26c5c854f3ec"
     },
     {
       "id": "catalogue-rating-card-mug-r1-detail",
@@ -1643,8 +2115,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "de02682ea4d0790b02c7a1f390978379f2c3b448863d6b2816e46ded343df776",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "8a25df26b17c9e8ce92f07e2b83b6f38f6731b4db587a4f876032b943bdc5097"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "2d8b1438c772bc933b506b87235067e6a7fe82b0425815795fd2c6628cfcc4ad"
     },
     {
       "id": "catalogue-rating-card-five-star-r1",
@@ -1688,8 +2160,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "65e13e46b61e2f1c2d0693caacf55c8d877a5d13b7ec0f6ff01ad00418563ba3",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "9a2389e2c8e045ea094f06fe6d8d18a2b1c559ae66733ef884f275fd5f2192bf"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "c4a9113eed3738917754e47625dd2e68746c2b21d57561074c7c46d2ab6e35e0"
     },
     {
       "id": "catalogue-rating-card-five-star-r1-detail",
@@ -1733,8 +2205,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "7b3ba88637090627aa1956c4e23424180aa23495b22955ac8880cd91b0585886",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "a9238e6d6fd837731dcb5b1ed9f3c43a8aa0d200382cb4f380c1eda56ac24544"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "cb5d6c4f809a76c69d5a83f450a0f11bb92c7ae493d7f95c921a67e5c247953d"
     },
     {
       "id": "catalogue-name-plate-classic-r1",
@@ -1769,8 +2241,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "147212f362df66ca5133e3a3225c689665808aa9a76265d4bdcc653571a26461",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "5ab7642bcd4e02b81e0ade37f8cf43bf4dfc62f1c35d15f0039e090c591865d6"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "51cc591b06ced1b098c4fd592b7e64ad04c0dd65c7bf093db3c90991117f9a25"
     },
     {
       "id": "catalogue-name-plate-classic-r1-detail",
@@ -1805,8 +2277,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "b445805a2886d85fd1bc31a5484a89005a8e8694c8b22dd981e07a0e0e8c9c71",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "1f8e8eb287a86cd1d79a959e00973a3dd3f0d045700b35be5ad0dfe83eb0ec4a"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "1c28c0977297fa98e317b60c08ee2413bcb8c3d5424809063e8214f02d4e65e5"
     },
     {
       "id": "catalogue-name-plate-keychain-r1",
@@ -1841,8 +2313,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "d4972a95306f719bf011d7c58fca715314fbe836f25c65e4e25969246f0164fb",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "fe90b49315a04cc1eca185266aa1d3f6c7ce8fc11150d9290041904216af8fe9"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "18d6ded95e8c54b9d8d701e234a5fd68be75c672cabc2f4b4c620f54458bba24"
     },
     {
       "id": "catalogue-name-plate-keychain-r1-detail",
@@ -1877,8 +2349,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "057714276840923d88c6cf3c9bfd469d4ef7e5bb874c52b94474e8179e1730d6",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "6e225e01cc6caa4a49b68d675c8f27d653b892586b8bb0a79214a75a72b83c01"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "13f16c78f43be9a1b64e0667d778a5f3842c43ca57abcf3836c853a1c1158692"
     },
     {
       "id": "catalogue-name-plate-office-r1",
@@ -1913,8 +2385,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "7c462aad20dd727458d3dd66fcc8f729d6bbe99acc8ce4dab63b52a6065f78cf",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "c13ddcc26ebc974beabf4e9e2e8257fa16b79ead6675020d65c3149dd0261efc"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "301f7b40f8e2a7a6b2cf1e29956951a2b10839bd272832bb807b318081008eff"
     },
     {
       "id": "catalogue-name-plate-office-r1-detail",
@@ -1949,8 +2421,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "4683a395d7442011e0cd40aa7760ffb7e270e78580323c8b98a091b7a35cba19",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "2f520351b19b37fda5f9d627b375cda01e6e515badaf0b9c42d63d1ba22f0852"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "e4bf0cbad4ce2e240452940c3817dfd99abff4cfcb51a48e89ceefc07bbf02af"
     },
     {
       "id": "catalogue-pumpkin-cute-r1",
@@ -2022,12 +2494,12 @@
         "elevation": 22,
         "azimuth": -65,
         "output": "catalogue/pumpkin-cute-r1.webp",
-        "configurationSha256": "173c32bfa8e59cdd8a5270833feb92531c419877ba3c31c2120c4ddd36343d76"
+        "configurationSha256": "575d9c3b4f2c4ee5930db1211054031cb33a4943c2f6f55793082bac48c53b8d"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "5ceca0d021135c933cf614c5ca6568a362f8dc0278573609735eb21af6f8ee50",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "756c38876ae1290a2c360ecd8db3a6435f100dd698259581c8ae5fd2b6a3a340"
+      "meshSha256": "a9304b2ec3af8cba0b69a0b0253c93c11499f0d42df61976c2b6107f6f29012e",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "076cb97965b68b347a7a3fbee638807ff2338441f79dc35b77893886229ccbde"
     },
     {
       "id": "catalogue-pumpkin-cute-r1-detail",
@@ -2099,12 +2571,12 @@
         "elevation": 47,
         "azimuth": -90,
         "output": "catalogue/pumpkin-cute-r1-detail.webp",
-        "configurationSha256": "173c32bfa8e59cdd8a5270833feb92531c419877ba3c31c2120c4ddd36343d76"
+        "configurationSha256": "575d9c3b4f2c4ee5930db1211054031cb33a4943c2f6f55793082bac48c53b8d"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "621037e99d757445df7d02c540845db2c2b79b48856749ebee97dae468c48959",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "dbb395e569ccfcbb9b7e2ea9fd14fb27efd4976ea34d04ae5466e1c886251af2"
+      "meshSha256": "ab2d17bb6e6d4c3c4210faff52914cb8c25fe9e0c53e063d6bdccf71f2baa46d",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "eb8b6b6bfa86c981cc3904347068752c8a4b19b89648f5b791ea44d8a6a4f5cf"
     },
     {
       "id": "catalogue-pumpkin-witch-r1",
@@ -2176,12 +2648,12 @@
         "elevation": 22,
         "azimuth": -65,
         "output": "catalogue/pumpkin-witch-r1.webp",
-        "configurationSha256": "8bb3a65c081ba6ddfa22e776ba1b034e658d0d66fb76528b8d394d2b24a2e9c7"
+        "configurationSha256": "b7a4c69be2c3e722e222187d01e85580a10f04194849405692a9c2284a8d8bd2"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "f4a0a0f0bfc728a98c4e4f8632c9dc7271035a3609b95629b32e91f1f09e23bf",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "2b6afca3e9ff5b08a8ba80891c784d752a73dc2ed16887ae7fc7381489046be9"
+      "meshSha256": "c3f56b542fc93041bf3d78f57f860d24c182ba8302b35db3131f4e88af26988b",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "da62b82db3599f3f82b624d22bbfa76705d6839635424642457ec90cda02bd46"
     },
     {
       "id": "catalogue-pumpkin-witch-r1-detail",
@@ -2253,12 +2725,12 @@
         "elevation": 47,
         "azimuth": -90,
         "output": "catalogue/pumpkin-witch-r1-detail.webp",
-        "configurationSha256": "8bb3a65c081ba6ddfa22e776ba1b034e658d0d66fb76528b8d394d2b24a2e9c7"
+        "configurationSha256": "b7a4c69be2c3e722e222187d01e85580a10f04194849405692a9c2284a8d8bd2"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "8d1b6e08d48931724454fab03ffc9c815562fb603773d2bc3fadb19445a8054c",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "b386d416e5d78fefa4aba47ceef98f3a366f81f0e277ddaa388f01c7ae301b1c"
+      "meshSha256": "a8a0f24dce5af6c9b6c27fbb5f7f53da72110d25b8aa04c098556b64fc6e30b9",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "042c6eded10ec6dcfbc8aff18949ec962ef825dae596450ba087773863388838"
     },
     {
       "id": "catalogue-pumpkin-lattice-r1",
@@ -2330,12 +2802,12 @@
         "elevation": 22,
         "azimuth": -65,
         "output": "catalogue/pumpkin-lattice-r1.webp",
-        "configurationSha256": "28693f6f40cc034e86d2228897c22e6cd20f4b434aa90237456cce922b60d054"
+        "configurationSha256": "caec938568c03dfd18c2ff92612a13e782352acc8810daa2e0988ac0989e367f"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "2370b2d02122c17e26c40801def8f6138ad4197e1885f0ecc1cab92ecc0795d6",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "fc5aaff87b8e0d334efaa35ff38ca0d42df8ad014017de2391e7c72e138648cb"
+      "meshSha256": "40f3c4cee08bc0726b9265542d7da900503e81252d2943bed363fd1561277895",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "de8fdb35e25a4bc66fe4ff300ec41d8848a873beef7293808bd883afd6b9257a"
     },
     {
       "id": "catalogue-pumpkin-lattice-r1-detail",
@@ -2407,12 +2879,12 @@
         "elevation": 47,
         "azimuth": -90,
         "output": "catalogue/pumpkin-lattice-r1-detail.webp",
-        "configurationSha256": "28693f6f40cc034e86d2228897c22e6cd20f4b434aa90237456cce922b60d054"
+        "configurationSha256": "caec938568c03dfd18c2ff92612a13e782352acc8810daa2e0988ac0989e367f"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ed42d3a1cbbb85dde410c93bc5d418de3d642e1658a8e8c3313d8f0f94da60d2",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "2d613111f5511a2d1f452e9863f023bd5f8bbb6063c582554a071cb759401863"
+      "meshSha256": "66e107684293f2636827d63896f780d6e675e0c37b0b77ba71b2fa55aecc6858",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "0f3cbe03bdd77784d46136d7ddc5593b42a215d0e78a0cca761a01d49a9ddccf"
     },
     {
       "id": "catalogue-display-sign-starter-r1",
@@ -2681,8 +3153,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "7e2e04f8033e49ec6d9378a7a929bbbc6bb24bc8fc773b9625e3be3591ef9b16",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "ae462056fcd42ae8a3cd5c2d3c90691736f2d2a9444454421cc0c1c572e8e693"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "613daa5552a3b52db2a634e5ee4ce45504cde414b0227e0102be4bd3edb2bf9f"
     },
     {
       "id": "catalogue-display-sign-starter-r1-detail",
@@ -2944,15 +3416,15 @@
           "h2_color": "2",
           "h2_font": "inherit"
         },
-        "elevation": 55,
-        "azimuth": -90,
+        "elevation": 65,
+        "azimuth": -60,
         "output": "catalogue/display-sign-starter-r1-detail.webp",
         "configurationSha256": "132848c0b4c22d32ac95909e88230bda860b1be9af289d26d2251521cb3d1412"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "94c649ce267d477840262de999551cb7aa5ac8800f6b96d2b8f66e0bc91a4b7f",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "06b0aa946886661ee166a17d70a8956dbb8b3e1994eb8ffbecb93c52ab9ea37e"
+      "meshSha256": "fd60d381a6e1fff2afc693e5e545392f7296d430cfa0c7d4b44eb9b45e9c8a54",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "439760239ccf217802e5f9a1332fa422ac7e90a674297e65fc3e4e9ac77f3e5e"
     },
     {
       "id": "catalogue-display-sign-no-cards-r1",
@@ -3221,8 +3693,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "d69329b3e3440933dbd9ea2e506ac7ebcff59cabd0df5b1eff8be3aaff294df8",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "14bbbf0be86194d69d760f9a1943e0b44d8ed507a9a70cd29f9f574e47a338ea"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "21a39cba8eef20533a3a95f2f845c4e9724a5edc87dff58a4f7a3b2adda5dda3"
     },
     {
       "id": "catalogue-display-sign-no-cards-r1-detail",
@@ -3491,8 +3963,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "adba2ed75bf01f95bf319ae8f2aa704fe1f3c0cea26c41b774ee47fadda8200c",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "016f02959549aa43656be2ee44a755e42b51823192ef1edbb279a26d3ae37203"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "96f93ba95aa19e7cc38665375f9b83cc9e3a8c5dc7db0748034329327980d709"
     },
     {
       "id": "catalogue-display-sign-sign-only-r1",
@@ -3754,15 +4226,15 @@
           "h2_color": "2",
           "h2_font": "inherit"
         },
-        "elevation": 30,
+        "elevation": 55,
         "azimuth": -65,
         "output": "catalogue/display-sign-sign-only-r1.webp",
         "configurationSha256": "4487fffe51dfb4f2ce1f88c811acb6d6b13fb1e2e0180a392ce4f0200c64a8cc"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ef4b3a8d3e7b3d670a040ceade9b3265c443f9563a6ff1351803e56552fffe53",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "15bfdba70c43954b544e34c865b58f5bc32463d528ffffd682586282916fecc0"
+      "meshSha256": "bf207271bc09476281877ef4058606e3f8f9261ee96fb0e8585b5550e8c501a6",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "a462001d7a753f3e9a08010832711aa4132f95b54770172b6de5ae797165689f"
     },
     {
       "id": "catalogue-display-sign-sign-only-r1-detail",
@@ -4024,15 +4496,15 @@
           "h2_color": "2",
           "h2_font": "inherit"
         },
-        "elevation": 55,
+        "elevation": 80,
         "azimuth": -90,
         "output": "catalogue/display-sign-sign-only-r1-detail.webp",
         "configurationSha256": "4487fffe51dfb4f2ce1f88c811acb6d6b13fb1e2e0180a392ce4f0200c64a8cc"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ffe44021ec120b24b7c8c3a695d3eb46b0d9680be3e1b4fb5e052c47c4ac7cab",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "949ca540e439db87440bfb2601a9bc166b03c5827dfbbe62850074f3c4d4e1c7"
+      "meshSha256": "fb593ccb4639be7cba9b5276be7a6edc24fef0f61dbaf00ad759a0974c1ed59b",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "2271b29411bc1c6dbb484591897aa4d7814f4220eb14f3306a3378e50edc76ae"
     },
     {
       "id": "catalogue-gridfinity-base-standard-r1",
@@ -4061,8 +4533,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "933adc90d306427ecae00c4c8f84d9ef0194abf89f7009f1392fce8d776c2ab7",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "17e5c7ea0177a06167be1f8c67176702a9d27be3ba51404f54acebec87283bbf"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "6d676c5c4a99bec45f9bd4ee3ed0feb46188da47613dc5601529f7c15bc7ff17"
     },
     {
       "id": "catalogue-gridfinity-base-standard-r1-detail",
@@ -4091,8 +4563,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "c437204eb8db11e0856c8e78a4b19dcae7cbbd48b0d6c7af59701e31444ce701",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "59a2dad9002e276b25e85de50b6d35b245d9752f73b90b65571f516acdb83382"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "6d5c240b23b115684773548d986141e95f09152fe61ff573092b63a1132844ec"
     },
     {
       "id": "catalogue-gridfinity-base-light-r1",
@@ -4121,8 +4593,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "71fd37b02810545835a094baa5c572adf053ed6eab11b626a2f0feb1362ef922",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "39c2c02766890ef43ba894a24cd2d967f60e3dfb05a5b892f1394484dcbc9475"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "299b3f98d05019445c4890a8a397e97245dc7729a78a49ca4326eecd99c0f2f5"
     },
     {
       "id": "catalogue-gridfinity-base-light-r1-detail",
@@ -4151,8 +4623,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "ab1b5570cae8051513b3f31df6bd105a1044482d587029786e95b3748eb9654f",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "f9d7c23a015641cf54d5daf79192f04aa62d6b6c78b59eebf0467c116daa1f20"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "75f95cca6014e72f06466ac66c6ecb7bc1705cf47bc20aa93008b77cf9cac953"
     },
     {
       "id": "catalogue-gridfinity-base-magnetic-r1",
@@ -4181,8 +4653,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "99e580cedeb5117e37ce98448d6a6a979f2024f4b7f4c4a9c09c71cf280abf01",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "4e4fc37320c15055813acf9450a753a620ede83077d2172e650ae14f7fc89add"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "3a8d37e1b1202d3cc07a5ec7e7dcf985f4b500dc7b433ebefbb817b17c83f585"
     },
     {
       "id": "catalogue-gridfinity-base-magnetic-r1-detail",
@@ -4206,13 +4678,14 @@
         },
         "elevation": 73,
         "azimuth": -90,
+        "pose": "back",
         "output": "catalogue/gridfinity-base-magnetic-r1-detail.webp",
         "configurationSha256": "5448470bba10b1ac230829108adf398e5f85af30a300dbd6e245299d3c79d203"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "a2ed19da840828267f8ec39719cbc40c71d47e19d690409be62711e9e4d48da7",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "40f37129585a2e5d792435dae4ac6667e9e732977b671e77fbffeea0a14ae4bd"
+      "meshSha256": "b764773a3abf555aa4a99c55102b494e5fbbe4082e620d89220a03e9812141d1",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "5299ecfbb820d756638cfe6eae75e21ca857e1e61c55914dffe50f08c6629f22"
     },
     {
       "id": "catalogue-gridfinity-bin-standard-r1",
@@ -4242,8 +4715,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "68b30a0cdddcc184e095e1f60b1c41ba92ada90c2c27037de45e4dfb68bf7370",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "48249665318cd1ebe60b8d4df56ce1dd9108e7c70bc15fb02bba966e94f9ea80"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "ace5d3ef603b8adb412cb2d7650ff35c93ac924c0a73ef2b80bdbe11e0bb850a"
     },
     {
       "id": "catalogue-gridfinity-bin-standard-r1-detail",
@@ -4273,8 +4746,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "fd5d15a787407ba917ecdd6700634ade561adbb488db4a41d9d4e2d3838f4a54",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "a55ee1103d13522d790f4c7a0d1ebbc63a7f5cce32049dd20798e921dd2623f5"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "a9b0739d28dce1a2a54021201739f631a419684286af61a266803e760719b13a"
     },
     {
       "id": "catalogue-gridfinity-bin-divided-r1",
@@ -4304,8 +4777,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "9a5fa5fbd5c4fb7108f36640f0027186c8c69d0592d858544c446d1a86f98579",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "8ef09dd88c288ec1e2204c6b29b37603e627d1e2b40ba4c857d229e5d210c404"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "a85f56feda3f430ae9e7a09f1820cf0a9d99d0d949ecd033c86a044d3d0b7375"
     },
     {
       "id": "catalogue-gridfinity-bin-divided-r1-detail",
@@ -4335,8 +4808,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "42633577b546b76a58a82af28cc92961dd35e3e09297de974abcc1fc23a5c878",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "10a86b15e621dd276a0df219643950a9bc983c41da399a5dc92df92e72337284"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "7854449fbaf191035be1d8316dca5f8e3b0d2ec1939077db6e7afc7f868e78c1"
     },
     {
       "id": "catalogue-gridfinity-bin-labeled-r1",
@@ -4366,8 +4839,8 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "cf3cff0dd436a22357a2d05b53fd2c20c8fca3097053b2624432b2f14aa75710",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "8d4f2f8029da5673c85a5b337b56955141030ab016b9dd5a5e1a34fc78950318"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "ddb9e7768eb095cf13ef0d5d56628baa39580eff458e3dbb388d521b13355763"
     },
     {
       "id": "catalogue-gridfinity-bin-labeled-r1-detail",
@@ -4397,13 +4870,13 @@
       },
       "renderer": "Blender Cycles",
       "meshSha256": "9c29c31876f526436dc1f76be70238809321b32b1db2361ca24979a5d2ee34e8",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "d546f4684cd34e86bac118b2a41bc424fa835c25f7acf2832f416ce742226044"
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "5ec7f3cb8aee844de612cec23b85aa6f4bbad84b1ee498cd6acdee8e46d205a4"
     },
     {
-      "id": "catalogue-holiday-ornament-snowman-r1",
+      "id": "catalogue-holiday-ornament-snowman-r2",
       "recipe": {
-        "id": "catalogue-holiday-ornament-snowman-r1",
+        "id": "catalogue-holiday-ornament-snowman-r2",
         "generator": "holiday-ornament",
         "params": {
           "scene": "snowman",
@@ -4420,18 +4893,18 @@
         },
         "elevation": 65,
         "azimuth": -65,
-        "output": "catalogue/holiday-ornament-snowman-r1.webp",
-        "configurationSha256": "82a3f3e1f99d73e4eb512906b6c817026e57ea379c48e89fa4514e1c200ccf85"
+        "output": "catalogue/holiday-ornament-snowman-r2.webp",
+        "configurationSha256": "3277ca1f311089140941af230d1631df9f29727ee6fb0268d3b86abf045b8e58"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "30f0d64353f9c830931dae3d23c2225076e8e6eb022e65ba4a75552527ffb2d6",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "26bcb58bb68900046daadc4fec3fbdbb33869a695f32df84fa13f53232a0a474"
+      "meshSha256": "fb4bb21074bcb9b4c288044913e9fceea08b2d64acb58602648969f0a4fb5b76",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "129e7dac013a2b232cf03eb06e368f57765fb48d9d03cb7308fb15392fd5516a"
     },
     {
-      "id": "catalogue-holiday-ornament-snowman-r1-detail",
+      "id": "catalogue-holiday-ornament-snowman-r2-detail",
       "recipe": {
-        "id": "catalogue-holiday-ornament-snowman-r1-detail",
+        "id": "catalogue-holiday-ornament-snowman-r2-detail",
         "generator": "holiday-ornament",
         "params": {
           "scene": "snowman",
@@ -4448,18 +4921,18 @@
         },
         "elevation": 80,
         "azimuth": -90,
-        "output": "catalogue/holiday-ornament-snowman-r1-detail.webp",
-        "configurationSha256": "82a3f3e1f99d73e4eb512906b6c817026e57ea379c48e89fa4514e1c200ccf85"
+        "output": "catalogue/holiday-ornament-snowman-r2-detail.webp",
+        "configurationSha256": "3277ca1f311089140941af230d1631df9f29727ee6fb0268d3b86abf045b8e58"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "e4570ebd4ad76985227cc2902c37220bc37db3b1e5b611f8c4eb924bf850f33d",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "6ce471052e724c117f72dc1defa7baa65ee54583543946bbab3dc1c6f37c97cf"
+      "meshSha256": "2fa3c455fa221c9ca64ad3ebd62d44d80392b5f53d1a55d3eae5701967756196",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "df0f35d8c93b84d9b8dc329306db72798556dd6496db2b09b56f5ee2a00cb8c9"
     },
     {
-      "id": "catalogue-holiday-ornament-snowflake-lace-r1",
+      "id": "catalogue-holiday-ornament-snowflake-lace-r2",
       "recipe": {
-        "id": "catalogue-holiday-ornament-snowflake-lace-r1",
+        "id": "catalogue-holiday-ornament-snowflake-lace-r2",
         "generator": "holiday-ornament",
         "params": {
           "scene": "snowflake-lace",
@@ -4476,18 +4949,18 @@
         },
         "elevation": 65,
         "azimuth": -65,
-        "output": "catalogue/holiday-ornament-snowflake-lace-r1.webp",
-        "configurationSha256": "e8c099b9c17d7365ea6ecb98ef1b9c9303345c104699857969761ea1c1a004b7"
+        "output": "catalogue/holiday-ornament-snowflake-lace-r2.webp",
+        "configurationSha256": "67c049198a4d99534af229a2479d6ccac31b2d0f084e682210c09343427889fc"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "a024757d70013e7dced670cd4d4405fae97415767de9b16076b4d2576a376c4c",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "181057449251ad219e7331a594548094c16ce21a3d1f8c8acf1c3d88197c4efa"
+      "meshSha256": "fed41854e26fc8933cc53e44c2e0f2f7444a734abcdc216428b9b3ceac3193f9",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "14fc97d952c53af07594cc5b916bda59e821832abdaf454a5c24f9a3919d1c5d"
     },
     {
-      "id": "catalogue-holiday-ornament-snowflake-lace-r1-detail",
+      "id": "catalogue-holiday-ornament-snowflake-lace-r2-detail",
       "recipe": {
-        "id": "catalogue-holiday-ornament-snowflake-lace-r1-detail",
+        "id": "catalogue-holiday-ornament-snowflake-lace-r2-detail",
         "generator": "holiday-ornament",
         "params": {
           "scene": "snowflake-lace",
@@ -4504,18 +4977,18 @@
         },
         "elevation": 80,
         "azimuth": -90,
-        "output": "catalogue/holiday-ornament-snowflake-lace-r1-detail.webp",
-        "configurationSha256": "e8c099b9c17d7365ea6ecb98ef1b9c9303345c104699857969761ea1c1a004b7"
+        "output": "catalogue/holiday-ornament-snowflake-lace-r2-detail.webp",
+        "configurationSha256": "67c049198a4d99534af229a2479d6ccac31b2d0f084e682210c09343427889fc"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "272508cb16eb3ead0a95fcdcb5526908e72d7d2645fdaa7b0f072c73a460ee48",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "8131a66ea12be68a33f1e261561f417c296b95bf0a1d24ce840d1a2ac842016d"
+      "meshSha256": "c46beb4df6e67f66ce548db474f60c470dfdb24154ed65147208da9bf00ff89f",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "fb906bd734755fa81df44fd442bccfd13b4152bc61aed2d6d3f1e527d4488989"
     },
     {
-      "id": "catalogue-holiday-ornament-round-photo-r1",
+      "id": "catalogue-holiday-ornament-round-photo-r2",
       "recipe": {
-        "id": "catalogue-holiday-ornament-round-photo-r1",
+        "id": "catalogue-holiday-ornament-round-photo-r2",
         "generator": "holiday-ornament",
         "params": {
           "scene": "round-photo",
@@ -4532,18 +5005,18 @@
         },
         "elevation": 65,
         "azimuth": -65,
-        "output": "catalogue/holiday-ornament-round-photo-r1.webp",
-        "configurationSha256": "cce59d5cc80d5424c0e6dfbc92b8c1c62e87cff647fd9cb217179ba5b5e01756"
+        "output": "catalogue/holiday-ornament-round-photo-r2.webp",
+        "configurationSha256": "81c8a2dd04244a7aa2ce06396549e8686b8e1f45549b61d0b1bff301df668192"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "b4acbe556ce455a4129bd147bb6284f3cbdb620d11342bd5af5b6f6badaa9fcd",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "1a51b2f9fbfed515377a4858c334114de40f5ee909f425c7bafd2af0c4228c35"
+      "meshSha256": "700814275d2fb1e5358434978c8d8262c1b4915a6d55c8c1fc48fd3c7cb6d1dc",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "907a6b0a9842a137ae2ff251797e90879e9f191dfc55c3ca9de8b501fef6eba7"
     },
     {
-      "id": "catalogue-holiday-ornament-round-photo-r1-detail",
+      "id": "catalogue-holiday-ornament-round-photo-r2-detail",
       "recipe": {
-        "id": "catalogue-holiday-ornament-round-photo-r1-detail",
+        "id": "catalogue-holiday-ornament-round-photo-r2-detail",
         "generator": "holiday-ornament",
         "params": {
           "scene": "round-photo",
@@ -4560,13 +5033,13 @@
         },
         "elevation": 80,
         "azimuth": -90,
-        "output": "catalogue/holiday-ornament-round-photo-r1-detail.webp",
-        "configurationSha256": "cce59d5cc80d5424c0e6dfbc92b8c1c62e87cff647fd9cb217179ba5b5e01756"
+        "output": "catalogue/holiday-ornament-round-photo-r2-detail.webp",
+        "configurationSha256": "81c8a2dd04244a7aa2ce06396549e8686b8e1f45549b61d0b1bff301df668192"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "85fe2e736b2af0ced5f602527b69f11041a51b10c1d8c8fc66036f9ead442750",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "26f17052fc8f627709dfdbddf09975c8e26e2a6de4b50692569350739a46ab1a"
+      "meshSha256": "9aee61091a3913b72bbfadd5c3b0a8e2819f3a29b2e1f3806d77bf95796b8008",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "0dd019f58684aadcd5eec8e2bc32567e743ec4e168fe4006392ee1eb06957506"
     },
     {
       "id": "catalogue-skull-keychain-loop-r1",
@@ -4596,9 +5069,9 @@
         "configurationSha256": "b68cb5a2aba3cafff17ae09cccac6655439114c7a307e93a36e82fc6dc1997a5"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "805a13e5699832485f8d9e483cd0eb88f66e7186937ee10690953ecf32231bf7",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "4e5f2fd805b109b8ab9d164e974a2664bdf7e29e538856460c00ac68b3bfb6f4"
+      "meshSha256": "b6798a8b8ef1912a03102a1db1d9a43dcd8ba9a78447f1ee53fe6d5396c9a62b",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "52fe7c709c6715e0ff48930eb24cafbb80e4fd1280a2f44bc052201cb2ee56b0"
     },
     {
       "id": "catalogue-skull-keychain-loop-r1-detail",
@@ -4628,9 +5101,9 @@
         "configurationSha256": "b68cb5a2aba3cafff17ae09cccac6655439114c7a307e93a36e82fc6dc1997a5"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ead28779141f152eecbc8d0af0d7451ef6f038e7ded811b0d5ccdca3050a2f85",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "84ebe72276bc9361d127c582842f58c4473574baabff4957859d78accff5de46"
+      "meshSha256": "d58d98033e0661949084d2d87bf4e18606b58312339ec9bcaf751a9a1e5dc7de",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "67f24515a33aa84981b000382541260c906b2362ba4906fc13c58d5d7c13052a"
     },
     {
       "id": "catalogue-skull-keychain-engraved-r1",
@@ -4660,9 +5133,9 @@
         "configurationSha256": "21abd74183a0b19ffc442721c55c498deef7cd55a5eea0c43dd409d7eb0ad306"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "f2d9326ba95131f082f2e93698d637234bbdee0471b7c314f2d99af9f37b1d48",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "d445871b37154a09c5b375f0dc1f5de25cead15194d47992bd6f1c9fbe1eb230"
+      "meshSha256": "7671356a837f637702766d0cc020a9ed44af7d47c7bf2232ecde11e7d9d6a141",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "f23541a5dfa05d1283613e3376a1a22b798f637b8d47f02cf2eaf691e6494696"
     },
     {
       "id": "catalogue-skull-keychain-engraved-r1-detail",
@@ -4692,9 +5165,9 @@
         "configurationSha256": "21abd74183a0b19ffc442721c55c498deef7cd55a5eea0c43dd409d7eb0ad306"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "30f84a15d41d9d83defc73ec3369044bdc9994b9d7a9160f4e99a8de210c16d7",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "e391481c55681fac86d9e5b135556a3b241efce39c8d8ba3a89064466efedf0a"
+      "meshSha256": "8ef53272abf9fd70965928aa983acb30d14ed74fee783d43af3116ca36022f82",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "e8b4f3bb8de94b4450d9f4477a65c98bcf5ee6d33d2d677a0a6091391cc9fa70"
     },
     {
       "id": "catalogue-skull-keychain-large-r1",
@@ -4724,9 +5197,9 @@
         "configurationSha256": "0527759463e8340500f51f74f527437b2ddea40df885a90c0073339d65df0002"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ab299add7b2532d0b721e529400ca04504629d6ed8a0d453b5f7ac72f007616d",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "c02ccf1919caed72c86ddff34e7bd6f6b6648cb3f4b421c27d2ee5f8d9a70f0a"
+      "meshSha256": "d6a402ac6c561266a7e42d2cacaaa2dc1cdd9137a65072d9f4f18f1bb80d5139",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "2c3a5c733ffa180fe36c2eade9fe50a6479ffc6ae188d7e23b4aa51ca00554bc"
     },
     {
       "id": "catalogue-skull-keychain-large-r1-detail",
@@ -4756,9 +5229,9 @@
         "configurationSha256": "0527759463e8340500f51f74f527437b2ddea40df885a90c0073339d65df0002"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "9b69dc66108df75cba08308edb34467f40cbe083fbbbd33c957459452591dcf9",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "4109480fc8e32fcee6dc3f87136bed1edc8b131ce91d9ff67bd73e2649ced30a"
+      "meshSha256": "304e937abbfef0848c1501cb63a3863fbaa8174e0b53f14bbc0d28bd7f8a5937",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "962a7b7f95d336ee1a9cf0404fd16734701db883a6f5a6d87a79f1f942cb1415"
     },
     {
       "id": "catalogue-skeleton-figure-fused-r1",
@@ -4821,9 +5294,9 @@
         "configurationSha256": "244bcb640d903cbd4b7a830b78b6b555c98c99a3564bd73942c47846131fb119"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "e936e521e439990961f604dda00528054a156d85378e3b05488a473db6573514",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "3b8a7f5f253afad38dddbe1fe35f58bd7b652170dbcba6a91dbcbcab8e772315"
+      "meshSha256": "1614381533e9f54da7e9df1faa578a9d64a88928f7478aa7c590fa594174173f",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "92bbe1217049ad7ce8ff8a4dbfb58826ec23d0441c7ea219204a4bb1807467a2"
     },
     {
       "id": "catalogue-skeleton-figure-fused-r1-detail",
@@ -4886,9 +5359,9 @@
         "configurationSha256": "244bcb640d903cbd4b7a830b78b6b555c98c99a3564bd73942c47846131fb119"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "b03b331e6d661855f23be5cc01ec45eb9ba92152a370a565324a65a9c43285d8",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "e562788732a64302d0ead96b8a9021e8a2311c9675f1a3918841a04cc5997912"
+      "meshSha256": "1eb5796ccee879b181bc7717fb4a52d7a3fd52910af5869e32edd7bd41a72552",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "22b3887889fd8e8a828b824ad5f8fc8107b2dc81dd5def5f42d81f81202362de"
     },
     {
       "id": "catalogue-skeleton-figure-threaded-r1",
@@ -4951,9 +5424,9 @@
         "configurationSha256": "5ba2691b4cc0fb8ab033be75568a7cf19e010aa3e177d855bcd1a587e23b5b17"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ace63e3c4672876a105993d4f6d77f462c2a72a392e3ea052f9c01c7ae73eb08",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "d0c6609fdd6f7da779b03b83c16248e222d1e6203be681ed9194395c39bba233"
+      "meshSha256": "70c09e5ff4d7e680e12d43100827d57da539fa3fc4c3bfd75fc49315c646e902",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "9e010e7379b708ff0c15e7ecff22a5b6b4570cb7108d4b3d76f973dfe64df0a4"
     },
     {
       "id": "catalogue-skeleton-figure-threaded-r1-detail",
@@ -5016,9 +5489,9 @@
         "configurationSha256": "5ba2691b4cc0fb8ab033be75568a7cf19e010aa3e177d855bcd1a587e23b5b17"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "7491106d7f6752645ad2b5cfce5be0bbb34b47cc2f01d069dd5bab6439d56ec5",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "bf3eccff45855c2c3fb70e4b4ed4e507107afe580e908245acc454b23bb76b5a"
+      "meshSha256": "421af35a8467d1932e4d99d05b6ac316bc319e5acb2608cd382bf895b21ce97e",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "6fea01de771b969f14471a901e17db98acbccc7751ada60676661c1b99037556"
     },
     {
       "id": "catalogue-skeleton-figure-flex-r1",
@@ -5081,9 +5554,9 @@
         "configurationSha256": "6bb95a665928d7974ead6abfa471e22355ff36efb8f524ea740cffb682640bb2"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "28b12979f40d2453ec2a89eb8073ca1a4839b0df59c7bf08dbcbd0abb3198b30",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "6fcff8ffe7877f2503881a3c603c3d97c27de0516b057f57bf21fb4b59a83b6a"
+      "meshSha256": "e7c3837c05730c14d6005b27203d1d7045f416eaaf7d9c9d9bf9d2026bde5cf5",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "6909de8e66600932e324bc435ee82fb240340dc9af1f9118b0fa30942126bf31"
     },
     {
       "id": "catalogue-skeleton-figure-flex-r1-detail",
@@ -5146,9 +5619,365 @@
         "configurationSha256": "6bb95a665928d7974ead6abfa471e22355ff36efb8f524ea740cffb682640bb2"
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "2a451064950643c7a9ae36a67c126a64b98dfa116f39c22119f40dd683699973",
-      "studioSha256": "de36ea75a9c6c80f9e542c8fa48b6e12c50eb711d9fdc362f1abdf359d26bad8",
-      "sha256": "85b5c8a86606b7e043dce12d596501493495dfa2d652d88e7f28ffa2ddff8626"
+      "meshSha256": "e6521a0d68ade2174bf6a270c03a55fa026ebd9c0715ff11e3cadc4e124ef61f",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "e04c93c6ef0b7f3c3eb3156a80871079d6476b58fd7a78714c8e7f6c4a9bec9c"
+    },
+    {
+      "id": "catalogue-holiday-gift-box-present-r1",
+      "recipe": {
+        "id": "catalogue-holiday-gift-box-present-r1",
+        "generator": "holiday-gift-box",
+        "params": {
+          "shape": "present",
+          "model_kind": "box",
+          "inner_width_mm": 65,
+          "inner_length_mm": 90,
+          "inner_height_mm": 25,
+          "wall_mm": 2,
+          "lid_clearance_mm": 0.3,
+          "insert": "none",
+          "name": "",
+          "font": "block",
+          "font_license_ack": false,
+          "body_color": "#8b2942",
+          "detail_color": "#e5b85c",
+          "name_color": "#fff4da"
+        },
+        "elevation": 35,
+        "azimuth": -65,
+        "output": "catalogue/holiday-gift-box-present-r1.webp",
+        "configurationSha256": "64b4cfc28ce40bf80156a06ae09b1e48d0bf1e05bb20a76c3fe523d2be92a52a"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "a3f7eda04b119ab22588885eb3fcfea417af18af81d668cfefc8b94bfb84babc",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "e73c8a2e386d9f64ae18d1c8f5d752e2d86c7b343aa4aea65d6959ff66c656f0"
+    },
+    {
+      "id": "catalogue-holiday-gift-box-present-r1-detail",
+      "recipe": {
+        "id": "catalogue-holiday-gift-box-present-r1-detail",
+        "generator": "holiday-gift-box",
+        "params": {
+          "shape": "present",
+          "model_kind": "box",
+          "inner_width_mm": 65,
+          "inner_length_mm": 90,
+          "inner_height_mm": 25,
+          "wall_mm": 2,
+          "lid_clearance_mm": 0.3,
+          "insert": "none",
+          "name": "",
+          "font": "block",
+          "font_license_ack": false,
+          "body_color": "#8b2942",
+          "detail_color": "#e5b85c",
+          "name_color": "#fff4da"
+        },
+        "elevation": 60,
+        "azimuth": -90,
+        "output": "catalogue/holiday-gift-box-present-r1-detail.webp",
+        "configurationSha256": "64b4cfc28ce40bf80156a06ae09b1e48d0bf1e05bb20a76c3fe523d2be92a52a"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "7ab1a9bf9d98e8a8303cd4f4ac469b799e034ad317ea79e0bdaf4d692fe30a3d",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "e7a5d8215d8b862ea06ffd761dfcd17a3e7737f6b64424cb8db0b4d3f9653a4d"
+    },
+    {
+      "id": "catalogue-winter-scene-kit-reindeer-sleigh-r1",
+      "recipe": {
+        "id": "catalogue-winter-scene-kit-reindeer-sleigh-r1",
+        "generator": "winter-scene-kit",
+        "params": {
+          "scene": "reindeer-sleigh",
+          "model_kind": "kit",
+          "width_mm": 140,
+          "thickness_mm": 2.4,
+          "slot_clearance_mm": 0.2,
+          "name": "",
+          "font": "block",
+          "font_license_ack": false,
+          "main_color": "#9b5e3c",
+          "detail_color": "#245744",
+          "snow_color": "#f4f0e6",
+          "accent_color": "#a72e3b",
+          "sign_color": "#fff4da"
+        },
+        "elevation": 35,
+        "azimuth": -65,
+        "output": "catalogue/winter-scene-kit-reindeer-sleigh-r1.webp",
+        "configurationSha256": "16a2c60c4078ba698d49244dfcd91579bc055700fed7611c88e472ae149ea298"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "41d334720663e2b4327905bd0c6879dc2a09384ac20ae82bd3abbc72fe047cd5",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "21a7878b51306308a78c219d99913b5707cc8795711c18be904b7ad68c15041b"
+    },
+    {
+      "id": "catalogue-winter-scene-kit-reindeer-sleigh-r1-detail",
+      "recipe": {
+        "id": "catalogue-winter-scene-kit-reindeer-sleigh-r1-detail",
+        "generator": "winter-scene-kit",
+        "params": {
+          "scene": "reindeer-sleigh",
+          "model_kind": "kit",
+          "width_mm": 140,
+          "thickness_mm": 2.4,
+          "slot_clearance_mm": 0.2,
+          "name": "",
+          "font": "block",
+          "font_license_ack": false,
+          "main_color": "#9b5e3c",
+          "detail_color": "#245744",
+          "snow_color": "#f4f0e6",
+          "accent_color": "#a72e3b",
+          "sign_color": "#fff4da"
+        },
+        "elevation": 60,
+        "azimuth": -90,
+        "output": "catalogue/winter-scene-kit-reindeer-sleigh-r1-detail.webp",
+        "configurationSha256": "16a2c60c4078ba698d49244dfcd91579bc055700fed7611c88e472ae149ea298"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "e1229513f5c468e664066d866a979159abb2d34a0c8a4e2ebfdb31925b283fc0",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "d41f75dc3aa2c0a8a25c87b32c503f1596f1e3aab5a8de760076cb6e7f60a294"
+    },
+    {
+      "id": "catalogue-christmas-tree-layered-r1",
+      "recipe": {
+        "id": "catalogue-christmas-tree-layered-r1",
+        "generator": "christmas-tree",
+        "params": {
+          "style": "layered",
+          "height_mm": 120,
+          "diameter_mm": 70,
+          "tiers": 5,
+          "twist_degrees": 60,
+          "topper": "star",
+          "model_kind": "tree",
+          "joint_clearance_mm": 0.25,
+          "lighting": "none",
+          "light_diameter_mm": 38,
+          "light_height_mm": 20,
+          "body_color": "#245744",
+          "base_color": "#734b36",
+          "topper_color": "#e5b85c"
+        },
+        "elevation": 35,
+        "azimuth": -65,
+        "output": "catalogue/christmas-tree-layered-r1.webp",
+        "configurationSha256": "a505a23cc8fb9ecd358b377d0310fcb38ea955afe4793eb6c994b04c1cd208fb"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "77ed5a94897954117b7fa2317e7840740d5fff366a8ee4f35db06f088a0e2422",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "9137db5b4e890b8f623fc6a59fe7e9337c7854ba375bff75b025b6c8ab4bdabc"
+    },
+    {
+      "id": "catalogue-christmas-tree-layered-r1-detail",
+      "recipe": {
+        "id": "catalogue-christmas-tree-layered-r1-detail",
+        "generator": "christmas-tree",
+        "params": {
+          "style": "layered",
+          "height_mm": 120,
+          "diameter_mm": 70,
+          "tiers": 5,
+          "twist_degrees": 60,
+          "topper": "star",
+          "model_kind": "tree",
+          "joint_clearance_mm": 0.25,
+          "lighting": "none",
+          "light_diameter_mm": 38,
+          "light_height_mm": 20,
+          "body_color": "#245744",
+          "base_color": "#734b36",
+          "topper_color": "#e5b85c"
+        },
+        "elevation": 60,
+        "azimuth": -90,
+        "output": "catalogue/christmas-tree-layered-r1-detail.webp",
+        "configurationSha256": "a505a23cc8fb9ecd358b377d0310fcb38ea955afe4793eb6c994b04c1cd208fb"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "75187a53814452c25af24add1187f32a45d29f282495abb7594e67ecb0034754",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "00613ef017fb970ec29b99b7f283060b0593ead5e62e5af6b6d4b0e5d09c6721"
+    },
+    {
+      "id": "catalogue-holiday-countdown-tree-r1",
+      "recipe": {
+        "id": "catalogue-holiday-countdown-tree-r1",
+        "generator": "holiday-countdown",
+        "params": {
+          "style": "tree",
+          "days": "24",
+          "marked_day": 24,
+          "width_mm": 160,
+          "tile_size_mm": 16,
+          "slot_clearance_mm": 0.25,
+          "title": "Days until Christmas",
+          "font": "poppins-bold",
+          "font_license_ack": false,
+          "model_kind": "complete",
+          "display_color": "#245744",
+          "tile_color": "#fff4da",
+          "writing_color": "#8b2942",
+          "marker_color": "#e5b85c"
+        },
+        "elevation": 35,
+        "azimuth": -65,
+        "output": "catalogue/holiday-countdown-tree-r1.webp",
+        "configurationSha256": "7b9fe7e8d69199cde3232b2924a39a0eb1b77e6a5471fc2fa6df7e472a153a51"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "e8bb68edb42e8bc8e0fe4a5ccef24a3c2cf165c8e0940452948c9eea74a1f88a",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "f3ed850ea682ef3c3790e6f8823cacd5c768d7bf1a6928d51178e11adc5e8625"
+    },
+    {
+      "id": "catalogue-holiday-countdown-tree-r1-detail",
+      "recipe": {
+        "id": "catalogue-holiday-countdown-tree-r1-detail",
+        "generator": "holiday-countdown",
+        "params": {
+          "style": "tree",
+          "days": "24",
+          "marked_day": 24,
+          "width_mm": 160,
+          "tile_size_mm": 16,
+          "slot_clearance_mm": 0.25,
+          "title": "Days until Christmas",
+          "font": "poppins-bold",
+          "font_license_ack": false,
+          "model_kind": "complete",
+          "display_color": "#245744",
+          "tile_color": "#fff4da",
+          "writing_color": "#8b2942",
+          "marker_color": "#e5b85c"
+        },
+        "elevation": 60,
+        "azimuth": -90,
+        "output": "catalogue/holiday-countdown-tree-r1-detail.webp",
+        "configurationSha256": "7b9fe7e8d69199cde3232b2924a39a0eb1b77e6a5471fc2fa6df7e472a153a51"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "d84a4977189253f9af499ba88ffedde14f0888e2ea254df1ec57f6a50660bc22",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "e9654d77937acdc2da3e599601562e6abd429ce858c08355a084f2a13207c8e1"
+    },
+    {
+      "id": "catalogue-holiday-flexi-reindeer-r1",
+      "recipe": {
+        "id": "catalogue-holiday-flexi-reindeer-r1",
+        "generator": "holiday-flexi",
+        "params": {
+          "character": "reindeer",
+          "length_mm": 100,
+          "body_segments": 3,
+          "clearance_mm": 0.35,
+          "attachment": "none",
+          "model_kind": "character",
+          "body_color": "#9b5e3c",
+          "face_color": "#25201e",
+          "accent_color": "#b22f40",
+          "trim_color": "#f6dfb1",
+          "nose_color": "#d94738"
+        },
+        "elevation": 35,
+        "azimuth": -65,
+        "output": "catalogue/holiday-flexi-reindeer-r1.webp",
+        "configurationSha256": "fcf36ac8c17b4124de9493465c197945f86aa92e2647532bfb51ee436245d8ea"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "2916407a65f13b3c6f229fcdf1deee06d73d9a4e4be5b76505df158c487de26d",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "94857e438d99d10341b1e50adf4d5622d9e1a6a89708e67b1c016ae4e49068b7"
+    },
+    {
+      "id": "catalogue-holiday-flexi-reindeer-r1-detail",
+      "recipe": {
+        "id": "catalogue-holiday-flexi-reindeer-r1-detail",
+        "generator": "holiday-flexi",
+        "params": {
+          "character": "reindeer",
+          "length_mm": 100,
+          "body_segments": 3,
+          "clearance_mm": 0.35,
+          "attachment": "none",
+          "model_kind": "character",
+          "body_color": "#9b5e3c",
+          "face_color": "#25201e",
+          "accent_color": "#b22f40",
+          "trim_color": "#f6dfb1",
+          "nose_color": "#d94738"
+        },
+        "elevation": 60,
+        "azimuth": -90,
+        "output": "catalogue/holiday-flexi-reindeer-r1-detail.webp",
+        "configurationSha256": "fcf36ac8c17b4124de9493465c197945f86aa92e2647532bfb51ee436245d8ea"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "135b6b217e0702e4b635eea4ac812273d80060701123d8f225c42fef25c94f24",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "b35ebf0f1956012ddbb2bd99fa656944c884d752d4f5b1b4ca9f8746f6561528"
+    },
+    {
+      "id": "catalogue-holiday-spinner-star-r1",
+      "recipe": {
+        "id": "catalogue-holiday-spinner-star-r1",
+        "generator": "holiday-spinner",
+        "params": {
+          "silhouette": "star",
+          "center": "star",
+          "size_mm": 100,
+          "ring_count": 2,
+          "clearance_mm": 0.35,
+          "attachment": "loop",
+          "model_kind": "ornament",
+          "frame_color": "#8b2942",
+          "ring_color": "#fff4da",
+          "center_color": "#e5b85c"
+        },
+        "elevation": 35,
+        "azimuth": -65,
+        "output": "catalogue/holiday-spinner-star-r1.webp",
+        "configurationSha256": "cb277705060df92d368e4adc777c0f4540ffc9061898ebbaefde191cdbaca52e"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "e8aa30d6cfbd3f867f062a429612b589775726c815542b1c80448a1cde09a2b7",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "09758b709301ab9400c8396a4ba1ddd36d0e7317708d16004076d378306b163c"
+    },
+    {
+      "id": "catalogue-holiday-spinner-star-r1-detail",
+      "recipe": {
+        "id": "catalogue-holiday-spinner-star-r1-detail",
+        "generator": "holiday-spinner",
+        "params": {
+          "silhouette": "star",
+          "center": "star",
+          "size_mm": 100,
+          "ring_count": 2,
+          "clearance_mm": 0.35,
+          "attachment": "loop",
+          "model_kind": "ornament",
+          "frame_color": "#8b2942",
+          "ring_color": "#fff4da",
+          "center_color": "#e5b85c"
+        },
+        "elevation": 60,
+        "azimuth": -90,
+        "output": "catalogue/holiday-spinner-star-r1-detail.webp",
+        "configurationSha256": "cb277705060df92d368e4adc777c0f4540ffc9061898ebbaefde191cdbaca52e"
+      },
+      "renderer": "Blender Cycles",
+      "meshSha256": "9c83799fcb66170cfdbcac0dce770d100cae34491556f074ec4ced8452aa2616",
+      "studioSha256": "20efc381edf4edc1f0cbaadc39e9d4db1a7afb0f5bab63e419498ca02fb80381",
+      "sha256": "777749b1b58d9d32a262ad647cf893c887c771a7b662065be6b9e891f417a1a1"
     }
   ]
 }

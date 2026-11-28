@@ -27,6 +27,9 @@ const STYLE_TITLE = { solid: "solid", hollow: "hollow", vase: "vase", bowl: "bow
 
 export default async function build(p, ctx) {
   if (p.body_source === "reference") return (await import("./reference-build.js")).default(p, ctx);
+  if (p.style === "hollow" && p.opening === "closed" && !(p.face !== "none" && p.face_style === "cutout") && p.decoration !== "lattice") {
+    throw new Error("A sealed hollow pumpkin traps its roof supports. Choose an open top or bottom, a cut-through face, or a lattice surface so the supports can be removed.");
+  }
   const { wasm } = ctx;
   const { Manifold, CrossSection } = wasm;
   const temps = [];
@@ -134,7 +137,11 @@ export default async function build(p, ctx) {
         for (const [name, cs, c] of [["Face", parts.main, p.face_color], ["Cheeks", parts.accent, p.cheek_color]]) {
           if (!cs) continue;
           const inlay = region(cs);
-          shell = t(shell.subtract(inlay));
+          // Extend the pocket cutter through the exterior instead of subtracting only
+// the clipped inlay. Shared outer triangles otherwise survive as coincident
+// orange sheets on the face and obscure the colored surface in previews.
+const pocket = t(prism(cs).subtract(skin));
+shell = t(shell.subtract(pocket));
           if (faceStyle === "inlay" && !glueIn) faceSolids.push({ name, solid: inlay, color: color(c) });
           if (glueIn) {
             const small = t(cs.offset(-PIECE_GAP, "Round", 2, 24));
@@ -261,8 +268,9 @@ export default async function build(p, ctx) {
     const tall = bodyFinal.boundingBox();
     if (vase) warnings.push("The file is set to Spiral vase mode (one continuous wall, open top; about a quarter of the time and filament of a solid). If your slicer ignores that setting, switch Spiral vase on and use at least 3 solid bottom layers.");
     if (hollow && !topOpen) {
-      if (p.style === "hollow" && p.opening === "closed" && faceStyle !== "cutout" && p.decoration !== "lattice") warnings.push("A sealed hollow pumpkin traps its print supports inside. Choose Open bottom, or cut the face through, so they can come out.");
-      else warnings.push("The inside of the dome needs supports: the file turns on tree supports from the build plate (they grow inside the cavity and come out through the opening)." + (bowl ? " Print the lid on its flat rim." : ""));
+      if (p.style === "hollow" && p.opening === "closed") {
+        warnings.push("The inside of the dome needs supports: the file allows automatic tree supports to start on the inner floor. Remove them through the cut-through face or lattice openings. Inspect the sliced preview and keep this removal access clear.");
+      } else warnings.push("The inside of the dome needs supports: the file turns on tree supports from the build plate (they grow inside the cavity and come out through the opening)." + (bowl ? " Print the lid on its flat rim." : ""));
     }
     if (p.style === "hollow" && p.opening === "bottom") {
       const fit = tealightFit(p);
@@ -273,10 +281,11 @@ export default async function build(p, ctx) {
     const span = Math.max(right - tall.min[0], tall.max[1] - tall.min[1]);
     if (span > BED_WARN) warnings.push(`The parts laid out side by side are about ${Math.round(span)} mm wide; check that they fit your printer's bed or split them in the slicer.`);
 
-    // Slicer options embedded in the 3MF: a hollow dome needs supports (from the bed only, inside
-    // the cavity), and a vase is meant for spiral vase mode. Both are the customer's to change.
+    // Closed accessible cavities have a solid floor: roof supports must be
+    // allowed to start on it. Bottom-open cavities can grow supports from bed.
+    // A vase is meant for spiral vase mode. Slicer settings remain editable.
     const slicerSettings = {};
-    if (hollow) Object.assign(slicerSettings, { enable_support: "1", support_type: "tree(auto)", support_on_build_plate_only: "1" });
+    if (hollow) Object.assign(slicerSettings, { enable_support: "1", support_type: "tree(auto)", support_on_build_plate_only: p.style === "hollow" && p.opening === "closed" ? "0" : "1" });
     if (vase) Object.assign(slicerSettings, { spiral_mode: "1" });
     ok = true;
     const label = p.face !== "none" && !vase ? ` ${p.face}` : "";

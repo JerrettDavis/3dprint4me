@@ -120,7 +120,7 @@ test("advanced fields hide in Simple mode but remain in the schema, validated an
 
 test("other generators have no advanced fields and keep every control", async () => {
   const { GENERATORS } = await import("../../public/assets/js/customize/registry.js");
-  for (const g of Object.values(GENERATORS)) if (!["pumpkin", "gridfinity-base", "gridfinity-bin", "infinity-fidget", "skull-keychain", "skeleton-figure"].includes(g.id)) assert.equal(hasAdvanced(g), false, g.id);
+  for (const g of Object.values(GENERATORS)) if (!["pumpkin", "gridfinity-base", "gridfinity-bin", "infinity-fidget", "skull-keychain", "skeleton-figure", "holiday-spinner", "holiday-flexi", "holiday-countdown", "christmas-tree", "winter-scene-kit", "holiday-gift-box"].includes(g.id)) assert.equal(hasAdvanced(g), false, g.id);
   const route = GENERATORS["route-shield"];
   assert.doesNotMatch(renderFormHtml(route, validateParams(route, {}).value, { advanced: false }), /data-field="top_text" hidden/);
 });
@@ -144,7 +144,7 @@ const MATRIX = [
   ["solid, knitted", { decoration: "knit" }, ["Pumpkin", "Face", "Cheeks", "Stem"], 4],
   ["hollow open bottom, cut-through face", { style: "hollow", opening: "bottom", face: "traditional", face_style: "cutout", multicolor: false, stem: "peg", diameter_mm: 110 }, ["Pumpkin", "Stem"], 1],
   ["hollow open bottom, inlay face, fused stem", { style: "hollow", opening: "bottom", diameter_mm: 100 }, ["Pumpkin", "Face", "Cheeks", "Stem"], 4],
-  ["hollow sealed", { style: "hollow", opening: "closed", face: "none" }, ["Pumpkin", "Stem"], 2],
+  ["hollow sealed with accessible cutout", { style: "hollow", opening: "closed", face: "traditional", face_style: "cutout" }, ["Pumpkin", "Stem"], 2],
   ["hollow open top", { style: "hollow", opening: "top", face: "spooky", face_style: "cutout", multicolor: false }, ["Pumpkin"], 1],
   ["hollow lattice diamonds", { style: "hollow", decoration: "lattice", face: "none", diameter_mm: 120, multicolor: false, stem: "peg" }, ["Pumpkin", "Stem"], 1],
   ["hollow lattice circles", { style: "hollow", decoration: "lattice", lattice_shape: "round", face: "none", diameter_mm: 120, multicolor: false }, ["Pumpkin"], 1],
@@ -335,8 +335,9 @@ test("notes: tealight size, supports, vase mode and sealed shells", async () => 
   assert.ok(tea.out.warnings.some(w => /tree supports from the build plate/.test(w)));
   const vase = await make({ style: "vase" });
   assert.ok(vase.out.warnings.some(w => /Spiral vase/.test(w)));
-  const sealed = await make({ style: "hollow", opening: "closed", face: "none", stem: "none" });
-  assert.ok(sealed.out.warnings.some(w => /traps its print supports/.test(w)));
+  const sealed = check({ style: "hollow", opening: "closed", face: "none", stem: "none" });
+  assert.equal(sealed.ok, false);
+  assert.ok(sealed.fieldErrors.opening, 'inaccessible internal supports must be rejected');
   const wide = await make({ style: "bowl", wall_mm: 2.4, face: "none", stem: "peg", diameter_mm: 180 });
   assert.ok(wide.out.warnings.some(w => /fit your printer's bed/.test(w)));
 });

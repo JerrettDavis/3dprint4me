@@ -243,8 +243,8 @@ test("a smaller QR keeps the quiet zone and works with a frame", async () => {
 });
 
 test("marginal cell sizes warn; unprintable ones fail with a readable error that never repeats the secrets", async () => {
-  // A keychain at 50 % is marginal (cells between 0.6 and 1.0 mm) for a short payload.
-  const marginal = await build(paramsFor({ format: "keychain", ssid: "A", password: "abcdefgh", qr_scale_pct: 50 }), { wasm, font: null });
+  // A keychain at 55 % is marginal (cells between 0.6 and 1.0 mm) for a short payload.
+  const marginal = await build(paramsFor({ format: "keychain", ssid: "A", password: "abcdefgh", qr_scale_pct: 55 }), { wasm, font: null });
   try {
     assert.ok(marginal.warnings.some(w => /Each QR cell is .* mm/.test(w)), marginal.warnings.join("|"));
   } finally { freeAll(marginal); }

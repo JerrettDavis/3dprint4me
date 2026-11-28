@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { PRODUCTS } from '../../public/assets/js/catalogue/products.js';
 import { catalogueRenderRecipes } from '../../scripts/catalogue-render-recipes.mjs';
+import { isCurrentProduct } from '../../public/assets/js/catalogue/contract.js';
+import { latestProducts } from '../../public/assets/js/catalogue/views.js';
 import { productRenderInputHash } from '../../scripts/product-render-inputs.mjs';
 
 test('all shipped gallery views match the current exact configuration, studio, mesh and image receipts', async () => {
@@ -12,7 +14,7 @@ test('all shipped gallery views match the current exact configuration, studio, m
   const studio = createHash('sha256').update(await readFile(new URL('../../scripts/render-products.py', import.meta.url))).digest('hex');
   assert.equal(receipt.inputSha256, await productRenderInputHash(), 'rebuild media after geometry inputs change');
   const recipes = catalogueRenderRecipes(PRODUCTS);
-  assert.equal(recipes.length, PRODUCTS.filter(p => p.status === 'published').length * 2);
+  assert.equal(recipes.length, latestProducts(PRODUCTS).filter(isCurrentProduct).filter(p => p.status === 'published').length * 2);
   for (const recipe of recipes) {
     const evidence = receipt.renders.find(r => r.id === recipe.id);
     assert.ok(evidence, recipe.id);

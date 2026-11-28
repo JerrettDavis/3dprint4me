@@ -1,6 +1,6 @@
-import { contrastRatio } from "../color.js?v=aedca5e5a0dd9e90";
-import { findFont, FONT_SPEC } from "../fonts.js?v=aedca5e5a0dd9e90";
-import { PRODUCT_MEDIA } from "../product-media.js?v=aedca5e5a0dd9e90";
+import { contrastRatio } from "../color.js?v=ba42b60aea0613da";
+import { findFont, FONT_SPEC } from "../fonts.js?v=ba42b60aea0613da";
+import { PRODUCT_MEDIA } from "../product-media.js?v=ba42b60aea0613da";
 
 const designs = [
   { id: "snowman", group: "Solid winter scenes", label: "Snowman", blurb: "A scarf, a top hat and falling snow.", params: {} },
@@ -26,7 +26,7 @@ const cutThrough = option("cut-through", "Cut through");
 const hasYear = p => Boolean(p.year?.trim());
 
 export default {
-  id: "holiday-ornament", version: 3, title: "Holiday ornament",
+  id: "holiday-ornament", version: 4, title: "Holiday ornament",
   blurb: "Personalize winter scenes, openwork ornaments and photo frames with a cursive name and optional year.",
   category: "seasonal", origin: "house",
   rights: { publishable: true, note: "Original house vector geometry; no external artwork or meshes are used." },
@@ -42,7 +42,7 @@ export default {
     name_finish: { type: "enum", label: "Name finish", options: [raised, cutThrough], default: "raised", randomize: false, help: "Cut-through lettering uses small stencil bridges to keep enclosed centers attached.", group: "text", section: "design" },
     year: { type: "text", label: "Year (optional)", max: 4, default: "", optional: true, randomize: false, help: "Enter four digits, or leave blank for no year.", group: "text", section: "design" },
     year_side: { type: "enum", label: "Year placement", options: [option("front", "Below the name"), option("rear", "On the back")], default: "front", randomize: false, visibleWhen: hasYear, group: "text", section: "design" },
-    year_finish: { type: "enum", label: "Year finish", options: [raised, option("engraved", "Engraved"), cutThrough], default: "raised", randomize: false, visibleWhen: hasYear, help: "Raised rear lettering needs supports on the back only. Cut-through lettering reads backward from the other side.", group: "text", section: "design" },
+    year_finish: { type: "enum", label: "Year finish", options: [raised, option("engraved", "Engraved"), cutThrough], default: "raised", randomize: false, visibleWhen: hasYear, help: "Use Engraved or Cut through for a year on the back so the ornament stays flat on the bed. Cut-through lettering reads backward from the other side.", group: "text", section: "design" },
     diameter_mm: { type: "number", label: "Round body diameter", min: 70, max: 100, step: 5, default: 80, help: "Not including the ribbon loop. The opening is 5 mm wide.", group: "shape", section: "size" },
     plate_color: { type: "color", label: "Ornament color", default: "#80253f", group: "colors", section: "colors" },
     snow_color: { type: "color", label: "Lettering and snow color", default: "#fff5db", group: "colors", section: "colors" },
@@ -51,6 +51,7 @@ export default {
   rules(o) {
     const fieldErrors = {};
     if (hasYear(o) && !/^[0-9]{4}$/.test(o.year.trim())) fieldErrors.year = "Enter a four-digit year.";
+    if (hasYear(o) && o.year_side === "rear" && o.year_finish === "raised") fieldErrors.year_finish = "Raised rear years lift the ornament off the print bed. Choose Engraved or Cut through for a flat back.";
     for (const [key, label] of [["snow_color", "Lettering and snow"], ["accent_color", "Scene accent"]]) {
       if (key === "accent_color" && isOpenwork(o.scene)) continue;
       if (o[key] && o.plate_color && contrastRatio(o[key], o.plate_color) < 3) {
@@ -59,7 +60,7 @@ export default {
     }
     return { errors: Object.values(fieldErrors), fieldErrors };
   },
-  errorField: message => message.startsWith("The name") ? "name" : message.startsWith("The year") ? "year" : null,
+  errorField: message => message.startsWith("Raised rear") ? "year_finish" : message.startsWith("The name") ? "name" : message.startsWith("The year") ? "year" : null,
   presets: Object.fromEntries(designs.map(d => [d.id, d.params])),
   defaultDesign: "snowman",
   designs
