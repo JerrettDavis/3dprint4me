@@ -53,7 +53,9 @@ export default function build(p,{wasm,presentation=false}) {
         const part=layout.parts.find(item=>item.name===`Tier ${i+1}`),radius=part.radius;
         const height=d.tierHeight,bevel=Math.min(2,height*.3);
         const lower=fluted(radius*.96,8,.22,i*.3),profile=fluted(radius,8,.22,i*.3);
-        let tier=union([taper(lower,bevel,0,1/.96),taper(profile,height-bevel,bevel,5.2/radius)]);
+        // Carry the next bough on a broad shoulder instead of tapering every
+        // tier to a tiny cone tip. The inset still leaves a readable branch lip.
+        let tier=union([taper(lower,bevel,0,1/.96),taper(profile,height-bevel,bevel,part.shoulderRadius/radius)]);
         tier=t(tier.subtract(socket()));
         if(i<p.tiers-1)tier=union([tier,peg(height)]);
         else if(p.topper==='star')tier=t(tier.subtract(starSlot(height)));

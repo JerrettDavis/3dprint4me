@@ -1,4 +1,4 @@
-import { SITE_CONFIG, SERVICE_LABELS } from "./config.js?v=b635b798034dbb03";
+import { SITE_CONFIG, SERVICE_LABELS } from "./config.js?v=2ae09e45f99a7243";
 
 const money = new Intl.NumberFormat(SITE_CONFIG.defaults.locale, {
   style: "currency",

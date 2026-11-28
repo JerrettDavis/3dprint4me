@@ -1477,7 +1477,7 @@ def test_holiday_gift_box_offline_export_and_fit_sample(page: Page, base_url: st
     page.context.set_offline(False)
 
 
-@pytest.mark.parametrize("scene,label,count", [("reindeer-sleigh", "Reindeer and sleigh", 10), ("gingerbread-house", "Gingerbread house", 8), ("winter-village", "Winter village", 22)])
+@pytest.mark.parametrize("scene,label,count", [("reindeer-sleigh", "Reindeer and sleigh", 11), ("gingerbread-house", "Gingerbread house", 8), ("winter-village", "Winter village", 22)])
 def test_winter_scene_kit_offline_print_layout_and_assembled_preview(page: Page, base_url: str, scene: str, label: str, count: int) -> None:
     import zipfile
     page.goto(f"{base_url}/customize/g/winter-scene-kit/")

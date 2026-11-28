@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "inputSha256": "98aba82eed3b96ba9237812db53001d3a3e63a6e85a575c128973bf9644db9de",
+  "inputSha256": "eafadd58a52a554c05a1aa1b4323e48b6883d8db13c8f9860dde468054932fb3",
   "renders": [
     {
       "id": "holiday-gift-box",
@@ -90,9 +90,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "555df67b55bbb99b981725b3a45fdf769b822c21b3cd2cb91434b34138987240",
+      "meshSha256": "b7b535bfcc98849ffc42dab7b947d9918964dc0040a08a1c177ef5cdf0d2d345",
       "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "4082db014f7b4dcf7feab202e77e8f2937cd8a4859bfede5754321c5fc75f96d"
+      "sha256": "c5e6beba27df90fb481555d2c4fe03d07c7432869b6e9db2570588c4c3936e6f"
     },
     {
       "id": "winter-scene-kit-gingerbread-house",
@@ -151,9 +151,9 @@
         "azimuth": -65
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "3f42b04ccd36de1af334424676210c772f1e7156803837dc989d8cd7cb39f573",
+      "meshSha256": "9f57d0022303d49ca8d3b749877a89cf925c16beb6e64975656ba17bae58d3c2",
       "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "45e1b5413d4ccaa8538613d4b593ee4bc347f7516e3d979c558620b419180d93"
+      "sha256": "65a7e221ccadab2136184534a69eca66357a1526edfe21362e19285ed64266d4"
     },
     {
       "id": "christmas-tree-spiral",
@@ -289,13 +289,13 @@
       "recipe": {
         "id": "holiday-flexi",
         "params": {},
-        "elevation": 65,
-        "azimuth": -90
+        "elevation": 70,
+        "azimuth": 180
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "7bc750547b21a3bc450113ae9dee2abe564d35a134c46df4d054bbdee9f8d8aa",
+      "meshSha256": "f57c1673a5705697287cc7375dadb31389597522b00d4a6f39be64289b5010d6",
       "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "b6dbbad43261bd1945ce2d6329a81eb7df3f673668a61306a1a51759b4b95f3b"
+      "sha256": "b7d20505cad025e0574fc5868b0ae75c68741fa9938a1e5d16dbaf8c55e20c21"
     },
     {
       "id": "holiday-flexi-snowman",
@@ -311,9 +311,9 @@
         "azimuth": 180
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "553e459b0e0cd0e9a1713f4c854488e614ed28c2309cc0bc7e7a99cf7f5cd3f9",
+      "meshSha256": "755cb40444ab0fd5db090eb8cb9ae5e55bb341022a4c8d30286dbbba3d81c217",
       "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "48aefb9e00259aa360c6f05e82158ba1f9f07dd67f02d1b98997c5a0e7c3aa50"
+      "sha256": "c6769b80f2374b4959b3e8bd4199e36fcf2415e477c138f6ed41365511dab987"
     },
     {
       "id": "holiday-flexi-gingerbread",
@@ -330,9 +330,9 @@
         "azimuth": 180
       },
       "renderer": "Blender Cycles",
-      "meshSha256": "ba16d7c8cd4577f0327e80953cdb457c5e7981a64e9422f76be6ec4dac0d6b0c",
+      "meshSha256": "5f35a439236ba6410e1e9266ae406431d8641ae91321ccfc8b6c1d14c9da6d58",
       "studioSha256": "1a3f9f01c6e450e5620a6d7286d29005f6328d16788bd757d25067fae169d66d",
-      "sha256": "52e395e318ce7140e8f5baa6e47ead9c37d5ddd578501abfb3c87a2c2f8df5c0"
+      "sha256": "f41173efefc931fb46b9ae2376fad8e0965ef06eaeefe270f539f3f91783c1b6"
     },
     {
       "id": "holiday-flexi-fit-sample",

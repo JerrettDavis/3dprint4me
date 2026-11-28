@@ -1,4 +1,4 @@
-import { compileVaseProfile } from './vase-shape.js?v=b635b798034dbb03';
+import { compileVaseProfile } from './vase-shape.js?v=2ae09e45f99a7243';
 
 export const VASE_PATTERNS = Object.freeze(['smooth', 'ripple', 'dune', 'scales', 'cells', 'zigzag', 'fractal']);
 const TAU = 2 * Math.PI;

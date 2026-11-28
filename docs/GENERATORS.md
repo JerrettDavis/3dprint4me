@@ -955,6 +955,8 @@ existing generators. No runtime provider/model downloads are introduced.
   into the top. Print the peg/socket and star-tab fit samples first. Total height
   includes the removable star. Continuous spiral/ribbed trees print upright on
   a full-width plinth; slope and twist combinations are limited for printability.
+  Layered boughs carry broad shoulders beneath the next tier; their upper radius
+  follows that next bough rather than narrowing each tier to a cone tip.
   LED lighting is available only for continuous styles. LED recesses are open
   underneath, include a cylindrical light envelope and a sloping internal roof,
   and leave at least 2 mm of surrounding material. No light is supplied; never
@@ -980,6 +982,9 @@ existing generators. No runtime provider/model downloads are introduced.
   color volumes avoid unstable coincident exterior skins. Legs, arms and antlers
   are shaped details; only torso sections articulate, with limited bend travel.
   The fit coupon retains the original full-size joint mechanics.
+  Reindeer refinements use a slimmer torso, tapered muzzle, pointed ears and
+  distinct cream antlers. The scene deer has a separately colored nose using the
+  existing accent color; it remains a backed, relief-up piece with keyed feet.
 - Spinners use original opposed ball axles with alternating X/Y axes. Moving
   bodies stay within spherical envelopes about their axles. Geometry tests cover
   full rotations; retained heads start on flat bed contacts. The minimum nominal

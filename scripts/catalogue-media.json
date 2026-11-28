@@ -48,10 +48,10 @@
     "dimensionsMm": [
       140,
       50.4,
-      78.8
+      85.602
     ],
     "configurationSha256": null,
-    "imageSha256": "4082db014f7b4dcf7feab202e77e8f2937cd8a4859bfede5754321c5fc75f96d"
+    "imageSha256": "c5e6beba27df90fb481555d2c4fe03d07c7432869b6e9db2570588c4c3936e6f"
   },
   "winter-scene-kit-gingerbread-house": {
     "dimensionsMm": [
@@ -87,7 +87,7 @@
       120
     ],
     "configurationSha256": null,
-    "imageSha256": "45e1b5413d4ccaa8538613d4b593ee4bc347f7516e3d979c558620b419180d93"
+    "imageSha256": "65a7e221ccadab2136184534a69eca66357a1526edfe21362e19285ed64266d4"
   },
   "christmas-tree-spiral": {
     "dimensionsMm": [
@@ -165,10 +165,10 @@
     "dimensionsMm": [
       100,
       50,
-      14
+      16
     ],
     "configurationSha256": null,
-    "imageSha256": "b6dbbad43261bd1945ce2d6329a81eb7df3f673668a61306a1a51759b4b95f3b"
+    "imageSha256": "b7d20505cad025e0574fc5868b0ae75c68741fa9938a1e5d16dbaf8c55e20c21"
   },
   "holiday-flexi-snowman": {
     "dimensionsMm": [
@@ -177,7 +177,7 @@
       11.2
     ],
     "configurationSha256": null,
-    "imageSha256": "48aefb9e00259aa360c6f05e82158ba1f9f07dd67f02d1b98997c5a0e7c3aa50"
+    "imageSha256": "c6769b80f2374b4959b3e8bd4199e36fcf2415e477c138f6ed41365511dab987"
   },
   "holiday-flexi-gingerbread": {
     "dimensionsMm": [
@@ -186,7 +186,7 @@
       9.556
     ],
     "configurationSha256": null,
-    "imageSha256": "52e395e318ce7140e8f5baa6e47ead9c37d5ddd578501abfb3c87a2c2f8df5c0"
+    "imageSha256": "f41173efefc931fb46b9ae2376fad8e0965ef06eaeefe270f539f3f91783c1b6"
   },
   "holiday-flexi-fit-sample": {
     "dimensionsMm": [

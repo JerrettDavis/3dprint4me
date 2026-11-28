@@ -37,7 +37,7 @@ export default function build(p,{wasm}) {
         const ml=i>0?50*k*.075:0,mr=!last?50*k*.075:0;
         const cell=prism(t(CrossSection.ofPolygons([[left+ml,-50*k],[right-mr,-50*k],[right,0],[right-mr,50*k],[left+ml,50*k],[left,0]])),30*k);
         let torso=t((snow?dome((left+right)/2,0,(right-left)/2,breadth,8.8*k)
-          :dome((torsoStart+finish)/2,0,(finish-torsoStart)/2,L*(cookie?.145:.155),cookie?6.5*k:9*k,{power:cookie?2.7:2,surface:(u,v)=>.6*k*Math.exp(-v*v*3)*Math.cos(u*3)})).intersect(cell));
+          :dome((torsoStart+finish)/2,0,(finish-torsoStart)/2,L*(cookie?.145:.135),cookie?6.5*k:8*k,{power:cookie?2.7:2,surface:(u,v)=>.6*k*Math.exp(-v*v*3)*Math.cos(u*3)})).intersect(cell));
         // Preserve the exact joint's moving partner, expanded by the selected
         // gap. This lets full haunch/chest shells surround the mechanism.
         const exclusions=[];
@@ -91,8 +91,8 @@ export default function build(p,{wasm}) {
         }
         if(last) {
           const headStart=snow?left+1.5*k:L*.7;
-          const hx=snow?(L+headStart)/2:L*.85,hy=0,rx=snow?(L-headStart)/2:L*.15;
-          const ry=snow?Math.min(L*.145,rx*.9):L*(cookie?.155:.15);
+          const hx=snow?(L+headStart)/2:L*(cookie?.85:.81),hy=0,rx=snow?(L-headStart)/2:L*(cookie?.15:.13);
+          const ry=snow?Math.min(L*.145,rx*.9):L*(cookie?.155:.118);
           let neck=limb([snow?seg.start+1:seg.end-1,0],[hx-3*k,0],snow?12*k:cookie?10*k:11*k,snow?7*k:6*k);
           if(snow) {neck=t(neck.intersect(cell));if(exclusions.length)neck=t(neck.subtract(union3(exclusions)));}
           structural.push(neck);
@@ -109,8 +109,8 @@ export default function build(p,{wasm}) {
           }}));
           for(const side of [-1,1]) {
             const ey=side*ry*.43;
-            face.push(ellipse(hx+rx*.17,ey,1.8*k,2.2*k));
-            trim.push(ellipse(hx+rx*.23,ey+side*.55*k,.65*k,.65*k));
+            face.push(ellipse(hx+rx*.17,ey,(snow||cookie?1.8:1.35)*k,(snow||cookie?2.2:1.85)*k));
+            trim.push(ellipse(hx+rx*.23,ey+side*.45*k,(snow||cookie?.65:.42)*k,(snow||cookie?.65:.42)*k));
           }
           // Curved smile, not a rectangular mouth stripe.
           const smile=[];
@@ -118,23 +118,28 @@ export default function build(p,{wasm}) {
             const v=-.52+j/13*1.04,y=v*ry;
             smile.push(ellipse(hx-rx*(.52-.3*(v/.52)**2),y,.65*k,.75*k));
           }
-          face.push(union2(smile));
+          if(snow||cookie)face.push(union2(smile));
           if(!snow&&!cookie) {
-            trim.push(ellipse(hx-rx*.4,0,rx*.42,ry*.6));
-            raised.push({kind:'nose',solid:dome(hx-rx*.38,0,3.1*k,3.8*k,14*k)});
+            // A separate pear-shaped muzzle gives the face a real profile.
+            structural.push(dome(hx-rx*.46,0,rx*.54,ry*.56,11.2*k,{power:1.6}));
+            trim.push(ellipse(hx-rx*.46,0,rx*.54,ry*.56));
+            raised.push({kind:'nose',solid:dome(hx-rx*.59,0,3.0*k,3.3*k,16*k,{power:2.2})});
             for(const side of [-1,1]) {
-              const ear=[L*.86,side*L*.185];
-              structural.push(dome(...ear,6.5*k,5*k,4.6*k,{angle:side*32}));
-              trim.push(ellipse(...ear,3.8*k,2.6*k));
-              // Rounded tapered branches have wide roots, not thin extruded sticks.
-              const a=[L*.94,side*L*.068],b=[L*.965,side*L*.14],c=[L*.965,side*L*.208];
-              structural.push(limb(a,b,4.4*k,4.3*k),limb(b,c,3.7*k,3.6*k));
-              structural.push(limb([L*.957,side*L*.126],[L*.925,side*L*.167],3.6*k,3.6*k));
-              structural.push(limb([L*.965,side*L*.173],[L*.985,side*L*.19],3*k,3*k));
+              const ear=[L*.835,side*L*.155];
+              structural.push(dome(...ear,7.4*k,3.7*k,4.7*k,{power:1.35,angle:side*50}));
+              trim.push(t(t(ellipse(0,0,4.7*k,1.7*k).rotate(side*50)).translate(ear)));
+              const a=[L*.895,side*L*.065],b=[L*.945,side*L*.112],c=[L*.982,side*L*.170];
+              const antler=(start,end,width,height)=>{structural.push(limb(start,end,width*k,height*k));trim.push(beam(start,end,width*k));};
+              antler(a,b,4.1,4);antler(b,c,3.1,3.1);
+              antler([L*.925,side*L*.092],[L*.958,side*L*.065],2.9,2.9);
+              antler([L*.947,side*L*.115],[L*.979,side*L*.112],2.8,2.8);
+              antler([L*.966,side*L*.145],[L*.968,side*L*.202],2.8,2.8);
+              // Rounded rack tips set the actual requested overall length.
+              structural.push(dome(L-1.5*k,side*L*.170,1.5*k,1.5*k,2.8*k));
+              trim.push(ellipse(L-1.5*k,side*L*.170,1.5*k,1.5*k));
             }
-            // A sculpted folded collar covers the neck without touching its joint.
-            raised.push({kind:'accent',solid:dome(L*.69,0,2.8*k,11*k,7.4*k)});
-            accent.push(ellipse(L*.70,-L*.065,3*k,6*k));
+            raised.push({kind:'accent',solid:dome(L*.69,0,2.6*k,9.4*k,7.2*k)});
+            accent.push(ellipse(L*.70,-L*.065,2.5*k,5.3*k));
           }else if(snow) {
             // Rounded brim and crown keep the complete hat flat on its back.
             structural.push(dome(L*.96,0,3.3*k,14*k,4.5*k,{power:3}),dome(L*.973,0,2.7*k,9*k,5.3*k,{power:4}));

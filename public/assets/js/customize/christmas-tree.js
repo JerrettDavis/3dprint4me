@@ -21,7 +21,8 @@ export function treePartsLayout(p) {
     add('Base',2*d.radius,2*d.radius);
     for(let i=0;i<p.tiers;i++) {
       const radius=d.radius*(1-i/p.tiers*.86);
-      add(`Tier ${i+1}`,2*radius,2*radius,[0,0,d.baseHeight+i*d.tierHeight],[0,0,0],{radius,index:i});
+      const shoulderRadius=i===p.tiers-1?5.2:Math.max(5.2,d.radius*(1-(i+1)/p.tiers*.86)*.82);
+      add(`Tier ${i+1}`,2*radius,2*radius,[0,0,d.baseHeight+i*d.tierHeight],[0,0,0],{radius,shoulderRadius,index:i});
     }
     if(p.topper==='star')add('Star topper',12,14.1,[0,1.2,d.height-6],[90,0,0],{min:[-6,-8.1]});
   } else {

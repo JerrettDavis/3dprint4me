@@ -110,17 +110,26 @@ export function sceneKitLayout(p) {
   } else {
     const x=-W*.27;
     const deer=upright('Reindeer',[
-      ellipse(-W*.015,W*.225,W*.135,W*.08),ellipse(W*.09,W*.3,W*.06,W*.12),
-      ellipse(-W*.085,W*.16,W*.05,W*.085),ellipse(W*.05,W*.15,W*.031,W*.08),
-      ellipse(W*.13,W*.39,W*.065,W*.065),ellipse(W*.18,W*.375,W*.045,W*.032),
-      ellipse(W*.09,W*.445,W*.04,W*.018),ellipse(-W*.15,W*.265,W*.045,W*.022),
-      [[-W*.107,0],[-W*.063,0],[-W*.068,W*.215],[-W*.112,W*.215]],[[W*.036,0],[W*.084,0],[W*.069,W*.225],[W*.021,W*.225]],
-      ellipse(-W*.085,W*.018,W*.032,W*.018),ellipse(W*.06,W*.018,W*.032,W*.018),
-      beam([W*.13,W*.43],[W*.10,W*.535],3),beam([W*.11,W*.49],[W*.065,W*.51],3),
-      beam([W*.13,W*.43],[W*.20,W*.515],3),beam([W*.17,W*.48],[W*.215,W*.47],3),
-      ellipse(W*.10,W*.535,1.5,1.5),ellipse(W*.065,W*.51,1.5,1.5),ellipse(W*.20,W*.515,1.5,1.5),ellipse(W*.215,W*.47,1.5,1.5)
-    ],x,0);
-    deer.kind='deer';mount(deer,x,0,[-W*.085,W*.06],6);
+        ellipse(-W*.023,W*.243,W*.132,W*.074),ellipse(-W*.087,W*.19,W*.049,W*.078),
+        ellipse(W*.063,W*.277,W*.049,W*.091),
+        [[W*.025,W*.265],[W*.055,W*.365],[W*.10,W*.445],[W*.143,W*.421],[W*.116,W*.323],[W*.103,W*.224]],
+        ellipse(W*.127,W*.408,W*.048,W*.067),ellipse(W*.181,W*.379,W*.047,W*.026),
+        [[W*.098,W*.439],[W*.035,W*.494],[W*.055,W*.45],[W*.095,W*.422]],
+        [[W*.139,W*.441],[W*.194,W*.479],[W*.18,W*.437],[W*.15,W*.417]],
+        [[-W*.13,W*.273],[-W*.18,W*.299],[-W*.165,W*.263],[-W*.13,W*.248]],
+        [[-W*.112,W*.209],[-W*.068,W*.205],[-W*.082,W*.117],[-W*.071,W*.032],[-W*.099,W*.018],[-W*.113,W*.113]],
+        [[W*.036,W*.225],[W*.074,W*.218],[W*.055,W*.109],[W*.073,W*.021],[W*.046,W*.016],[W*.032,W*.111]],
+        ellipse(-W*.085,W*.018,W*.032,W*.018),ellipse(W*.06,W*.018,W*.032,W*.018),
+        rect(-W*.085,W*.009,6,W*.018),rect(W*.06,W*.009,6,W*.018),
+        beam([W*.102,W*.451],[W*.077,W*.527],W*.025),beam([W*.077,W*.527],[W*.045,W*.59],W*.019),
+        beam([W*.083,W*.509],[W*.035,W*.53],W*.019),beam([W*.064,W*.555],[W*.018,W*.57],W*.017),
+        beam([W*.139,W*.45],[W*.178,W*.516],W*.025),beam([W*.178,W*.516],[W*.193,W*.572],W*.019),
+        beam([W*.166,W*.497],[W*.213,W*.513],W*.019),beam([W*.184,W*.54],[W*.224,W*.55],W*.017)
+      ].map(points=>{
+        const area=points.reduce((sum,[x,y],i)=>{const next=points[(i+1)%points.length];return sum+x*next[1]-next[0]*y;},0);
+        return area<0?points.slice().reverse():points;
+      }),x,0);
+      deer.kind='deer';mount(deer,x,0,[-W*.085,W*.06],6);
     const sleighX=W*.24,runnerY=W*.062,seatHeight=W*.115,half=W*.165;
     for(const [suffix,y] of [['near',-runnerY],['far',runnerY]]) {
       const side=upright(`Sleigh ${suffix} side`,[

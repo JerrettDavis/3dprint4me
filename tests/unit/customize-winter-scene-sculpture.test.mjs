@@ -110,7 +110,7 @@ test('endpoint exports keep complete backed pieces and clear assembled neighbors
     const checked=validateParams(definition,{scene,...endpoint});assert.ok(checked.ok,checked.errors.join('; '));
     const layout=sceneKitLayout(checked.value),print=await build(checked.value,{wasm}),display=await build(checked.value,{wasm,presentation:true});
     try {
-      assert.equal(print.solids.length,layout.parts.length);
+      assert.equal(print.solids.length,layout.parts.length+(scene==='reindeer-sleigh'?1:0));
       for(let i=0;i<print.solids.length;i++) {
         const solid=print.solids[i].solid,b=solid.boundingBox(),name=`${scene}/${endpoint.width_mm}/${print.solids[i].name}`;
         assert.equal(solid.status(),'NoError',name);assert.ok(solid.volume()>1,name);

@@ -26,6 +26,7 @@ export default async function build(p,{wasm,font,presentation=false}) {
       const outline=t(CrossSection.union(part.polygons.map(polygon))),features=[];
       let solid=extrude(outline,part.present?.height||thickness);
       const recesses=[],surfaceCuts=[];
+      let deerNose=null;
       if(part.architecture) {
         const a=part.architecture,{w,h,rise}=a,frame=Math.max(.8,Math.min(1.3,w*.025));
         const framed=(shape,inner)=>{
@@ -97,19 +98,23 @@ export default async function build(p,{wasm,font,presentation=false}) {
       } else if(part.kind==='snow-base') {
         for(const x of [-W*.43,0,W*.43])features.push(orb(x,layout.baseDepth*.49,thickness-.45,W*.075,2.3,1.7));
       } else if(part.kind==='deer') {
-        features.push(orb(-W*.015,W*.225,thickness-.4,W*.131,W*.078,W*.056));
-        features.push(orb(-W*.085,W*.16,thickness-.3,W*.049,W*.081,W*.04));
-        features.push(orb(W*.05,W*.15,thickness-.25,W*.03,W*.077,W*.028));
-        features.push(orb(W*.085,W*.30,thickness-.3,W*.058,W*.108,W*.043));
-        features.push(orb(W*.13,W*.39,thickness-.3,W*.064,W*.063,W*.048));
-        features.push(orb(W*.18,W*.375,thickness+W*.022,W*.044,W*.03,W*.032));
-        for(const x of [-W*.085,W*.06])features.push(orb(x,W*.022,thickness+.1,W*.03,W*.021,2.3));
-        // Collar, ear inset, eye and nose are substantial printable details.
-        features.push(extrude(polygon([[W*.045,W*.32],[W*.105,W*.30],[W*.12,W*.322],[W*.055,W*.343]]),3,thickness+.4));
-        recesses.push(extrude(ellipse(W*.145,W*.405,1.15,1.15),20,thickness+W*.032));
-        recesses.push(extrude(ellipse(W*.087,W*.444,W*.021,W*.006),20,thickness-.6));
-        recesses.push(extrude(ellipse(W*.205,W*.382,1.1,1.1),20,thickness+W*.035));
-      } else if(part.kind==='sleigh-side') {
+          features.push(orb(-W*.023,W*.243,thickness-.4,W*.13,W*.072,W*.055));
+          features.push(orb(-W*.087,W*.19,thickness-.3,W*.047,W*.076,W*.039));
+          features.push(orb(W*.063,W*.277,thickness-.3,W*.047,W*.088,W*.038));
+          features.push(orb(W*.091,W*.35,thickness-.3,W*.036,W*.083,W*.035));
+          features.push(orb(W*.127,W*.408,thickness-.3,W*.046,W*.065,W*.042));
+          features.push(orb(W*.181,W*.379,thickness+W*.018,W*.045,W*.024,W*.026));
+          features.push(orb(W*.216,W*.381,thickness+W*.02,W*.014,W*.014,W*.023));
+          for(const x of [-W*.085,W*.06]) {
+            features.push(orb(x,W*.018,thickness+.1,W*.03,W*.017,2.3));
+            recesses.push(extrude(rectangle(x,W*.013,.8,W*.02),20,thickness+1.2));
+          }
+          features.push(orb(W*.145,W*.427,thickness+W*.012,W*.016,W*.012,W*.021));
+          recesses.push(extrude(ellipse(W*.149,W*.423,1.05,1.05),20,thickness+W*.023));
+          recesses.push(extrude(polygon([[W*.102,W*.446],[W*.053,W*.477],[W*.073,W*.445]]),20,thickness-.6));
+          recesses.push(extrude(polygon([[W*.151,W*.445],[W*.181,W*.463],[W*.171,W*.441]].reverse()),20,thickness-.6));
+          recesses.push(extrude(rectangle(W*.188,W*.368,W*.032,.8),20,thickness+W*.029));
+        } else if(part.kind==='sleigh-side') {
         features.push(orb(-W*.01,W*.175,thickness-.5,W*.17,W*.085,3.2));
         features.push(orb(-W*.135,W*.235,thickness-.1,W*.025,W*.027,2));
         for(let x=-W*.13;x<W*.12;x+=W*.045)recesses.push(extrude(rectangle(x,W*.158,.8,W*.08),2,thickness+1.5));
@@ -153,6 +158,14 @@ export default async function build(p,{wasm,font,presentation=false}) {
         const components=solid.decompose().map(t);
         solid=t(Manifold.compose(components.filter(component=>Math.abs(component.volume())>.001)));
       }
+      if(part.kind==='deer') {
+        deerNose=t(solid.intersect(extrude(rectangle(W*.25,W*.38,W*.10,W*.08),30)));
+        solid=t(solid.subtract(deerNose));
+        // The material cut can leave zero-volume coincident faces at the lip.
+        // Preserve every real component; discard only numerical remnants.
+        const components=solid.decompose().map(t);
+        solid=t(Manifold.compose(components.filter(component=>Math.abs(component.volume())>1e-8)));
+      }
       let sign=null;
       if(part===layout.parts[0]&&p.model_kind!=='fit'&&p.name?.trim()) {
         if(!font&&p.font!=='block')throw new Error('The sign font is not loaded. Choose a listed font or try again.');
@@ -174,6 +187,7 @@ export default async function build(p,{wasm,font,presentation=false}) {
       };
       const colors={main:p.main_color,detail:p.detail_color,snow:p.snow_color||'#f4f0e6',accent:p.accent_color||'#a72e3b'};
       solids.push({name:part.name,color:colors[part.color],solid:place(solid).translate([0,0,0])});
+      if(deerNose)solids.push({name:'Reindeer nose',color:colors.accent,solid:place(deerNose).translate([0,0,0])});
       if(sign)solids.push({name:'Name sign',color:p.sign_color,solid:place(sign).translate([0,0,0])});
     }
     success=true;
