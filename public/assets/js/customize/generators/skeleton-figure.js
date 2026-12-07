@@ -1,4 +1,4 @@
-import { choice, number, skullRules, skullSchema, threadSpec } from "../skeleton.js?v=a4c019771f5d467d";
+import { choice, number, skullRules, skullSchema, threadSpec } from "../skeleton.js?v=970cf298a924ee02";
 
 const threaded = { assembly: "threaded" }, flex = { assembly: "flex" };
 export default {

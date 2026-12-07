@@ -83,3 +83,8 @@ One codebase, one set of backends, a **brand/tenant layer**. No fork.
 - **Before any production deploy:**
   - Mail: `hello@machine4.me` has no MX, so quote emails would bounce. Move the zone to Cloudflare with Email Routing, matching 3dprint4.me and jdhpro.com (records DNS-only, grey cloud), or point the landing page at a working address in the meantime.
   - Visuals: screenshot `sites/machine4me` at 390 and 1440 px in light and dark.
+
+### Fabrication handoff v0.2 (2026-12-07)
+The owner supplied `3dprint4me_Fabrication_Handoff_v0.2.zip` (prototype studio, calibration research, process-aware roadmap). It was extracted to `G:\git\_handoff-v0.2` outside the repos and treated as untrusted data; nothing in it was executed. Private evidence (lab photos, vendor templates, QT branding, native projects) stays out of the repo and `public/`.
+- **PR 1 slice (this branch):** `public/assets/js/fabrication/contract.js` defines the process-discriminated contract (`print-3d`, `laser-marking`, `laser-cutting`, `cnc-milling`). Public results cannot carry executable machine parameters, and CNC geometry cannot carry toolpaths or G-code. No existing generator declares a process, and a test proves they all resolve to `print-3d`.
+- **Not yet done:** PR 2 (operator calibration UI and local-template XCS), PR 3 (medallion/QR and portal generators), PR 4 (laser intake and operator recipe qualification), PR 5 (CNC geometry), PR 6 (unified catalogue). None of the recipes or colors in the handoff are production-qualified.
