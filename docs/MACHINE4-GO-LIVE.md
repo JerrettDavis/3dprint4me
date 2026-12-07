@@ -1,0 +1,54 @@
+# machine4.me go-live runbook
+
+Do these in order. Each step says how to confirm it worked. The end state: `https://machine4.me` serves the landing page from `sites/machine4me`, `hello@machine4.me` reaches your inbox, and jdhpro links to a live site.
+
+## 0. Before anything: merge this branch to `main`
+
+Linking the repo in Vercel deploys the production branch (`main`). The landing site lives in `sites/machine4me`, so this change must be on `main` first or the first build fails with "root directory does not exist". This branch carries only the landing site and its test, so it can merge without waiting on the larger machine4 PR.
+
+## 1. Add the zone to Cloudflare
+
+1. Cloudflare dashboard > Add a site > `machine4.me` (same plan as 3dprint4.me).
+2. When asked, let Cloudflare import existing records, then delete the Namecheap parking records: the `A` record `162.255.119.130` and any URL redirect / `parkingpage` CNAME.
+   Note: the domain currently has **Namecheap email-forwarding records** (MX `eforward1-5.registrar-servers.com` and an SPF `include:spf.efwd.registrar-servers.com`). If you import them, they conflict with Cloudflare Email Routing (step 4). Pick one: delete them and use Cloudflare Email Routing (recommended, matches 3dprint4.me), or keep them and skip step 4. Check Namecheap > Domain > Email Forwarding first to see whether any forward is already set up.
+3. Add the site records, **DNS only (grey cloud)**, not proxied, so Vercel can issue its certificate:
+
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `@` | `216.198.79.1` |
+   | CNAME | `www` | `cname.vercel-dns.com` |
+
+4. Email > Email Routing > enable. Cloudflare adds the MX and SPF records. Add a route `hello@machine4.me` to your own inbox and confirm the verification email.
+5. Cloudflare shows two nameservers (`something.ns.cloudflare.com`). Keep that page open.
+
+## 2. Switch the nameservers at Namecheap
+
+Namecheap > Domain List > `machine4.me` > Manage > Nameservers > **Custom DNS**, and enter the two Cloudflare nameservers. Propagation is usually minutes, sometimes hours.
+
+## 3. Link the repo in Vercel
+
+Vercel > project `machine4me` > Settings > Git > Connect `JerrettDavis/3dprint4me`. Production branch `main`. The project is already set to root directory `sites/machine4me`, no build command, output `public`. Then redeploy. The domain `machine4.me` is already attached to the project.
+
+## 4. Verify everything with one command
+
+```
+node scripts/verify-machine4-live.mjs
+```
+
+It checks Cloudflare nameservers, the A and www records, MX and SPF, HTTPS 200 on the apex and `www`, the security headers, and that the page is the machine4.me landing page rather than a parking page. It exits 0 only if all pass. Re-run it until it does. Before step 1 it fails on purpose (the domain is still on Namecheap parking).
+
+Send a test email to `hello@machine4.me` from another address to confirm mail arrives.
+
+## 5. Only then: merge the jdhpro PR
+
+JDHPro #128 adds footer links to `https://machine4.me`. Merge it **after** step 4 passes, or jdhpro will link visitors to a parking page.
+
+## 6. Afterwards
+
+- Merge or review the larger machine4 PR (3dprint4me #109): brand layer, estimate engine, validation, operations data and generators. None of it is deployed by this runbook.
+- Intake is email-only until an intake architecture is chosen (`api/` is at the 12-function limit; see `docs/MACHINE4-EXPANSION.md`).
+
+## Defaults I chose while you were away
+
+- The landing page quote link is `mailto:hello@machine4.me`, so step 1.4 (Email Routing) is what keeps customer requests from bouncing.
+- The "XTool O1" is not mentioned on the public site: I could not verify that model exists.

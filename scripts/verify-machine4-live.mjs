@@ -1,0 +1,81 @@
+// One-command check that machine4.me is live and correctly configured.
+//   node scripts/verify-machine4-live.mjs            # checks machine4.me
+//   node scripts/verify-machine4-live.mjs example.me # checks another domain
+// Exits 0 only when every check passes. Read-only: it never changes DNS or deployments.
+import dns from "node:dns/promises";
+
+const domain = process.argv[2] || "machine4.me";
+// Vercel's recommended apex records for this project (from its domain config, 2026-12-07).
+const VERCEL_A = new Set(["216.198.79.1", "64.29.17.1", "76.76.21.21"]);
+const VERCEL_CNAME = /vercel-dns(-\d+)?\.com\.?$/;
+
+const results = [];
+const check = async (name, fn) => {
+  try {
+    const detail = await fn();
+    results.push({ name, ok: true, detail });
+  } catch (error) {
+    results.push({ name, ok: false, detail: error.message });
+  }
+};
+const fail = message => { throw new Error(message); };
+
+await check("nameservers are Cloudflare", async () => {
+  const ns = await dns.resolveNs(domain);
+  if (!ns.length || !ns.every(n => /\.ns\.cloudflare\.com\.?$/i.test(n))) fail(`got ${ns.join(", ") || "none"}`);
+  return ns.join(", ");
+});
+
+await check("apex A record points at Vercel", async () => {
+  const a = await dns.resolve4(domain);
+  if (!a.some(ip => VERCEL_A.has(ip))) fail(`got ${a.join(", ")}; expected one of ${[...VERCEL_A].join(", ")}`);
+  return a.join(", ");
+});
+
+await check("www CNAME points at Vercel", async () => {
+  const c = await dns.resolveCname(`www.${domain}`);
+  if (!c.some(v => VERCEL_CNAME.test(v))) fail(`got ${c.join(", ")}`);
+  return c.join(", ");
+});
+
+await check("MX records exist (mail can arrive)", async () => {
+  const mx = await dns.resolveMx(domain);
+  if (!mx.length) fail("no MX records");
+  return mx.map(m => m.exchange).join(", ");
+});
+
+await check("SPF record exists", async () => {
+  const txt = (await dns.resolveTxt(domain)).map(r => r.join(""));
+  const spf = txt.find(t => t.startsWith("v=spf1"));
+  if (!spf) fail("no v=spf1 TXT record");
+  return spf;
+});
+
+for (const host of [domain, `www.${domain}`]) {
+  await check(`https://${host} returns 200`, async () => {
+    const res = await fetch(`https://${host}/`, { redirect: "manual", signal: AbortSignal.timeout(15000) });
+    if (res.status !== 200) fail(`status ${res.status}${res.headers.get("location") ? ` -> ${res.headers.get("location")}` : ""}`);
+    return "200";
+  });
+}
+
+await check("security headers present", async () => {
+  const res = await fetch(`https://${domain}/`, { signal: AbortSignal.timeout(15000) });
+  const missing = ["strict-transport-security", "content-security-policy", "x-content-type-options", "x-frame-options"].filter(h => !res.headers.get(h));
+  if (missing.length) fail(`missing ${missing.join(", ")}`);
+  return "HSTS, CSP, nosniff, frame options";
+});
+
+await check("page is machine4.me, not a parking page", async () => {
+  const text = await (await fetch(`https://${domain}/`, { signal: AbortSignal.timeout(15000) })).text();
+  if (!/Laser, CNC and PCB fabrication/.test(text)) fail("expected landing page copy not found");
+  return "landing page copy found";
+});
+
+let failed = 0;
+for (const r of results) {
+  if (!r.ok) failed++;
+  console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.name}${r.detail ? `  (${r.detail})` : ""}`);
+}
+console.log(failed ? `\n${failed} of ${results.length} checks failed for ${domain}.` : `\nAll ${results.length} checks passed for ${domain}.`);
+process.exit(failed ? 1 : 0);
