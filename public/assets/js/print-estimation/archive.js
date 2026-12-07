@@ -1,6 +1,6 @@
-import { modelFormat } from "./geometry.js?v=70a0332a51ee8bdf";
-import { ModelAnalysisError } from "./mesh.js?v=70a0332a51ee8bdf";
-import { readZipDirectory, readZipEntry } from "./three-mf.js?v=70a0332a51ee8bdf";
+import { modelFormat } from "./geometry.js?v=a4c019771f5d467d";
+import { ModelAnalysisError } from "./mesh.js?v=a4c019771f5d467d";
+import { readZipDirectory, readZipEntry } from "./three-mf.js?v=a4c019771f5d467d";
 
 // Shared, dependency-free ZIP model-pack inspector (browser and server run the same rules).
 // Entries are untrusted: only the central directory is believed, only STL/3MF entries are
