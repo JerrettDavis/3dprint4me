@@ -1,4 +1,4 @@
-import { productHref, isCurrentProduct } from './contract.js?v=48af63d080dbba66';
+import { productHref, isCurrentProduct } from './contract.js?v=84d16d72d1d086ab';
 
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const esc = escapeHtml;
