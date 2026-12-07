@@ -178,3 +178,22 @@ test("real projects: a real file works as the writer template and its own region
     r.polygon.forEach(([x, y], k) => assert.ok(Math.abs(x - src.regions[i].polygon[k][0]) < 1e-3 && Math.abs(y - src.regions[i].polygon[k][1]) < 1e-3));
   });
 });
+
+test("real projects: the calibration generator reproduces the real 22 mm radial colour test's layout", real, async () => {
+  const f = "F2_Ultra_Radial_Color_Test_22mm.xcs";
+  if (!existsSync(`${dir}/${f}`)) return;
+  const { makeJob } = await import("../../public/assets/js/fabrication/calibration.js");
+  const real = load(f);
+  const byId = Object.fromEntries(real.regions.map(r => [r.name.split(" |")[0], r]));
+  const profile = () => ({ laser: "MOPA", mode: MODES.color, power_percent: 15, speed_mm_s: 800, lines_cm: 5000, frequency_khz: 1000, pulse_ns: 80, passes: 1 });
+  const job = makeJob({ profiles: Array.from({ length: 24 }, profile), layout: "radial", rings: 3, diameter: 22, gap: 0.2, hole: null, blank: 30, edgeReserve: 2 });
+  const outer = Math.max(...real.regions.flatMap(r => r.polygon.map(([x, y]) => Math.hypot(x - 110, y - 110))));
+  assert.ok(Math.abs(outer - 11) < 0.01, "the real wheel is 22 mm across, centred at 110, 110");
+  assert.deepEqual(job.regions.map(r => r.id).sort(), Object.keys(byId).sort(), "same cell ids");
+  for (const r of job.regions) {
+    const px = r.polygon.map(p => p[0] + 110), py = r.polygon.map(p => p[1] + 110), real = byId[r.id].bounds;
+    const dev = Math.max(Math.abs(Math.min(...px) - real.x), Math.abs(Math.min(...py) - real.y), Math.abs(Math.max(...px) - Math.min(...px) - real.w), Math.abs(Math.max(...py) - Math.min(...py) - real.h));
+    // The real cells are slightly different in arc gap; 0.25 mm is the honest tolerance, not an exact match.
+    assert.ok(dev < 0.25, `${r.id} deviates ${dev.toFixed(3)} mm`);
+  }
+});
