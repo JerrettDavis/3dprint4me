@@ -1,4 +1,4 @@
-import { BRAND } from "./brand.js?v=fa4b5e4198662163";
+import { BRAND } from "./brand.js?v=11e59f12bba62537";
 
 export const SITE_CONFIG = Object.freeze({
   brand: BRAND.brand,
@@ -52,9 +52,4 @@ export const SITE_CONFIG = Object.freeze({
   }
 });
 
-export const SERVICE_LABELS = Object.freeze({
-  print: "Print my model",
-  design: "Design something for me",
-  repair: "Repair or tune my printer",
-  consult: "Consulting or printer design"
-});
+export const SERVICE_LABELS = Object.freeze({ ...BRAND.serviceLabels });

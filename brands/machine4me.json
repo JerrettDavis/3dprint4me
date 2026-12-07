@@ -86,5 +86,12 @@
       },
       "verification": "makera.com pages disagree on the laser module; confirm what is installed"
     }
-  ]
+  ],
+  "serviceLabels": {
+    "laser": "Laser engraving or cutting",
+    "cnc": "CNC milling",
+    "pcb": "PCB manufacturing",
+    "design": "CAD and CAM design",
+    "consult": "Consulting"
+  }
 }

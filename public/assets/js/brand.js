@@ -5,5 +5,17 @@ export const BRAND = Object.freeze({
   "domain": "3dprint4.me",
   "email": "hello@3dprint4.me",
   "owner": "Jerrett Davis",
-  "city": "Tulsa, Oklahoma"
+  "city": "Tulsa, Oklahoma",
+  "services": [
+    "print",
+    "design",
+    "repair",
+    "consult"
+  ],
+  "serviceLabels": {
+    "print": "Print my model",
+    "design": "Design something for me",
+    "repair": "Repair or tune my printer",
+    "consult": "Consulting or printer design"
+  }
 });

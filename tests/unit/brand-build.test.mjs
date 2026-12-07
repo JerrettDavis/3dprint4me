@@ -20,5 +20,23 @@ test("machine4me renders its own identity and exposes nothing but the browser-sa
   const out = renderBrand(selectBrand("machine4me"));
   assert.match(out, /"brand": "machine4\.me"/);
   assert.match(out, /hello@machine4\.me/);
-  assert.ok(!/machines|vercelProject|services/.test(out));
+  assert.ok(!/machines|vercelProject|sibling|parent/.test(out));
+  assert.match(out, /"laser": "Laser engraving or cutting"/);
+});
+
+test("3dprint4.me service labels are byte-for-byte what they were before the brand layer", async () => {
+  const { SERVICE_LABELS } = await import("../../public/assets/js/config.js");
+  assert.deepEqual({ ...SERVICE_LABELS }, {
+    print: "Print my model",
+    design: "Design something for me",
+    repair: "Repair or tune my printer",
+    consult: "Consulting or printer design"
+  });
+});
+
+test("every brand labels exactly the services it offers", () => {
+  for (const id of ["3dprint4me", "machine4me"]) {
+    const b = selectBrand(id);
+    assert.deepEqual(Object.keys(b.serviceLabels).sort(), [...b.services].sort(), id);
+  }
 });

@@ -6,8 +6,22 @@
   "owner": "Jerrett Davis",
   "city": "Tulsa, Oklahoma",
   "vercelProject": "3dprint4me",
-  "parent": { "name": "JDH Productions", "url": "https://jdhpro.com" },
+  "parent": {
+    "name": "JDH Productions",
+    "url": "https://jdhpro.com"
+  },
   "sibling": "machine4me",
-  "services": ["print", "design", "repair", "consult"],
-  "machines": []
+  "services": [
+    "print",
+    "design",
+    "repair",
+    "consult"
+  ],
+  "machines": [],
+  "serviceLabels": {
+    "print": "Print my model",
+    "design": "Design something for me",
+    "repair": "Repair or tune my printer",
+    "consult": "Consulting or printer design"
+  }
 }
