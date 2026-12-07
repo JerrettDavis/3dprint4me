@@ -57,3 +57,18 @@ One codebase, one set of backends, a **brand/tenant layer**. No fork.
 - Pricing inputs: hourly machine rates, material costs and minimums for each machine.
 - Whether machine4.me shares the Stripe account, Resend sender and Supabase and Neon projects, or gets its own.
 - Whether jdhpro stays on GitHub Pages or moves to Vercel for the cross-links.
+
+## Progress log
+
+### 2026-12-07
+- Created Vercel project `machine4me` (`prj_MuQvkIjHEuY2kYVBrAK7mMIT0QzB`) and attached `machine4.me`. There is no deployment yet, and the domain is flagged misconfigured until DNS changes.
+- **DNS records to set** (at Namecheap Advanced DNS now, or in Cloudflare after moving the zone):
+
+  | Type | Host | Value |
+  |---|---|---|
+  | A | `@` | `216.198.79.1` (Vercel also lists `64.29.17.1`) |
+  | CNAME | `www` | `cname.vercel-dns.com.` |
+
+  Remove the Namecheap parking A record (`162.255.119.130`) and any parking URL redirect. Add MX, SPF, DKIM and DMARC records once the mail provider is chosen.
+- Added `brands/` (`3dprint4me.json`, `machine4me.json`, `index.mjs`) with `selectBrand()` driven by the `BRAND` environment variable, plus `tests/unit/brands.test.mjs`. Nothing consumes it yet. The next step is moving `SITE_CONFIG`, the CSP, the JSON-LD and the emails onto it.
+- jdhpro: branch `feat/machine4-crosslinks` adds a "Fabrication" footer section linking both brands. It is not pushed or deployed.

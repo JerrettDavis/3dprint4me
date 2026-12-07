@@ -1,0 +1,13 @@
+{
+  "id": "3dprint4me",
+  "brand": "3dprint4.me",
+  "domain": "3dprint4.me",
+  "email": "hello@3dprint4.me",
+  "owner": "Jerrett Davis",
+  "city": "Tulsa, Oklahoma",
+  "vercelProject": "3dprint4me",
+  "parent": { "name": "JDH Productions", "url": "https://jdhpro.com" },
+  "sibling": "machine4me",
+  "services": ["print", "design", "repair", "consult"],
+  "machines": []
+}

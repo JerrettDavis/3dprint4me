@@ -1,0 +1,18 @@
+{
+  "id": "machine4me",
+  "brand": "machine4.me",
+  "domain": "machine4.me",
+  "email": "hello@machine4.me",
+  "owner": "Jerrett Davis",
+  "city": "Tulsa, Oklahoma",
+  "vercelProject": "machine4me",
+  "parent": { "name": "JDH Productions", "url": "https://jdhpro.com" },
+  "sibling": "3dprint4me",
+  "services": ["laser", "cnc", "pcb", "design", "consult"],
+  "machines": [
+    { "id": "xtool-f2-ultra", "name": "xTool F2 Ultra", "kind": "laser", "services": ["laser"] },
+    { "id": "xtool-f2-ultra-uv", "name": "xTool F2 Ultra UV", "kind": "uv-laser", "services": ["laser"] },
+    { "id": "xtool-o1", "name": "xTool O1", "kind": "laser", "services": ["laser"] },
+    { "id": "makera-carvera", "name": "Makera Carvera", "kind": "cnc", "services": ["cnc", "pcb", "laser"] }
+  ]
+}
