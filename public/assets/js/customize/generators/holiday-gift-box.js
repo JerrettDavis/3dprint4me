@@ -1,7 +1,7 @@
-import {giftBoxDimensions} from '../holiday-gift-box.js?v=ba42b60aea0613da';
-import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=ba42b60aea0613da';
+import {giftBoxDimensions} from '../holiday-gift-box.js?v=70a0332a51ee8bdf';
+import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=70a0332a51ee8bdf';
 
-import {PRODUCT_MEDIA} from '../product-media.js?v=ba42b60aea0613da';
+import {PRODUCT_MEDIA} from '../product-media.js?v=70a0332a51ee8bdf';
 const option=(value,label)=>({value,label});
 const number=(label,defaultValue,min,max,step,section='size')=>({type:'number',label,default:defaultValue,min,max,step,unit:'mm',group:section,section,randomize:false});
 const writing=p=>Boolean(p.name?.trim())&&p.model_kind!=='fit';
