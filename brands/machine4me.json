@@ -27,9 +27,14 @@
         "laser"
       ],
       "specs": {
-        "sources": "Retailer listings: 60 W fiber + 20 W diode (dual laser)"
+        "lasers": [
+          "MOPA fiber (profiles with frequency and pulse width)",
+          "blue diode"
+        ],
+        "dualLaser": true,
+        "source": "Calibration profiles in the owner's fabrication handoff v0.2 use both a MOPA and a blue diode laser on this machine; retailer listings give 60 W fiber + 20 W diode (not confirmed against the unit)."
       },
-      "verification": "retailer-listing; confirm against the unit and xTool's official page"
+      "verification": "dual-laser confirmed by the owner's calibration data; wattages are retailer figures, confirm against the unit"
     },
     {
       "id": "xtool-f2-ultra-uv",
