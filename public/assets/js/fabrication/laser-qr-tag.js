@@ -6,7 +6,8 @@
 // unmarked. Scan polarity (marked-dark-on-lighter-metal) depends on the physical material, so the
 // result always warns that a physical scan test is required. Never advertise it as scannable
 // until one has been done. No machine parameters appear here.
-import { FABRICATION_SCHEMA } from "./contract.js?v=a94aff10a44450ea";
+import { FABRICATION_SCHEMA } from "./contract.js?v=f9e747d91aa04c7e";
+import { pointPolygonDistance } from "./geometry.js?v=f9e747d91aa04c7e";
 
 export const QR_LASER = Object.freeze({
   quietModules: 4,        // QR specification quiet zone, in modules
@@ -58,10 +59,15 @@ export function makeQrTag({ matrix, blank = 30, moduleMm = null, hole = { diamet
     holeSpec = { diameter: hole.diameter, keepOut: hole.keepOut, x: 0, y: -(blank / 2 - hole.edgeOffset - hole.diameter / 2) };
   }
 
-  // Largest module whose dark-area corners stay inside the blank's edge reserve, capped at 2 mm.
+  // The quiet zone is blank material around the code. Scanners see whatever is beyond the blank (a
+  // table, a hand) as potentially dark, and a through-hole is dark too, so the WHOLE quiet-zone
+  // square must stay on the blank, inside the edge reserve and clear of the hole. Size the code to
+  // that square, not to the dark modules alone.
   const limit = blank / 2 - QR_LASER.edgeReserveMm;
-  const fit = (2 * limit) / (Math.SQRT2 * n);
-  const m = moduleMm ?? Math.floor(Math.min(fit, 2) * 1000) / 1000;
+  const q = QR_LASER.quietModules;
+  const fitCircle = (2 * limit) / (Math.SQRT2 * (n + 2 * q));
+  const fitHole = holeSpec ? (Math.abs(holeSpec.y) - holeSpec.diameter / 2) / (n / 2 + q) : Infinity;
+  const m = moduleMm ?? Math.floor(Math.min(fitCircle, fitHole, 2) * 1000) / 1000;
   need(m, 0.01, 5, "module size");
   const warnings = ["Design geometry only. Polarity and scanning depend on the material; run a physical scan test before use."];
   if (m < QR_LASER.minModuleMm) throw new Error(`Module size ${m.toFixed(3)} mm is below the ${QR_LASER.minModuleMm} mm floor. Shorten the content or use a larger blank.`);
@@ -74,9 +80,13 @@ export function makeQrTag({ matrix, blank = 30, moduleMm = null, hole = { diamet
     return { id: `m${i + 1}`, polygon: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] };
   });
 
-  for (const r of regions) for (const [x, y] of r.polygon) {
-    if (Math.hypot(x, y) > limit + 1e-9) throw new Error("QR code exceeds the blank edge reserve");
-    if (holeSpec && Math.hypot(x - holeSpec.x, y - holeSpec.y) < holeSpec.diameter / 2 + holeSpec.keepOut - 1e-9) throw new Error("QR code intrudes on the attachment hole keep-out");
+  const quietHalf = (n / 2 + q) * m;
+  if (Math.hypot(quietHalf, quietHalf) > limit + 1e-9) throw new Error("QR code and its quiet zone exceed the blank edge reserve");
+  if (holeSpec) {
+    // Distance from the hole centre to the quiet-zone square, and to every marked region.
+    const square = [[-quietHalf, -quietHalf], [quietHalf, -quietHalf], [quietHalf, quietHalf], [-quietHalf, quietHalf]];
+    if (pointPolygonDistance([holeSpec.x, holeSpec.y], square) < holeSpec.diameter / 2 - 1e-9) throw new Error("The attachment hole intrudes on the QR quiet zone");
+    for (const r of regions) if (pointPolygonDistance([holeSpec.x, holeSpec.y], r.polygon) < holeSpec.diameter / 2 + holeSpec.keepOut - 1e-9) throw new Error("QR code intrudes on the attachment hole keep-out");
   }
   const quiet = QR_LASER.quietModules * m;
 

@@ -13,26 +13,28 @@ function matrixFor(text, level = "M") {
   return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => qr.isDark(r, c)));
 }
 
-// Rasterize the TAG GEOMETRY (not the source matrix) with a quiet zone and decode it with jsQR.
-function decodeTag(tag, px = 8) {
-  const q = QR_LASER.quietModules * tag.moduleMm;
-  const half = (tag.modules * tag.moduleMm) / 2 + q;
-  const size = Math.ceil((2 * half) / tag.moduleMm) * px;
-  const data = new Uint8ClampedArray(size * size * 4).fill(255);
-  const scale = size / (2 * half);
-  for (const r of tag.regions) {
-    const [x0, y0] = r.polygon[0], [x1, y1] = r.polygon[2];
-    for (let y = Math.floor((y0 + half) * scale); y < Math.ceil((y1 + half) * scale); y++)
-      for (let x = Math.floor((x0 + half) * scale); x < Math.ceil((x1 + half) * scale); x++) {
-        const i = (y * size + x) * 4; data[i] = data[i + 1] = data[i + 2] = 0;
-      }
+// Rasterize the REAL blank, worst case for a scanner: everything outside the disc and the attachment
+// hole is dark, marked modules are dark, and the rest of the blank is light. Decode with jsQR.
+function decodeTag(tag, pxPerModule = 16) {
+  const scale = pxPerModule / tag.moduleMm;
+  const size = Math.ceil(tag.blank * scale) + 8;
+  const half = size / 2;
+  const data = new Uint8ClampedArray(size * size * 4);
+  const marks = tag.regions.map(r => ({ x0: r.polygon[0][0], y0: r.polygon[0][1], x1: r.polygon[2][0], y1: r.polygon[2][1] }));
+  for (let py = 0; py < size; py++) for (let px = 0; px < size; px++) {
+    const x = (px - half + 0.5) / scale, y = (py - half + 0.5) / scale;
+    let dark = Math.hypot(x, y) > tag.blank / 2;
+    if (!dark && tag.hole && Math.hypot(x - tag.hole.x, y - tag.hole.y) < tag.hole.diameter / 2) dark = true;
+    if (!dark) dark = marks.some(m => x >= m.x0 && x < m.x1 && y >= m.y0 && y < m.y1);
+    const i = (py * size + px) * 4, v = dark ? 0 : 255;
+    data[i] = data[i + 1] = data[i + 2] = v; data[i + 3] = 255;
   }
   return jsQR(data, size, size, { inversionAttempts: "dontInvert" });
 }
 
 const URL_TEXT = "https://3dprint4.me/t/abc123";
 
-test("the laid-out geometry decodes back to the exact payload", () => {
+test("the laid-out blank, with a dark surround and a dark hole, decodes back to the exact payload", () => {
   const tag = makeQrTag({ matrix: matrixFor(URL_TEXT), blank: 30 });
   assert.equal(decodeTag(tag)?.data, URL_TEXT);
 });

@@ -7,6 +7,8 @@
 //
 // No imports: pure functions for the browser, the server and tests. Lab presets and photos live in
 // the private operator store, not here.
+import { pointPolygonDistance } from "./geometry.js?v=f9e747d91aa04c7e";
+
 export const CALIBRATION_SCHEMA = "3dprint4me.fabrication.calibration/v1";
 export const MODES = Object.freeze({ fill: "FILL_VECTOR_ENGRAVING", color: "COLOR_FILL_ENGRAVE" });
 export const LASERS = Object.freeze(["MOPA", "blue diode"]);
@@ -110,9 +112,10 @@ export function makeJob({ profiles, layout = "grid", columns = 4, cell = 3.5, ga
       : (() => { throw new Error("Unknown layout"); })();
   const { regions, width, height } = built;
 
-  for (const r of regions) for (const [x, y] of r.polygon) {
-    if (Math.hypot(x, y) > limit + 1e-9) throw new Error(`Region ${r.id} exceeds the blank edge reserve`);
-    if (holeSpec && Math.hypot(x - holeSpec.x, y - holeSpec.y) < holeSpec.diameter / 2 + holeSpec.keepOut - 1e-9) throw new Error(`Region ${r.id} intrudes on the attachment hole keep-out`);
+  for (const r of regions) {
+    for (const [x, y] of r.polygon) if (Math.hypot(x, y) > limit + 1e-9) throw new Error(`Region ${r.id} exceeds the blank edge reserve`);
+    // Distance to the filled polygon, not just its vertices: a wide edge can pass under the hole.
+    if (holeSpec && pointPolygonDistance([holeSpec.x, holeSpec.y], r.polygon) < holeSpec.diameter / 2 + holeSpec.keepOut - 1e-9) throw new Error(`Region ${r.id} intrudes on the attachment hole keep-out`);
   }
   if (centerX - blank / 2 < 0 || centerY - blank / 2 < 0 || centerX + blank / 2 > PLANE_MM || centerY + blank / 2 > PLANE_MM) throw new Error("Blank exceeds nominal F2 Ultra plane");
 

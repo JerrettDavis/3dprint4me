@@ -6,7 +6,8 @@
 //
 // No imports: pure functions for the browser, the server and tests. Material policy is checked
 // server-side by lib/machine4/compatibility.js; the allowed list here is a client-side convenience.
-import { FABRICATION_SCHEMA } from "./contract.js?v=a94aff10a44450ea";
+import { FABRICATION_SCHEMA } from "./contract.js?v=f9e747d91aa04c7e";
+import { roundedRectSignedDistance } from "./geometry.js?v=f9e747d91aa04c7e";
 
 // Provisional envelope from published Carvera work area (360 x 240 x 140). Confirm on the machine.
 export const LIMITS = Object.freeze({ maxX: 360, maxY: 240, maxThickness: 25, minThickness: 0.5, minHoleDiameter: 1.5, minWall: 1.5, maxHoles: 200, minCornerRadius: 0 });
@@ -57,13 +58,8 @@ export function makePlate({ width, height, thickness, material = "aluminum", cor
     need(h.x, 0, width, `${n} x`); need(h.y, 0, height, `${n} y`);
     need(h.diameter, LIMITS.minHoleDiameter, Math.min(width, height) - 2 * LIMITS.minWall, `${n} diameter`);
     const r = h.diameter / 2;
-    if (h.x - r < LIMITS.minWall || h.y - r < LIMITS.minWall || width - h.x - r < LIMITS.minWall || height - h.y - r < LIMITS.minWall) throw new Error(`${n} is closer than ${LIMITS.minWall} mm to the edge`);
-    if (cornerRadius > 0) { // a hole in a corner zone must stay inside the arc, with a minimum wall
-      for (const [cx, cy, sx, sy] of [[cornerRadius, cornerRadius, -1, -1], [width - cornerRadius, cornerRadius, 1, -1], [cornerRadius, height - cornerRadius, -1, 1], [width - cornerRadius, height - cornerRadius, 1, 1]]) {
-        const inZone = (h.x - cx) * sx > 0 && (h.y - cy) * sy > 0;
-        if (inZone && Math.hypot(h.x - cx, h.y - cy) + r + LIMITS.minWall > cornerRadius + 1e-9) throw new Error(`${n} is too close to a rounded corner`);
-      }
-    }
+    // Signed distance to the rounded outline (negative inside) covers straight edges and corner arcs alike.
+    if (-roundedRectSignedDistance([h.x, h.y], width, height, cornerRadius) < r + LIMITS.minWall - 1e-9) throw new Error(`${n} is closer than ${LIMITS.minWall} mm to the edge${cornerRadius > 0 ? " (rounded outline)" : ""}`);
   });
   for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
     const gap = Math.hypot(all[i].x - all[j].x, all[i].y - all[j].y) - (all[i].diameter + all[j].diameter) / 2;

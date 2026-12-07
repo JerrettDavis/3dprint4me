@@ -70,3 +70,13 @@ test("the result passes the public contract and carries a CAM-required warning",
   assert.equal(r.process, "cnc-milling");
   assert.match(r.warnings[0], /CAM/);
 });
+
+test("rounded corners: the wall is measured to the arc, including holes just outside the corner zone", () => {
+  // Corner radius 12. A hole at (14,14) clears the arc by more than the 1.5 mm wall; a 2 mm hole at (4.5,4.5)
+  // sits in the corner zone and is too close to the arc even though it is 3.5 mm from both straight edges.
+  assert.doesNotThrow(() => plate({ cornerRadius: 12, holes: [{ x: 14, y: 14, diameter: 4 }] }));
+  assert.throws(() => plate({ cornerRadius: 12, holes: [{ x: 4.5, y: 4.5, diameter: 2 }] }), /rounded outline/);
+  // Exactly on the straight-edge limit is allowed; just inside it is not.
+  assert.doesNotThrow(() => plate({ cornerRadius: 12, holes: [{ x: 3.5, y: 30, diameter: 4 }] }));
+  assert.throws(() => plate({ cornerRadius: 12, holes: [{ x: 3.4, y: 30, diameter: 4 }] }), /edge/);
+});
