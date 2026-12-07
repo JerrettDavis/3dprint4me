@@ -1,6 +1,6 @@
-import {countdownLayout} from '../holiday-countdown.js?v=556b49168c6696d6';
-import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=556b49168c6696d6';
-import {PRODUCT_MEDIA} from '../product-media.js?v=556b49168c6696d6';
+import {countdownLayout} from '../holiday-countdown.js?v=05a7f4dc24f10757';
+import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=05a7f4dc24f10757';
+import {PRODUCT_MEDIA} from '../product-media.js?v=05a7f4dc24f10757';
 const option=(value,label)=>({value,label});
 export default {
   id:'holiday-countdown',version:2,title:'Holiday countdown',category:'seasonal',origin:'house',initialView:'3d',presentation:'assembled',font:FONT_SPEC,

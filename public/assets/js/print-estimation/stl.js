@@ -1,4 +1,4 @@
-import { createMeshAccumulator, ModelAnalysisError } from "./mesh.js?v=556b49168c6696d6";
+import { createMeshAccumulator, ModelAnalysisError } from "./mesh.js?v=05a7f4dc24f10757";
 
 const stlLatin1 = new TextDecoder("latin1");
 const STL_VERTEX = /\bvertex\s+(\S+)\s+(\S+)\s+(\S+)/g;
