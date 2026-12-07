@@ -43,3 +43,27 @@ test("theme: system, light and dark, a keyboard-reachable toggle, focus styles a
   assert.match(html, /<button class="theme-toggle" id="theme-toggle" type="button"/);
   assert.ok(html.indexOf("/theme.js") < html.indexOf("<body"), "theme.js loads in <head> so the saved theme applies before first paint");
 });
+
+// WCAG 2.x contrast ratio from the palette in style.css, so a palette change cannot silently break AA.
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const ratio = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+function palette(block) {
+  return Object.fromEntries([...block.matchAll(/--([a-z-]+):(#[0-9a-fA-F]{6})/g)].map(m => [m[1], m[2]]));
+}
+
+test("palette meets WCAG AA contrast in both themes", () => {
+  const css = read("public/style.css");
+  const light = palette(css.match(/^:root\{color-scheme:light dark;([^}]*)\}/m)[0]);
+  const dark = palette(css.match(/^:root\[data-theme="dark"\]\{([^}]*)\}/m)[0]);
+  for (const [name, p] of [["light", light], ["dark", dark]]) {
+    for (const [fg, bg, min] of [["fg", "bg", 7], ["muted", "bg", 4.5], ["muted", "card", 4.5], ["fg", "card", 7], ["accent", "bg", 4.5], ["on-accent", "accent", 4.5], ["focus", "bg", 3]]) {
+      assert.ok(ratio(p[fg], p[bg]) >= min, `${name}: ${fg} on ${bg} is ${ratio(p[fg], p[bg]).toFixed(2)}, needs ${min}`);
+    }
+  }
+  // The system-dark media query must use the same dark palette as the explicit dark theme.
+  const media = palette(css.match(/prefers-color-scheme:dark\)\{:root:not\(\[data-theme="light"\]\)\{([^}]*)\}/)[0]);
+  assert.deepEqual(media, dark);
+});
