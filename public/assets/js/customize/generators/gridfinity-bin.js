@@ -1,4 +1,4 @@
-import { footprint } from '../gridfinity.js?v=11e59f12bba62537';
+import { footprint } from '../gridfinity.js?v=a94aff10a44450ea';
 
 const vase = p => p.style === 'vase';
 const presets = {

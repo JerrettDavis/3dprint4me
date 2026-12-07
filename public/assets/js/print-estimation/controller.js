@@ -1,7 +1,7 @@
-import { analyzeModelBytes, estimateProductionFromGeometry, modelFormat } from "./geometry.js?v=11e59f12bba62537";
-import { ModelAnalysisError } from "./mesh.js?v=11e59f12bba62537";
-import { isArchiveName } from "./archive.js?v=11e59f12bba62537";
-import { packProduction, readPackLocally } from "./pack.js?v=11e59f12bba62537";
+import { analyzeModelBytes, estimateProductionFromGeometry, modelFormat } from "./geometry.js?v=a94aff10a44450ea";
+import { ModelAnalysisError } from "./mesh.js?v=a94aff10a44450ea";
+import { isArchiveName } from "./archive.js?v=a94aff10a44450ea";
+import { packProduction, readPackLocally } from "./pack.js?v=a94aff10a44450ea";
 
 /** Browser inflate through DecompressionStream, cancelled as soon as output exceeds maxOutput. */
 export async function browserInflateRaw(data, maxOutput) {

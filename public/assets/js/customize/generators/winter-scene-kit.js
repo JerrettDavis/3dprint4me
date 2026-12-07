@@ -1,6 +1,6 @@
-import {sceneKitLayout} from '../winter-scene-kit.js?v=11e59f12bba62537';
-import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=11e59f12bba62537';
-import {PRODUCT_MEDIA} from '../product-media.js?v=11e59f12bba62537';
+import {sceneKitLayout} from '../winter-scene-kit.js?v=a94aff10a44450ea';
+import {fontSchema,fontRule,FONT_SPEC} from '../fonts.js?v=a94aff10a44450ea';
+import {PRODUCT_MEDIA} from '../product-media.js?v=a94aff10a44450ea';
 const option=(value,label)=>({value,label});
 const writing=p=>p.model_kind!=='fit'&&Boolean(p.name?.trim());
 export default {
