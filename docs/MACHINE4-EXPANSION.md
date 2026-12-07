@@ -97,4 +97,4 @@ The owner supplied `3dprint4me_Fabrication_Handoff_v0.2.zip` (prototype studio, 
 1. Give the `machine4me` project its own functions and its own `api/`, deployed from a repo-root project that uses a brand-specific `vercel.json`, so it does not share the cap. The current `sites/machine4me` root directory cannot import `../../lib`, so this needs the "include source files outside the root directory" setting or a build step that copies `lib/machine4` and `machine4/data`. This is the recommended path and fits the brand layer.
 2. Route machine4 through an existing function with a `kind` switch, as `api/inquiry.js` already does for the customizer download event. This couples the two brands' deployments and is not recommended.
 3. Upgrade the Vercel plan. This is the owner's decision.
-The server-side pieces (`lib/machine4/compatibility.js`, `public/assets/js/fabrication/fab-estimate.js`) are already plain modules, so they work under whichever option is chosen.
+The server-side pieces (`lib/machine4/compatibility.js`, `public/assets/js/fab-estimate.js`) are already plain modules, so they work under whichever option is chosen.
