@@ -1,5 +1,5 @@
-import {flexiLayout} from '../holiday-flexi.js?v=970cf298a924ee02';
-import {PRODUCT_MEDIA} from '../product-media.js?v=970cf298a924ee02';
+import {flexiLayout} from '../holiday-flexi.js?v=512f3fbb91cc1dcf';
+import {PRODUCT_MEDIA} from '../product-media.js?v=512f3fbb91cc1dcf';
 const option=(value,label)=>({value,label});
 export default {
   id:'holiday-flexi',version:2,title:'Holiday flexi friends',category:'seasonal',origin:'house',initialView:'3d',
