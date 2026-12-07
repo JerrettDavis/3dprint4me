@@ -8,7 +8,7 @@ Status: discovery complete 2026-12-07; no production changes made yet.
 |---|---|
 | xTool F2 Ultra | laser engraving and cutting |
 | xTool F2 Ultra UV | UV laser marking and engraving (glass, metal, plastics) |
-| xTool O1 | laser engraving and cutting (large bed) |
+| xTool O1 | UNVERIFIED: no xTool product by this name found; confirm model |
 | Makera Carvera | CNC milling, PCB manufacturing, engraving |
 
 Existing 3dprint4.me: FDM printing, design, repair, consulting. machine4.me: laser, CNC, PCB, CAD/CAM design. Both share one operator back office.
@@ -74,3 +74,12 @@ One codebase, one set of backends, a **brand/tenant layer**. No fork.
 - jdhpro: branch `feat/machine4-crosslinks` adds a "Fabrication" footer section linking both brands. It is not pushed or deployed.
 - Added `public/assets/js/fab-estimate.js` (laser, CNC and PCB non-binding estimates) with `tests/unit/fab-estimate.test.mjs`. **Rates are provisional placeholders** (`FAB_RATES.provisional`) until real machine rates arrive. The module is not wired into the intake form, server validation or `calculateEstimate` yet. Server-side revalidation (invariant 4) is still required before any machine4 service accepts orders.
 - Added `sites/machine4me/`: a self-contained interim landing site (no scripts, strict CSP, light/dark, focus styles) with email-based quote requests until private intake exists. Deploy it with root directory `sites/machine4me`. The `machine4me` Vercel project is not yet connected to a git repository or deployed. The email fallback needs the `hello@machine4.me` mailbox to exist, which also depends on DNS and mail setup.
+
+### Corrections and operations data (2026-12-07, later)
+- **xTool O1 is unverified.** A web search found no xTool product named O1 (it surfaced the X1, which is a different machine). The brand file marks it `unverified` with no specs, and public copy no longer describes it. Confirm the exact model.
+- Specs found for the other machines are in `brands/machine4me.json`, with their source quality noted. They come from retailer listings and Makera pages, which disagree on the Carvera's laser module (2.5 W built in versus 5 W optional). Confirm against the actual units.
+- Operations data lives in `machine4/data/`: `materials.json` (per-process compatibility with hard bans), `formats.json`, `workflow.json`, `maintenance.json`, plus `docs/MACHINE4-SAFETY-SOP.md`. The bans are defined as data so server revalidation can enforce them later. They are not enforced yet, and the SOP is a draft.
+- The `machine4me` Vercel project now has root directory `sites/machine4me` and no build command, so it can no longer pick up the 3dprint4.me storefront.
+- **Before any production deploy:**
+  - Mail: `hello@machine4.me` has no MX, so quote emails would bounce. Move the zone to Cloudflare with Email Routing, matching 3dprint4.me and jdhpro.com (records DNS-only, grey cloud), or point the landing page at a working address in the meantime.
+  - Visuals: screenshot `sites/machine4me` at 390 and 1440 px in light and dark.

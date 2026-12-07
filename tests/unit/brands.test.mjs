@@ -26,3 +26,10 @@ test("unknown brand throws; default is 3dprint4me", () => {
   assert.throws(() => selectBrand("nope"), /Unknown BRAND/);
   assert.equal(selectBrand().id, "3dprint4me");
 });
+
+test("unverified machines carry no invented specs", () => {
+  const o1 = selectBrand("machine4me").machines.find((m) => m.id === "xtool-o1");
+  assert.equal(o1.kind, "unverified");
+  assert.deepEqual(o1.specs, {});
+  assert.match(o1.verification, /UNVERIFIED/);
+});

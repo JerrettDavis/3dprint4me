@@ -6,7 +6,7 @@ const read = (p) => readFileSync(new URL(`../../sites/machine4me/${p}`, import.m
 
 test("machine4 landing page names all machines' services and links siblings", () => {
   const html = read("public/index.html");
-  for (const t of ["xTool F2 Ultra", "F2 Ultra UV", "O1", "Makera Carvera", "https://3dprint4.me", "https://jdhpro.com"]) assert.ok(html.includes(t), t);
+  for (const t of ["F2 Ultra", "F2 Ultra UV", "Makera Carvera", "https://3dprint4.me", "https://jdhpro.com"]) assert.ok(html.includes(t), t);
 });
 
 test("machine4 site is self-contained: no scripts, no remote assets, strict CSP", () => {

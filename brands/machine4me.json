@@ -6,13 +6,85 @@
   "owner": "Jerrett Davis",
   "city": "Tulsa, Oklahoma",
   "vercelProject": "machine4me",
-  "parent": { "name": "JDH Productions", "url": "https://jdhpro.com" },
+  "parent": {
+    "name": "JDH Productions",
+    "url": "https://jdhpro.com"
+  },
   "sibling": "3dprint4me",
-  "services": ["laser", "cnc", "pcb", "design", "consult"],
+  "services": [
+    "laser",
+    "cnc",
+    "pcb",
+    "design",
+    "consult"
+  ],
   "machines": [
-    { "id": "xtool-f2-ultra", "name": "xTool F2 Ultra", "kind": "laser", "services": ["laser"] },
-    { "id": "xtool-f2-ultra-uv", "name": "xTool F2 Ultra UV", "kind": "uv-laser", "services": ["laser"] },
-    { "id": "xtool-o1", "name": "xTool O1", "kind": "laser", "services": ["laser"] },
-    { "id": "makera-carvera", "name": "Makera Carvera", "kind": "cnc", "services": ["cnc", "pcb", "laser"] }
+    {
+      "id": "xtool-f2-ultra",
+      "name": "xTool F2 Ultra",
+      "kind": "laser",
+      "services": [
+        "laser"
+      ],
+      "specs": {
+        "sources": "Retailer listings: 60 W fiber + 20 W diode (dual laser)"
+      },
+      "verification": "retailer-listing; confirm against the unit and xTool's official page"
+    },
+    {
+      "id": "xtool-f2-ultra-uv",
+      "name": "xTool F2 Ultra UV",
+      "kind": "uv-laser",
+      "services": [
+        "laser"
+      ],
+      "specs": {
+        "source": "5 W UV DPSS, 355 nm",
+        "surfaceAreaMm": [
+          200,
+          200
+        ],
+        "innerEngraveAreaMm": [
+          70,
+          70
+        ],
+        "withConveyorMm": [
+          200,
+          500
+        ]
+      },
+      "verification": "retailer-listing; confirm against the unit"
+    },
+    {
+      "id": "xtool-o1",
+      "name": "xTool O1",
+      "kind": "unverified",
+      "services": [
+        "laser"
+      ],
+      "specs": {},
+      "verification": "UNVERIFIED: no xTool product named O1 found in a web search (2026-12-07). The owner listed it as 'XTool O1 Printer'. Confirm exact model and capabilities before publishing any claim about it."
+    },
+    {
+      "id": "makera-carvera",
+      "name": "Makera Carvera",
+      "kind": "cnc",
+      "services": [
+        "cnc",
+        "pcb",
+        "laser"
+      ],
+      "specs": {
+        "workAreaMm": [
+          360,
+          240,
+          140
+        ],
+        "fourthAxisMm": "dia 92 x 240",
+        "spindle": "200 W, 0-15000 rpm, 6-position automatic tool changer",
+        "laser": "2.5 W 445 nm diode per Makera compare page; product page lists a 5 W module as optional"
+      },
+      "verification": "makera.com pages disagree on the laser module; confirm what is installed"
+    }
   ]
 }
