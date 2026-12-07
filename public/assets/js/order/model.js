@@ -1,5 +1,5 @@
-import {REFERRAL_CONSENT_VERSION} from './referral.js?v=05a7f4dc24f10757';
-import { normalizeProductReference } from '../catalogue/reference.js?v=05a7f4dc24f10757';
+import {REFERRAL_CONSENT_VERSION} from './referral.js?v=fa4b5e4198662163';
+import { normalizeProductReference } from '../catalogue/reference.js?v=fa4b5e4198662163';
 const COMMON_FIELDS = new Set([
   "service", "projectTitle", "description", "modelUrl", "deadline", "delivery",
   "contactNotes", "name", "email", "phone", "preferredContact", "address",
