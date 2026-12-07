@@ -6,8 +6,8 @@
 // unmarked. Scan polarity (marked-dark-on-lighter-metal) depends on the physical material, so the
 // result always warns that a physical scan test is required. Never advertise it as scannable
 // until one has been done. No machine parameters appear here.
-import { FABRICATION_SCHEMA } from "./contract.js?v=f9e747d91aa04c7e";
-import { pointPolygonDistance } from "./geometry.js?v=f9e747d91aa04c7e";
+import { FABRICATION_SCHEMA } from "./contract.js?v=48af63d080dbba66";
+import { pointPolygonDistance } from "./geometry.js?v=48af63d080dbba66";
 
 export const QR_LASER = Object.freeze({
   quietModules: 4,        // QR specification quiet zone, in modules

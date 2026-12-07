@@ -2,9 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadBrands } from "../../brands/index.mjs";
+import MATERIALS from "../../public/assets/js/fabrication/data/materials.js";
+import FORMATS from "../../public/assets/js/fabrication/data/formats.js";
 
 const data = (f) => JSON.parse(readFileSync(new URL(`../../machine4/data/${f}`, import.meta.url), "utf8"));
-const m = data("materials.json");
+const m = MATERIALS;
 const get = (id) => m.materials.find((x) => x.id === id);
 
 test("every material rates every process with a known level", () => {
@@ -28,7 +30,7 @@ test("PCB stock is PCB-only", () => {
 });
 
 test("accepted formats cover each process", () => {
-  const f = data("formats.json");
+  const f = FORMATS;
   for (const p of m.processes) assert.ok(f[p].accept.length > 0, p);
   assert.ok(f.laser.accept.includes("svg") && f.cnc.accept.includes("step") && f.pcb.accept.includes("gbr"));
 });
