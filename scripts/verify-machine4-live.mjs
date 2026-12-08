@@ -3,11 +3,27 @@
 //   node scripts/verify-machine4-live.mjs example.me # checks another domain
 // Exits 0 only when every check passes. Read-only: it never changes DNS or deployments.
 import { Resolver } from "node:dns/promises";
+import https from "node:https";
 
 // Ask public resolvers, not the local one: a stale local cache (after a nameserver change) reports
 // old records for hours and makes a finished setup look broken.
 const dns = new Resolver();
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
+
+// HTTPS GET that resolves the host through the public resolver, for the same stale-cache reason.
+function get(host, path = "/") {
+  return new Promise((resolve, reject) => {
+    const lookup = (name, opts, cb) => dns.resolve4(name).then(a => (opts && opts.all ? cb(null, a.map(address => ({ address, family: 4 }))) : cb(null, a[0], 4)), cb);
+    const req = https.request({ host, path, method: "GET", lookup, timeout: 15000 }, res => {
+      let body = "";
+      res.on("data", c => { if (body.length < 200000) body += c; });
+      res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, location: res.headers.location, body }));
+    });
+    req.on("timeout", () => req.destroy(new Error("timed out")));
+    req.on("error", reject);
+    req.end();
+  });
+}
 
 const domain = process.argv[2] || "machine4.me";
 // Vercel's recommended apex records for this project (from its domain config, 2026-12-07).
@@ -57,23 +73,24 @@ await check("SPF record exists", async () => {
 });
 
 for (const host of [domain, `www.${domain}`]) {
-  await check(`https://${host} returns 200`, async () => {
-    const res = await fetch(`https://${host}/`, { redirect: "manual", signal: AbortSignal.timeout(15000) });
-    if (res.status !== 200) fail(`status ${res.status}${res.headers.get("location") ? ` -> ${res.headers.get("location")}` : ""}`);
-    return "200";
+  await check(host === domain ? `https://${host} returns 200` : `https://${host} serves the site or redirects to ${domain}`, async () => {
+    const res = await get(host);
+    const toApex = [301, 308].includes(res.status) && String(res.location ?? "").replace(/\/$/, "") === `https://${domain}`;
+    if (host === domain ? res.status !== 200 : !(res.status === 200 || toApex)) fail(`status ${res.status}${res.location ? ` -> ${res.location}` : ""}`);
+    return toApex ? `${res.status} -> ${res.location}` : "200";
   });
 }
 
 await check("security headers present", async () => {
-  const res = await fetch(`https://${domain}/`, { signal: AbortSignal.timeout(15000) });
-  const missing = ["strict-transport-security", "content-security-policy", "x-content-type-options", "x-frame-options"].filter(h => !res.headers.get(h));
+  const res = await get(domain);
+  const missing = ["strict-transport-security", "content-security-policy", "x-content-type-options", "x-frame-options"].filter(h => !res.headers[h]);
   if (missing.length) fail(`missing ${missing.join(", ")}`);
   return "HSTS, CSP, nosniff, frame options";
 });
 
 await check("page is machine4.me, not a parking page", async () => {
-  const text = await (await fetch(`https://${domain}/`, { signal: AbortSignal.timeout(15000) })).text();
-  if (!/Laser, CNC and PCB fabrication/.test(text)) fail("expected landing page copy not found");
+  const { body } = await get(domain);
+  if (!/Laser, CNC and PCB fabrication/.test(body)) fail("expected landing page copy not found");
   return "landing page copy found";
 });
 
