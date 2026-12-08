@@ -62,13 +62,83 @@
     },
     {
       "id": "xtool-o1",
-      "name": "xTool O1",
-      "kind": "unverified",
-      "services": [
-        "laser"
-      ],
-      "specs": {},
-      "verification": "UNVERIFIED: no xTool product named O1 found in a web search (2026-12-07). The owner listed it as 'XTool O1 Printer'. Confirm exact model and capabilities before publishing any claim about it."
+      "name": "xTool O1 Omni Printer",
+      "kind": "uv-printer",
+      "services": [],
+      "specs": {
+        "type": "Inkjet printer: UV, UV DTF, DTG and DTF printing. Not a laser.",
+        "editions": {
+          "uv-dt-fabric": {
+            "label": "UV + DT Fabric",
+            "printHeads": 2,
+            "inks": "UV: CMYKWV; DT Fabric: CMYKWW (V = varnish: matte, gloss, foil)",
+            "materials": "Rigid and fabric: acrylic, wood, metal, cotton, polyester, etc.",
+            "fluorescent": false,
+            "dtgPlatenMm": [
+              300,
+              390
+            ],
+            "weightKg": 41.12,
+            "inkCapacityMl": {
+              "standard": 125,
+              "highCapacityWhite": 290
+            },
+            "certifications": "Non-Reprotoxic Ink; GREENGUARD Gold Certified UV Ink; OEKO-TEX Certified DT Fabric Ink"
+          },
+          "dual-head-uv": {
+            "label": "Dual-Head UV",
+            "printHeads": 2,
+            "inks": "CMYKWV plus RW/FW/FR/FY (rigid white, flexible white, fluorescent red and yellow)",
+            "materials": "Rigid and flexible: acrylic, leather, wood, canvas, etc.",
+            "fluorescent": true,
+            "weightKg": 41.12,
+            "inkCapacityMl": {
+              "standard": 125,
+              "highCapacityWhite": 290
+            },
+            "certifications": "Non-Reprotoxic Ink; GREENGUARD Gold Certified UV Ink"
+          },
+          "single-uv": {
+            "label": "Single UV",
+            "printHeads": 1,
+            "inks": "CMYKWV",
+            "materials": "Basic rigid: acrylic, wood, metal, glass, ceramic, etc.",
+            "fluorescent": false,
+            "weightKg": 40.6,
+            "inkCapacityMl": {
+              "standard": 125
+            },
+            "certifications": "Non-Reprotoxic Ink; GREENGUARD Certified"
+          }
+        },
+        "editionOwned": "UNCONFIRMED: ask the owner which edition",
+        "printBedMm": {
+          "standard": [
+            330,
+            122
+          ],
+          "large": [
+            330,
+            420
+          ]
+        },
+        "printHead": "Epson F1080 (one per head)",
+        "resolutionDpi": "720x1440",
+        "embossedHeightMm": 7,
+        "positioningAccuracyMm": 0.2,
+        "visionSystemDpi": "1440x1200",
+        "uvDtfRequires": "a laminator (not included)",
+        "dimensionsMm": [
+          714,
+          374,
+          468.5
+        ],
+        "software": "macOS, Windows",
+        "priceFromUsd": 2499,
+        "sourceNote": "Every value above is from the specs table on xtool.com's O1 Omni Printer page (read 2026-12-08). The page lists three editions side by side; which one the owner has is unconfirmed."
+      },
+      "plannedService": "UV printing and UV DTF transfers (not yet offered or priced)",
+      "verification": "Read from the specs table on xtool.com's O1 Omni Printer page on 2026-12-08 and checked value by value against the retrieved text (three editions side by side). Manufacturer figures, not tested on the unit. Replaces the earlier wrong assumption that this was a laser."
     },
     {
       "id": "makera-carvera",

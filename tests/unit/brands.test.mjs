@@ -18,7 +18,7 @@ test("brands are self-consistent and cross-linked", () => {
 
 test("machine4me lists the four purchased machines", () => {
   assert.deepEqual(selectBrand("machine4me").machines.map((m) => m.name), [
-    "xTool F2 Ultra", "xTool F2 Ultra UV", "xTool O1", "Makera Carvera"
+    "xTool F2 Ultra", "xTool F2 Ultra UV", "xTool O1 Omni Printer", "Makera Carvera"
   ]);
 });
 
@@ -27,9 +27,18 @@ test("unknown brand throws; default is 3dprint4me", () => {
   assert.equal(selectBrand().id, "3dprint4me");
 });
 
-test("unverified machines carry no invented specs", () => {
+test("the xTool O1 is a UV/DTF inkjet printer, not a laser, and its edition is flagged as unconfirmed", () => {
   const o1 = selectBrand("machine4me").machines.find((m) => m.id === "xtool-o1");
-  assert.equal(o1.kind, "unverified");
-  assert.deepEqual(o1.specs, {});
-  assert.match(o1.verification, /UNVERIFIED/);
+  assert.equal(o1.kind, "uv-printer");
+  assert.deepEqual(o1.services, [], "no laser service is attributed to it");
+  assert.match(o1.specs.type, /Not a laser/);
+  assert.match(o1.specs.editionOwned, /UNCONFIRMED/);
+  assert.deepEqual(o1.specs.printBedMm.large, [330, 420]);
+  assert.deepEqual(Object.keys(o1.specs.editions).sort(), ["dual-head-uv", "single-uv", "uv-dt-fabric"]);
+  assert.equal(o1.specs.editions["single-uv"].printHeads, 1);
+  assert.match(o1.verification, /xtool.com/);
+});
+
+test("machines never claim a service the brand does not offer, and a machine with no service says what it is planned for", () => {
+  for (const m of selectBrand("machine4me").machines) if (m.services.length === 0) assert.ok(m.plannedService, m.id);
 });

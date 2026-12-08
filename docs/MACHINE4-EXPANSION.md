@@ -8,7 +8,7 @@ Status: discovery complete 2026-12-07; no production changes made yet.
 |---|---|
 | xTool F2 Ultra | laser engraving and cutting |
 | xTool F2 Ultra UV | UV laser marking and engraving (glass, metal, plastics) |
-| xTool O1 | UNVERIFIED: no xTool product by this name found; confirm model |
+| xTool O1 Omni Printer | UV / UV DTF / DTG / DTF inkjet printer (not a laser); see the correction below |
 | Makera Carvera | CNC milling, PCB manufacturing, engraving |
 
 Existing 3dprint4.me: FDM printing, design, repair, consulting. machine4.me: laser, CNC, PCB, CAD/CAM design. Both share one operator back office.
@@ -115,3 +115,8 @@ The server-side pieces (`lib/machine4/compatibility.js`, `public/assets/js/fab-e
 - **Operator inspector:** `node scripts/inspect-fabrication.mjs <file.xcs|file.svg>` prints a summary, warnings and errors for an xTool project or an SVG, and exits 1 on errors or rejection. Read-only. Use it before opening any file in xTool Studio.
 - **DNS done (2026-12-07 evening, via the owner's signed-in browser):** `machine4.me` added to Cloudflare (Free plan, same account as 3dprint4.me). Records: `A @ 216.198.79.1` and `CNAME www cname.vercel-dns.com`, both DNS only (grey cloud). The Namecheap eforward MX records and SPF TXT were imported and left in place: Namecheap had **no email forwards configured**, so they are unused defaults and can be replaced by Cloudflare Email Routing. Namecheap nameservers set to Custom DNS `johnathan.ns.cloudflare.com` / `sky.ns.cloudflare.com`. Cloudflare reports the zone active once resolvers pick it up. The Namecheap parking URL redirect (`machine4.me` to `www.machine4.me`) still exists but stops mattering once Cloudflare answers. **Not done:** Cloudflare Email Routing, the Vercel repo link, merging #111.
 - **Email routing done (2026-12-07 evening):** Cloudflare Email Routing is enabled for `machine4.me`. Destination `mxjerrett@gmail.com` (the Cloudflare account email, already verified). Rule `hello@machine4.me` to that address is Active; the catch-all stays on Drop and disabled, so other addresses bounce. The five unused Namecheap `eforward` MX records and the old SPF TXT were deleted (Namecheap had no forwards configured), then "Add missing records" added Cloudflare's three MX (`route1/2/3.mx.cloudflare.net`), SPF and DKIM. A and CNAME were left untouched. **Not yet tested end to end:** send a message from another address to `hello@machine4.me` and confirm it reaches the inbox. A DMARC record is also not set (Cloudflare recommends adding one).
+
+### Correction: the xTool O1 (2026-12-08)
+Earlier notes here called the O1 unverified and, before that, a large-bed laser. Both were wrong. The owner supplied xTool's product page, and the **xTool O1 Omni Printer is an inkjet printer for UV, UV DTF, DTG and DTF printing** (from $2,499), which matches how the owner described it ("XTool O1 Printer"). It prints on rigid items (acrylic, wood, glass, metal, ceramic) and, on the fabric editions, apparel. Specs from that page are recorded in `brands/machine4me.json`. Three editions exist (UV + DT Fabric, Dual-Head UV, Single UV) and **which one the owner has is unconfirmed**.
+
+Consequences: it is a separate service line, UV printing and UV DTF transfers, with its own materials, file types (raster artwork, not vector cut paths) and pricing (ink and film per area, not machine hours). Nothing is offered or priced yet, the public landing page does not mention it, and the laser ban list does not apply to it. A UV-print compatibility matrix and service definition are follow-ups.
