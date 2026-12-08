@@ -47,14 +47,14 @@ def _bundle(order: bool, *, home: bool = False) -> str:
             "inquiry-core.js", "projects.js", "inquiry-client.js", "app.js"
         )]
         paths.insert(0, SITE_ROOT / "assets/js/tile-motion.js")
-        bundle = "(() => {" + _module_source(SITE_ROOT / "assets/js/config.js") + _module_source(SITE_ROOT / "assets/js/site.js") + "})();\n" + "\n".join(_module_source(path) for path in paths)
+        bundle = "(() => {" + _module_source(SITE_ROOT / "assets/js/brand.js") + _module_source(SITE_ROOT / "assets/js/config.js") + _module_source(SITE_ROOT / "assets/js/site.js") + "})();\n" + "\n".join(_module_source(path) for path in paths)
         # Gallery and dialog photos are created from the production project data.
         return re.sub(
             r"(?P<quote>['\"])(?P<path>/assets/[^'\"]+\.(?:svg|png|jpe?g|webp))(?P=quote)",
             lambda match: json.dumps(_asset_data_uri(match.group("path"))),
             bundle,
         )
-    paths = [SITE_ROOT / "assets/js/config.js"]
+    paths = [SITE_ROOT / "assets/js/brand.js", SITE_ROOT / "assets/js/config.js"]
     if order:
         paths.append(SITE_ROOT / "assets/js/quote-engine.js")
     paths.append(SITE_ROOT / "assets/js/site.js")
