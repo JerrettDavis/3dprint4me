@@ -1,8 +1,10 @@
+import { BRAND } from "./brand.js?v=eac2550731eaeb60";
+
 export const SITE_CONFIG = Object.freeze({
-  brand: "3dprint4.me",
-  owner: "Jerrett Davis",
-  city: "Tulsa, Oklahoma",
-  email: "hello@3dprint4.me",
+  brand: BRAND.brand,
+  owner: BRAND.owner,
+  city: BRAND.city,
+  email: BRAND.email,
   phone: "",
   typicalTurnaround: "Under 5 business days",
   maxUploadBytes: 25 * 1024 * 1024,
@@ -50,9 +52,4 @@ export const SITE_CONFIG = Object.freeze({
   }
 });
 
-export const SERVICE_LABELS = Object.freeze({
-  print: "Print my model",
-  design: "Design something for me",
-  repair: "Repair or tune my printer",
-  consult: "Consulting or printer design"
-});
+export const SERVICE_LABELS = Object.freeze({ ...BRAND.serviceLabels });

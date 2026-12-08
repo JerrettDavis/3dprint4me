@@ -1,4 +1,5 @@
-import { SITE_CONFIG, SERVICE_LABELS } from "./config.js?v=e6536c7608f6b0a3";
+import { SITE_CONFIG, SERVICE_LABELS } from "./config.js?v=eac2550731eaeb60";
+import { fabEstimate } from "./fab-estimate.js?v=eac2550731eaeb60";
 
 const money = new Intl.NumberFormat(SITE_CONFIG.defaults.locale, {
   style: "currency",
@@ -109,6 +110,9 @@ export function calculateEstimate(data) {
     case "design": return designEstimate(data);
     case "repair": return repairEstimate(data);
     case "consult": return consultEstimate(data);
+    case "laser":
+    case "cnc":
+    case "pcb": return fabEstimate(data);
     default: return printEstimate(data);
   }
 }
@@ -138,7 +142,7 @@ export function buildRequestSummary(data, estimate, files = []) {
     },
     files: files.map(file => ({ name: file.name, size: file.size, type: file.type || "application/octet-stream" })),
     consent: Boolean(data.terms),
-    source: "3dprint4.me",
+    source: SITE_CONFIG.brand,
     userAgent: navigator.userAgent,
     submittedAt: new Date().toISOString()
   };
