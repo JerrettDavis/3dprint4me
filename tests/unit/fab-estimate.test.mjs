@@ -9,7 +9,7 @@ test("rates are flagged provisional until the owner supplies real ones", () => {
 for (const service of ["laser", "cnc", "pcb"]) {
   test(`${service}: valid band, minimum applied, no unrelated fields needed`, () => {
     const e = fabEstimate({ service });
-    assert.ok(e.low >= FAB_RATES.minimum);
+    assert.ok(e.low >= FAB_RATES[service].minimum, `${service} respects its own minimum`);
     assert.ok(e.high >= e.low);
     assert.ok(e.breakdown.assumption);
   });
