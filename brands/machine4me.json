@@ -28,13 +28,18 @@
       ],
       "specs": {
         "lasers": [
-          "MOPA fiber (profiles with frequency and pulse width)",
-          "blue diode"
+          "60 W MOPA fiber",
+          "40 W blue diode"
         ],
         "dualLaser": true,
-        "source": "Calibration profiles in the owner's fabrication handoff v0.2 use both a MOPA and a blue diode laser on this machine; retailer listings give 60 W fiber + 20 W diode (not confirmed against the unit)."
+        "priceUsd": {
+          "dual": 5299,
+          "singleMopa": 4299,
+          "source": "xtool.com list prices cited by a July 2026 review"
+        },
+        "source": "Owner's calibration data uses both a MOPA and a blue diode laser on this machine, so it is the dual configuration. Wattages and prices are from xTool and retailer listings (dual: 60 W MOPA + 40 W diode, $5,299); confirm against the unit."
       },
-      "verification": "dual-laser confirmed by the owner's calibration data; wattages are retailer figures, confirm against the unit"
+      "verification": "dual-laser confirmed by the owner's calibration data; wattages and price are manufacturer/retailer figures, confirm against the unit"
     },
     {
       "id": "xtool-f2-ultra-uv",
