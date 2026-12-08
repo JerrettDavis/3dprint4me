@@ -7,7 +7,7 @@
 // server and in tests (no DOM).
 //
 // Limits are conservative on purpose. Everything here is advisory until an operator opens the file.
-import { parsePathData } from "./xcs.js?v=4b1d5762e695509e";
+import { parsePathData } from "./xcs.js?v=f9b7e8a239dd2d15";
 
 export const SVG_LIMITS = Object.freeze({ maxBytes: 2 * 1024 * 1024, maxPaths: 2000, maxPoints: 200000, maxMm: 1000, benchMm: 220 });
 const MM_PER = Object.freeze({ mm: 1, cm: 10, in: 25.4, pt: 25.4 / 72, pc: 25.4 / 6, px: 25.4 / 96, "": 25.4 / 96 });

@@ -18,6 +18,10 @@ Maintain 3dprint4.me as a trustworthy, accessible custom-fabrication storefront.
 10. Do not treat a Stripe return URL as payment verification.
 11. No remote requests from `/customize/*`: generator pages, their worker and their fonts use the site's own origin only (enforced by `npm run validate` and the E2E offline run).
 12. Sensitive generator fields (`sensitive: true`, e.g. the Wi-Fi password) never leave the browser as values and never enter 3MF metadata, filenames, part names, drafts, the hand-off record, requests, logs, email or webhooks; they exist only as geometry in the model file (which is uploaded privately like any model).
+13. Fabrication results (laser, CNC) are design geometry only. Public results never carry machine parameters (power, speed, feeds, toolpaths, G-code), enforced by `public/assets/js/fabrication/contract.js`. A laser design is not a machine job and CNC geometry is not a toolpath. Nothing starts a machine automatically.
+14. Anything the server needs at runtime must live under `lib/`, `api/` or `public/assets/js/`. The Vercel function bundle and the native Docker image contain only those. Never read other repo directories from disk at import time (`machine4/`, `brands/`): it crashes the API on start. `tests/unit/machine4-bundle.test.mjs` guards this.
+15. `api/` is at the 12-function Vercel Hobby limit. Do not add a function without removing or merging one.
+16. Uploaded SVG and xTool project files are untrusted. Run them through `fabrication/svg-intake.js` / `fabrication/xcs.js` before use and never render them inline. Vendor project files, lab photos and recipes stay private and out of the repo and `public/`.
 
 ## Primary files
 
@@ -30,6 +34,7 @@ Maintain 3dprint4.me as a trustworthy, accessible custom-fabrication storefront.
 - Integrations: `lib/supabase.js`, `lib/notifications.js`, `api/checkout.js`
 - Print estimation (geometry, pricing policy, sessions, slicer, retention): `lib/print-estimation/`, `public/assets/js/print-estimation/`, `docs/PRINT-ESTIMATION.md`
 - Customizer (parametric generators): definitions and schema runtime `public/assets/js/customize/`, builders and framework `customizer/`, server re-validation `lib/customization/domain.js`, order hand-off `public/assets/js/order/customize-handoff.js`, `docs/GENERATORS.md` (contract and "adding a generator" checklist). After changing `customizer/`, run `npm run customizer:build && npm run assets:version` and commit any `?v=` changes.
+- machine4.me (laser, CNC, PCB): brand definitions `brands/`, generated `public/assets/js/brand.js` (`npm run brand:build`), ban list and formats `public/assets/js/fabrication/data/`, generators and parsers `public/assets/js/fabrication/`, server checks `lib/machine4/compatibility.js` and `lib/validation.js`, operations data `machine4/data/`, interim site `sites/machine4me/`, plans `docs/MACHINE4-EXPANSION.md`, `docs/MACHINE4-GO-LIVE.md`, `docs/MACHINE4-DATA-DESIGN.md`, `docs/MACHINE4-SAFETY-SOP.md`
 - Deployment headers/output: `vercel.json` (CSP strings mirrored in `scripts/csp.mjs`)
 - Database/bucket: `supabase/migrations/001_service_requests.sql`
 
