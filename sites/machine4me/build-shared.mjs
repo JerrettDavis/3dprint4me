@@ -12,6 +12,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(HERE, "../..");
 export const SHARED = Object.freeze([
   "lib/machine4/compatibility.js",
+  "lib/machine4/pricing-policy.js",
   "public/assets/js/fab-estimate.js",
   "public/assets/js/fabrication/data/materials.js",
   "public/assets/js/fabrication/data/formats.js"

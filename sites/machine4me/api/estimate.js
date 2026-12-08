@@ -7,6 +7,7 @@
 // the endpoint answers 503 unless M4_ESTIMATES_ENABLED=1 is set on the project.
 import { validateFabRequest } from "./_shared/lib/machine4/compatibility.js";
 import { fabEstimate } from "./_shared/public/assets/js/fab-estimate.js";
+import { applyPricingPolicy } from "./_shared/lib/machine4/pricing-policy.js";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const SERVICES = new Set(["laser", "cnc", "pcb"]);
@@ -64,7 +65,10 @@ export default async function handler(req, res) {
       quantity: num(input.quantity, 1, 500),
       widthIn: num(input.widthIn, 0.1, 60), heightIn: num(input.heightIn, 0.1, 60), thicknessIn: num(input.thicknessIn, 0.05, 6)
     });
-    return send(res, 200, { nonBinding: true, needsOperator: check.needsOperator, estimate: { low: estimate.low, high: estimate.high, confidence: estimate.confidence, breakdown: estimate.breakdown } });
+    // The private economic floor and minimum charge are applied here, on the server. Only the resulting
+    // range goes back: operating costs, margin and the cost basis never leave this function.
+    const priced = applyPricingPolicy(estimate);
+    return send(res, 200, { nonBinding: true, needsOperator: check.needsOperator, estimate: priced.public });
   } catch (error) {
     if (error?.status) return send(res, error.status, { error: error.status === 413 ? "Request is too large." : "The request body must be valid JSON." });
     console.error("estimate failed");

@@ -78,3 +78,13 @@ test("the function config keeps functions few and short", () => {
   assert.equal(cfg.buildCommand, "npm run build");
   assert.ok(cfg.functions["api/*.js"].maxDuration <= 10);
 });
+
+test("the endpoint applies the private price floor and never leaks operating costs", () => withFlag(async () => {
+  const r = await call({ body: { service: "cnc", material: "brass", fileNames: ["p.step"], widthIn: 5, heightIn: 4, thicknessIn: 0.5, complexity: "complex", quantity: 5 } });
+  assert.equal(r.status, 200);
+  assert.ok(r.json.estimate.low >= 925, "low end is lifted to the economic floor ($924.62)");
+  const out = JSON.stringify(r.json);
+  for (const secret of ["internalCost", "economicFloor", "margin", "passiveRate", "basis", "machineHours", "materialUsd", "floorApplied"]) assert.ok(!out.includes(secret), secret);
+  const tiny = await call({ body: { service: "laser", material: "wood", fileNames: ["a.svg"], widthIn: 3, heightIn: 3 } });
+  assert.equal(tiny.json.estimate.low, 30, "minimum charge");
+}));

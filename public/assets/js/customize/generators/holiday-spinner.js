@@ -1,5 +1,5 @@
-import {spinnerMechanics} from '../holiday-spinner.js?v=4b1d5762e695509e';
-import {PRODUCT_MEDIA} from '../product-media.js?v=4b1d5762e695509e';
+import {spinnerMechanics} from '../holiday-spinner.js?v=2687143a03a4a17f';
+import {PRODUCT_MEDIA} from '../product-media.js?v=2687143a03a4a17f';
 const option=(value,label)=>({value,label});
 export default {
   id:'holiday-spinner',version:2,title:'Spinning holiday ornament',category:'seasonal',origin:'house',initialView:'3d',

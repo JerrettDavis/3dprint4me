@@ -1,6 +1,6 @@
-import { contrastRatio } from "../color.js?v=4b1d5762e695509e";
-import { findFont, FONT_SPEC } from "../fonts.js?v=4b1d5762e695509e";
-import { PRODUCT_MEDIA } from "../product-media.js?v=4b1d5762e695509e";
+import { contrastRatio } from "../color.js?v=2687143a03a4a17f";
+import { findFont, FONT_SPEC } from "../fonts.js?v=2687143a03a4a17f";
+import { PRODUCT_MEDIA } from "../product-media.js?v=2687143a03a4a17f";
 
 const designs = [
   { id: "snowman", group: "Solid winter scenes", label: "Snowman", blurb: "A scarf, a top hat and falling snow.", params: {} },
