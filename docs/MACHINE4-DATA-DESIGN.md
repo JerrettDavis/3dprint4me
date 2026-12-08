@@ -46,3 +46,34 @@ Rollback: drop the two new constraints and the column, then restore the original
 - Shared Neon/Supabase project and storage bucket (recommended: shared, using the `brand` column) versus a separate project per brand.
 - Whether Stripe and Resend are shared. A shared Resend sender needs the `machine4.me` domain verified.
 - The 12-function Vercel limit (`api/` is full). See `docs/MACHINE4-EXPANSION.md` for the options.
+
+## Status: migration prepared, NOT applied (2026-12-08)
+
+`neon/migrations/021_machine4_brand.sql` implements the proposal above and is listed in the `scripts/migrate-neon.mjs` allowlist. It is tested on a real Postgres engine (PGlite) in `tests/unit/machine4-brand-migration.test.mjs`. **It has not been run against any database.**
+
+What it does, and why it is safe to apply first:
+
+- Adds `brand` (default `'3dprint4me'`, checked to `3dprint4me` or `machine4me`). Every existing row becomes 3dprint4me; code that never names a brand keeps inserting exactly as before.
+- Widens the service check to `print, design, repair, consult, laser, cnc, pcb` and adds a brand/service pairing check (3dprint4me: the four existing services; machine4me: laser, cnc, pcb, design, consult). Brands cannot cross.
+- Adds `service_requests_brand_idx (brand, created_at DESC)` for the operator inbox filter.
+- Idempotent. It briefly locks `service_requests` to add the checks; the table is small.
+
+**Applying it** is a production change: use the existing guarded migration procedure on the native PostgreSQL target, after a backup, not an ad hoc command.
+
+**Rollback** (only while no `machine4me` rows exist):
+
+```sql
+DROP INDEX IF EXISTS service_requests_brand_idx;
+ALTER TABLE service_requests DROP CONSTRAINT service_requests_brand_service_check;
+ALTER TABLE service_requests DROP CONSTRAINT service_requests_service_check;
+ALTER TABLE service_requests DROP CONSTRAINT service_requests_brand_check;
+ALTER TABLE service_requests DROP COLUMN brand;
+ALTER TABLE service_requests ADD CONSTRAINT service_requests_service_check CHECK (service IN ('print','design','repair','consult'));
+```
+
+Still to do before machine4 can store a request end to end (none of this is in the migration):
+
+- Request IDs: `validateRequestId` accepts only `3DP-` and `LOCAL-`; machine4 needs its own prefix (proposed `M4-`).
+- The write path must set `brand` from the deployed brand (`brand.js`).
+- The operator inbox needs the brand filter and badge, and must never render customer SVGs inline.
+- The Supabase mirror (`supabase/migrations/001_service_requests.sql`) is not updated; the native PostgreSQL target is the live one.
