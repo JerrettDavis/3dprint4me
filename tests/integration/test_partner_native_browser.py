@@ -983,7 +983,9 @@ def test_native_owner_professional_package_decisions_and_returned_feedback():
 
 def test_native_owner_scoped_bindings_typed_issue_ack_and_immutable_history():
     from datetime import datetime,timedelta,timezone
-    with native_partner_workspace(enable_reviewed_launch=True) as (origin,fixture),SiteBrowser(viewport=(390,844),color_scheme='dark',reduced_motion='reduce') as site:
+    from playwright.sync_api import expect
+    now=datetime(2026,10,26,12,tzinfo=timezone.utc)
+    with native_partner_workspace(enable_reviewed_launch=True,clock=now.isoformat()) as (origin,fixture),SiteBrowser(viewport=(390,844),color_scheme='dark',reduced_motion='reduce') as site:
         page=site.page;api=fixture['apiOrigin'];owner=fixture['ownerOrigin']
         site.context.add_cookies([{'name':'__Host-3dp-session','value':fixture['ownerToken'],'url':api.replace('http:','https:'),'httpOnly':True,'secure':True,'sameSite':'Strict'}])
         page.goto(owner+'/partners#programs');page.get_by_role('heading',name='Partner programs',exact=True).wait_for()
@@ -996,9 +998,9 @@ def test_native_owner_scoped_bindings_typed_issue_ack_and_immutable_history():
         markdown='# Synthetic terms\n## [TEST-01] Scope\n{{partner_name}}\nFee ${{fee_usd}}\nDate {{service_date}}\nCount {{count}}\nContact {{email}}\n{{notes}}\n'
         schema={'partner_name':{'type':'private-person-name','required':True},'fee_usd':{'type':'money','required':True,'default':5000},'service_date':{'type':'date','required':True},'count':{'type':'integer','required':True},'email':{'type':'email','required':True},'notes':{'type':'multiline','required':False},'unused_person':{'type':'private-person-name','required':True}}
         version=post('legal.save',{'programId':program_id,'templateKey':'native-issuance-terms','title':'Synthetic exact typed terms','markdown':markdown,'variablesSchema':schema,'issuable':True,'requiredScopes':['classification','agreement_language','solicitation_policy','accounting'],'expectedRevision':0,'changeReason':'Synthetic isolated typed issuance journey.'})
-        package=post('legal.export_package',{'programId':program_id,'versionIds':[version['versionId']],'reviewers':[{'name':'Synthetic counsel','role':'attorney','scopes':['classification','agreement_language','solicitation_policy']},{'name':'Synthetic accountant','role':'cpa','scopes':['accounting']}],'expiresAt':(datetime.now(timezone.utc)+timedelta(days=1)).isoformat(),'redactionConfirmed':True})
+        package=post('legal.export_package',{'programId':program_id,'versionIds':[version['versionId']],'reviewers':[{'name':'Synthetic counsel','role':'attorney','scopes':['classification','agreement_language','solicitation_policy']},{'name':'Synthetic accountant','role':'cpa','scopes':['accounting']}],'expiresAt':(now+timedelta(days=1)).isoformat(),'redactionConfirmed':True})
         for scope in ['classification','agreement_language','solicitation_policy','accounting']:
-            post('legal.record_review',{'programId':program_id,'packageId':package['id'],'versionId':version['versionId'],'versionHash':version['hash'],'scope':scope,'decision':'approved','reviewerName':'Synthetic accountant' if scope=='accounting' else 'Synthetic counsel','reviewerRole':'cpa' if scope=='accounting' else 'attorney','evidenceReference':'SYNTHETIC-NOT-ACTUAL-REVIEW-'+scope,'reviewedAt':datetime.now(timezone.utc).isoformat()})
+            post('legal.record_review',{'programId':program_id,'packageId':package['id'],'versionId':version['versionId'],'versionHash':version['hash'],'scope':scope,'decision':'approved','reviewerName':'Synthetic accountant' if scope=='accounting' else 'Synthetic counsel','reviewerRole':'cpa' if scope=='accounting' else 'attorney','evidenceReference':'SYNTHETIC-NOT-ACTUAL-REVIEW-'+scope,'reviewedAt':now.isoformat()})
         post('legal.publish',{'programId':program_id,'versionId':version['versionId'],'expectedRevision':1})
         page.reload();page.get_by_text('Bind reviewed agreement and outreach policy',exact=True).click()
         form=page.locator('[data-program-bindings]')
@@ -1053,7 +1055,9 @@ def test_native_owner_scoped_bindings_typed_issue_ack_and_immutable_history():
             partner.get_by_label('I have read this exact issued version.',exact=True).check();partner.get_by_role('button',name='Record read acknowledgment',exact=True).click()
             partner.get_by_text('Read acknowledgment recorded.',exact=True).wait_for()
             partner.goto(origin+'/gigs/'+fixture['gigId']);
-            partner.get_by_role('button',name='Accept offer',exact=True).click();partner.get_by_text('Offer accepted. Receipt',exact=False).wait_for()
+            partner.get_by_role('button',name='Accept offer',exact=True).click()
+            expect(partner.locator('#message')).to_contain_text('Offer accepted. Receipt',timeout=30000)
+            expect(partner.locator('#message')).to_be_visible()
         acknowledged=read('agreement',issue_id);assert acknowledged['acknowledgedAt'] and acknowledged['snapshotHash']==issued['snapshotHash']
         detail=read('legal-version',version['versionId'])['version']
         post('legal.save',{'programId':program_id,'templateKey':detail['template_key'],'title':detail['title'],'markdown':detail['markdown']+'\nNew unreviewed amendment.','variablesSchema':detail['variables_schema'],'issuable':False,'requiredScopes':detail['required_scopes'],'expectedRevision':detail['document_revision'],'changeReason':'Synthetic amendment must not rewrite an issued copy.'})
