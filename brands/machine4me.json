@@ -127,7 +127,7 @@
         "embossedHeightMm": 7,
         "positioningAccuracyMm": 0.2,
         "visionSystemDpi": "1440x1200",
-        "uvDtfRequires": "a laminator (not included)",
+        "uvDtfRequires": "a laminator",
         "dimensionsMm": [
           714,
           374,
@@ -135,7 +135,8 @@
         ],
         "software": "macOS, Windows",
         "priceFromUsd": 2499,
-        "sourceNote": "Every value above is from the specs table on xtool.com's O1 Omni Printer page (read 2026-12-08). The page lists three editions side by side; which one the owner has is unconfirmed."
+        "sourceNote": "Values are from the specs table on xtool.com's O1 Omni Printer page (read 2026-12-08), compared line by line against the retrieved text. The page lists three editions side by side; which one the owner has is unconfirmed. Price is the page's 'From' price.",
+        "dimensionsNote": "main unit only"
       },
       "plannedService": "UV printing and UV DTF transfers (not yet offered or priced)",
       "verification": "Read from the specs table on xtool.com's O1 Omni Printer page on 2026-12-08 and checked value by value against the retrieved text (three editions side by side). Manufacturer figures, not tested on the unit. Replaces the earlier wrong assumption that this was a laser."
