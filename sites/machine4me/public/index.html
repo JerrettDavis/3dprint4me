@@ -5,39 +5,87 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>machine4.me | Laser, CNC and PCB fabrication in Tulsa</title>
 <meta name="description" content="Laser engraving and cutting, CNC milling and PCB manufacturing in Tulsa, Oklahoma. Custom parts from your files or your idea.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/theme.js"></script>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/">machine<span>4</span>.me</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: system. Activate to change.">Theme: System</button></div></header>
-<main class="wrap">
-  <h1>Laser, CNC and PCB fabrication, made to order.</h1>
-  <p class="lead">Engraved and cut parts, milled aluminum and plastic, and prototype circuit boards. Send a file or an idea and get an honest estimate before any work starts.</p>
-  <p><a class="btn" href="mailto:hello@machine4.me?subject=machine4.me%20project%20request">Request a quote by email</a></p>
-  <p class="note">Online intake with private file upload is coming soon. Until then, email works, and please do not send anything sensitive in the message body.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="machine4.me home">
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V9h8M31 9h8v8M39 31v8h-8M17 39H9v-8"/><rect x="15" y="15" width="18" height="18" rx="2"/><path d="M15 24h18" stroke-dasharray="2 4"/></g><circle cx="24" cy="24" r="3.4" fill="currentColor"/></svg>
+      <span>machine<b>4</b>.me</span>
+    </a>
+    <nav class="family" aria-label="JDH Productions family">
+      <a href="#services">Services</a>
+      <a href="https://3dprint4.me">3D printing</a>
+      <a href="https://jdhpro.com">JDH Productions</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: system. Activate to change.">Theme: System</button>
+    </nav>
+  </div>
+</header>
 
-  <section aria-labelledby="services"><h2 id="services">What we make</h2>
-  <div class="grid">
-    <article class="card"><h3>Laser engraving and cutting</h3><p>Wood, acrylic, leather, anodized aluminum, glass and more on xTool laser systems, including the F2 Ultra. UV marking for glass, metal and plastics on the F2 Ultra UV.</p></article>
-    <article class="card"><h3>CNC milling</h3><p>Aluminum, brass, plastics and wood parts, cut on a Makera Carvera.</p></article>
-    <article class="card"><h3>PCB manufacturing</h3><p>Single and double-sided prototype boards milled in house, with optional layout design.</p></article>
-    <article class="card"><h3>CAD and CAM design</h3><p>Modeling, design for manufacture and toolpath preparation, so your part is ready to run.</p></article>
-  </div></section>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="top">
+    <div>
+      <p class="eyebrow">Laser &middot; CNC &middot; PCB</p>
+      <h1 id="top">Made to order, to the millimetre.</h1>
+      <p class="lead">Engraved and cut parts, milled aluminum and plastic, and prototype circuit boards. Send a file or an idea and get an honest estimate before any work starts.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:hello@machine4.me?subject=machine4.me%20project%20request">Request a quote by email</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <p class="note">Online intake with private file upload is coming soon. Until then, email works, and please do not send anything sensitive in the message body.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 520 400" focusable="false"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1"/></pattern></defs><rect width="520" height="400" fill="url(#g)"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M40 66V40h26M454 40h26v26M480 334v26h-26M66 360H40v-26" stroke-width="3"/><rect x="120" y="120" width="280" height="160" rx="22" stroke-width="3"/><rect x="100" y="100" width="320" height="200" rx="34" stroke-width="2" stroke-dasharray="7 8" stroke-opacity=".8"/><circle cx="158" cy="158" r="13" stroke-width="3"/><circle cx="362" cy="158" r="13" stroke-width="3"/><circle cx="158" cy="242" r="13" stroke-width="3"/><circle cx="362" cy="242" r="13" stroke-width="3"/><path d="M260 160v80M220 200h80" stroke-width="2" stroke-opacity=".55"/><circle cx="260" cy="200" r="30" stroke-width="2" stroke-opacity=".55"/><path d="M120 322h280M120 314v16M400 314v16" stroke-width="2" stroke-opacity=".7"/></g><circle cx="260" cy="200" r="6" fill="currentColor"/><g font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="currentColor"><text x="440" y="34" text-anchor="end" letter-spacing="1.5">M4 / 01</text><text x="260" y="346" text-anchor="middle" letter-spacing="1.5">100 x 56 mm</text><text x="40" y="384" letter-spacing="1.5">LASER / CNC / PCB</text></g></svg>
+    </div>
+  </section>
 
-  <section aria-labelledby="how"><h2 id="how">How it works</h2>
-  <ol class="steps">
-    <li>Email your file (SVG, DXF or AI for laser; STEP or DXF for CNC; Gerber or KiCad for PCB) or describe your idea.</li>
-    <li>We review it and reply with a non-binding estimate. Nothing is made until you approve.</li>
-    <li>We make it, check it, and arrange pickup or shipping.</li>
-  </ol></section>
+  <section id="services" aria-labelledby="services-h">
+    <p class="eyebrow">What we make</p>
+    <h2 id="services-h">Four ways to get a part made.</h2>
+    <div class="grid">
+      <article class="card"><p class="eyebrow">Laser</p><h3>Engraving and cutting</h3><p>Wood, acrylic, leather, anodized aluminum, glass and more on xTool laser systems, including the F2 Ultra. UV marking for glass, metal and plastics on the F2 Ultra UV.</p></article>
+      <article class="card"><p class="eyebrow">CNC</p><h3>Milling</h3><p>Aluminum, brass, plastics and wood parts, cut on a Makera Carvera.</p></article>
+      <article class="card"><p class="eyebrow">PCB</p><h3>Circuit boards</h3><p>Single and double-sided prototype boards milled in house, with optional layout design.</p></article>
+      <article class="card"><p class="eyebrow">Design</p><h3>CAD and CAM</h3><p>Modeling, design for manufacture and toolpath preparation, so your part is ready to run.</p></article>
+    </div>
+  </section>
 
-  <section aria-labelledby="safety"><h2 id="safety">Materials we cannot laser</h2>
-  <p>Some materials release toxic or corrosive fumes under a laser, so we decline them: PVC, vinyl and other chlorine plastics, ABS, polycarbonate, PTFE (Teflon), Delrin (acetal), fiberglass and G10, and chrome-tanned leather. Not sure what yours is? Ask us before you send it.</p></section>
+  <section id="how" aria-labelledby="how-h">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-h">Agree before we make.</h2>
+    <ol class="steps">
+      <li>Email your file (SVG, DXF or AI for laser; STEP or DXF for CNC; Gerber or KiCad for PCB) or describe your idea.</li>
+      <li>We review it and reply with a non-binding estimate. Nothing is made until you approve.</li>
+      <li>We make it, check it, and arrange pickup or shipping.</li>
+    </ol>
+  </section>
 
-  <section aria-labelledby="sibling"><h2 id="sibling">Need something printed?</h2>
-  <p>Our sister shop <a href="https://3dprint4.me">3dprint4.me</a> handles 3D printing. Both are part of <a href="https://jdhpro.com">JDH Productions</a>.</p></section>
+  <section id="safety" aria-labelledby="safety-h">
+    <p class="eyebrow">Safety</p>
+    <h2 id="safety-h">Materials we cannot laser.</h2>
+    <div class="callout"><p>Some materials release toxic or corrosive fumes under a laser, so we decline them: PVC, vinyl and other chlorine plastics, ABS, polycarbonate, PTFE (Teflon), Delrin (acetal), fiberglass and G10, and chrome-tanned leather. Not sure what yours is? Ask us before you send it.</p></div>
+  </section>
+
+  <section aria-labelledby="family-h">
+    <p class="eyebrow">Part of JDH Productions</p>
+    <h2 id="family-h">Need something printed, or built?</h2>
+    <div class="family-band">
+      <a class="card" href="https://3dprint4.me"><h3>3dprint4.me</h3><span>Custom 3D modeling, printing and printer repair.</span></a>
+      <a class="card" href="https://jdhpro.com"><h3>jdhpro.com</h3><span>Engineering, design and production, from software to fabrication.</span></a>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">&copy; 2026 JDH Productions LLC &middot; Tulsa, Oklahoma &middot; <a href="mailto:hello@machine4.me">hello@machine4.me</a></div></footer>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 JDH Productions LLC &middot; Tulsa, Oklahoma</span>
+    <span><a href="mailto:hello@machine4.me">hello@machine4.me</a> &middot; <a href="https://3dprint4.me">3dprint4.me</a> &middot; <a href="https://jdhpro.com">jdhpro.com</a></span>
+  </div>
+</footer>
 </body>
 </html>
