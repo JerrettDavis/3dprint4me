@@ -1,8 +1,8 @@
-import '../js/site.js?v=dfd1a415b9d68d48';
-import { revealTiles } from '../js/tile-motion.js?v=dfd1a415b9d68d48';
-import { INQUIRY_LIMITS, validateAttachment, validateInquiry, normalizeInquiry, projectShareUrl, inquiryTextPrefill } from './inquiry-core.js?v=dfd1a415b9d68d48';
-import { PROJECTS, INTENT_LABELS } from './projects.js?v=dfd1a415b9d68d48';
-import { submitInquiry, issueInquiryHandoff } from './inquiry-client.js?v=dfd1a415b9d68d48';
+import '../js/site.js?v=f9b7e8a239dd2d15';
+import { revealTiles } from '../js/tile-motion.js?v=f9b7e8a239dd2d15';
+import { INQUIRY_LIMITS, validateAttachment, validateInquiry, normalizeInquiry, projectShareUrl, inquiryTextPrefill } from './inquiry-core.js?v=f9b7e8a239dd2d15';
+import { PROJECTS, INTENT_LABELS } from './projects.js?v=f9b7e8a239dd2d15';
+import { submitInquiry, issueInquiryHandoff } from './inquiry-client.js?v=f9b7e8a239dd2d15';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
