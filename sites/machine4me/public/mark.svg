@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="machine4.me mark">
+  <title>machine4.me</title>
+  <g fill="none" stroke="#007F79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 17V9h8M31 9h8v8M39 31v8h-8M17 39H9v-8"/>
+    <rect x="15" y="15" width="18" height="18" rx="2"/>
+    <path d="M15 24h18" stroke-dasharray="2 4"/>
+  </g>
+  <circle cx="24" cy="24" r="3.4" fill="#007F79"/>
+</svg>
