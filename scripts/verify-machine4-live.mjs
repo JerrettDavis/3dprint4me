@@ -2,7 +2,12 @@
 //   node scripts/verify-machine4-live.mjs            # checks machine4.me
 //   node scripts/verify-machine4-live.mjs example.me # checks another domain
 // Exits 0 only when every check passes. Read-only: it never changes DNS or deployments.
-import dns from "node:dns/promises";
+import { Resolver } from "node:dns/promises";
+
+// Ask public resolvers, not the local one: a stale local cache (after a nameserver change) reports
+// old records for hours and makes a finished setup look broken.
+const dns = new Resolver();
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 const domain = process.argv[2] || "machine4.me";
 // Vercel's recommended apex records for this project (from its domain config, 2026-12-07).
