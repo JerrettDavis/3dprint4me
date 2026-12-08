@@ -1,0 +1,17 @@
+{
+  "states": ["received", "reviewing", "quoted", "approved", "scheduled", "in-production", "inspecting", "ready", "delivered", "declined", "cancelled"],
+  "transitions": {
+    "received": ["reviewing", "declined", "cancelled"],
+    "reviewing": ["quoted", "declined", "cancelled"],
+    "quoted": ["approved", "declined", "cancelled"],
+    "approved": ["scheduled", "cancelled"],
+    "scheduled": ["in-production", "cancelled"],
+    "in-production": ["inspecting", "cancelled"],
+    "inspecting": ["ready", "in-production"],
+    "ready": ["delivered"],
+    "delivered": [],
+    "declined": [],
+    "cancelled": []
+  },
+  "brandDimension": "Every request carries a brand id (3dprint4me or machine4me). The operator inbox filters by brand and shows both by default. Database design only; no migration yet."
+}

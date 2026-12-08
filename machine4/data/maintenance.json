@@ -1,0 +1,14 @@
+{
+  "note": "Intervals are starting points. Replace with each manufacturer's schedule once confirmed.",
+  "all-lasers": [
+    { "item": "Clean lens and mirrors or protective window", "every": "per 8 run hours" },
+    { "item": "Check exhaust and filter, empty debris from tray", "every": "each session" },
+    { "item": "Check the fire extinguisher is present and in date", "every": "monthly" }
+  ],
+  "xtool-f2-ultra-uv": [{ "item": "Verify focus and camera calibration with a test mark", "every": "weekly in use" }],
+  "makera-carvera": [
+    { "item": "Clean spindle taper and collet; inspect tools", "every": "each tool change session" },
+    { "item": "Vacuum chips and dust; check the dust shoe", "every": "each session" },
+    { "item": "Re-probe work offsets and tool length", "every": "each job" }
+  ]
+}
