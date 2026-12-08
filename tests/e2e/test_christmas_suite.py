@@ -43,7 +43,7 @@ def test_late_assembly_reply_cannot_replace_selected_print_view(page,base_url,ge
     expect(page.locator('#cz-stage')).to_have_attribute('data-presentation-state','loading')
     expect(page.get_by_role('button',name='Continue to request',exact=True)).to_be_enabled()
     page.get_by_role('button',name='Model',exact=True).click()
-    page.wait_for_function('window.heldAssemblyReplies.length>0')
+    page.wait_for_function('() => window.heldAssemblyReplies.length>0')
     page.evaluate('window.heldAssemblyReplies.splice(0).forEach(deliver=>deliver())')
     expect(page.locator('#cz-stage')).to_have_attribute('data-presentation','model')
     expect(page.locator('#cz-stage')).to_have_attribute('data-presentation-state','ready')
