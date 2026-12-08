@@ -1,0 +1,7 @@
+{
+  "name": "machine4me",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "build": "node build-shared.mjs" }
+}
