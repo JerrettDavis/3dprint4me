@@ -6,8 +6,8 @@
 //
 // No imports: pure functions for the browser, the server and tests. Material policy is checked
 // server-side by lib/machine4/compatibility.js; the allowed list here is a client-side convenience.
-import { FABRICATION_SCHEMA } from "./contract.js?v=f9b7e8a239dd2d15";
-import { roundedRectSignedDistance } from "./geometry.js?v=f9b7e8a239dd2d15";
+import { FABRICATION_SCHEMA } from "./contract.js?v=2be1bb91b6712d52";
+import { roundedRectSignedDistance } from "./geometry.js?v=2be1bb91b6712d52";
 
 // Provisional envelope from published Carvera work area (360 x 240 x 140). Confirm on the machine.
 export const LIMITS = Object.freeze({ maxX: 360, maxY: 240, maxThickness: 25, minThickness: 0.5, minHoleDiameter: 1.5, minWall: 1.5, maxHoles: 200, minCornerRadius: 0 });
