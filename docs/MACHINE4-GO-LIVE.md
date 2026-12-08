@@ -52,3 +52,11 @@ JDHPro #128 adds footer links to `https://machine4.me`. Merge it **after** step 
 
 - The landing page quote link is `mailto:hello@machine4.me`, so step 1.4 (Email Routing) is what keeps customer requests from bouncing.
 - The "XTool O1" is not mentioned on the public site: I could not verify that model exists.
+
+## Status (2026-12-07 evening): live
+
+- DNS, email routing and the production deployment are done. `https://machine4.me` serves the landing site; `www` redirects to the apex (308). `node scripts/verify-machine4-live.mjs` passes (exit 0).
+- **The deployment was made with the Vercel CLI from a staged copy of `sites/machine4me`, not from git.** The project is not linked to the repository yet.
+- The nameserver check can flap for up to ~48 hours after a delegation change because individual public-resolver nodes keep the old NS records cached. Re-run it; it does not mean DNS is broken.
+- **Before linking the repo:** merge #111 first. The project deploys `main`, and `sites/machine4me` is not on `main` until #111 merges, so a Git-triggered production build would fail ("root directory does not exist"). The existing deployment keeps serving if that happens, but fix the order.
+- Email: `hello@machine4.me` forwards to `mxjerrett@gmail.com` via Cloudflare Email Routing. Send a test message from another address to confirm.
