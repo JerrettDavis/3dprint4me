@@ -983,6 +983,7 @@ def test_native_owner_professional_package_decisions_and_returned_feedback():
 
 def test_native_owner_scoped_bindings_typed_issue_ack_and_immutable_history():
     from datetime import datetime,timedelta,timezone
+    from playwright.sync_api import expect
     with native_partner_workspace(enable_reviewed_launch=True) as (origin,fixture),SiteBrowser(viewport=(390,844),color_scheme='dark',reduced_motion='reduce') as site:
         page=site.page;api=fixture['apiOrigin'];owner=fixture['ownerOrigin']
         site.context.add_cookies([{'name':'__Host-3dp-session','value':fixture['ownerToken'],'url':api.replace('http:','https:'),'httpOnly':True,'secure':True,'sameSite':'Strict'}])
@@ -1053,7 +1054,9 @@ def test_native_owner_scoped_bindings_typed_issue_ack_and_immutable_history():
             partner.get_by_label('I have read this exact issued version.',exact=True).check();partner.get_by_role('button',name='Record read acknowledgment',exact=True).click()
             partner.get_by_text('Read acknowledgment recorded.',exact=True).wait_for()
             partner.goto(origin+'/gigs/'+fixture['gigId']);
-            partner.get_by_role('button',name='Accept offer',exact=True).click();partner.get_by_text('Offer accepted. Receipt',exact=False).wait_for()
+            partner.get_by_role('button',name='Accept offer',exact=True).click()
+            expect(partner.locator('#message')).to_contain_text('Offer accepted. Receipt',timeout=30000)
+            expect(partner.locator('#message')).to_be_visible()
         acknowledged=read('agreement',issue_id);assert acknowledged['acknowledgedAt'] and acknowledged['snapshotHash']==issued['snapshotHash']
         detail=read('legal-version',version['versionId'])['version']
         post('legal.save',{'programId':program_id,'templateKey':detail['template_key'],'title':detail['title'],'markdown':detail['markdown']+'\nNew unreviewed amendment.','variablesSchema':detail['variables_schema'],'issuable':False,'requiredScopes':detail['required_scopes'],'expectedRevision':detail['document_revision'],'changeReason':'Synthetic amendment must not rewrite an issued copy.'})
