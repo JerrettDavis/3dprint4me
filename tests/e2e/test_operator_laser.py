@@ -130,3 +130,15 @@ def test_keyboard_reaches_the_form_and_focus_is_visible(page_factory):
         page.keyboard.press("Tab")
     active = page.evaluate("(() => { const e = document.activeElement; const s = getComputedStyle(e); return {tag: e.tagName, outline: s.outlineStyle + ' ' + s.outlineWidth}; })()")
     assert active["tag"] in {"A", "SELECT", "INPUT", "BUTTON"} and "none" not in active["outline"].split()[0:1]
+
+
+def test_sheet_presets_fill_the_size_fields_and_editing_switches_to_custom(page_factory):
+    page = page_factory()
+    assert page.input_value("#sheet-w") == "220" and page.input_value("#sheet-h") == "220"
+    page.select_option("#sheet-preset", "conveyor")
+    assert page.input_value("#sheet-w") == "500" and page.input_value("#sheet-h") == "220"
+    page.fill("#sheet-w", "300")
+    assert page.input_value("#sheet-preset") == "custom"
+    page.select_option("#sheet-preset", "bed")
+    assert page.input_value("#sheet-w") == "220"
+    assert page.errors == []

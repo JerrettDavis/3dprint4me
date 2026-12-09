@@ -1,5 +1,5 @@
 // Laser cutting designs page. Everything runs in the browser; nothing is sent anywhere and nothing is stored.
-import { makeBox, boxSvg } from "/assets/fabrication/laser-box.js";
+import { makeBox, boxSvg, SHEET_PRESETS } from "/assets/fabrication/laser-box.js";
 import { makeKerfCoupon, couponSvg, kerfSeries } from "/assets/fabrication/laser-kerf-coupon.js";
 import { boxArgs, couponArgs } from "/assets/laser-form.js";
 
@@ -9,6 +9,12 @@ function release() { for (const url of urls) URL.revokeObjectURL(url); urls = []
 function blobUrl(text) { const url = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" })); urls.push(url); return url; }
 function show(id, message) { const el = $(id); el.textContent = message; el.hidden = !message; }
 const values = (...ids) => Object.fromEntries(ids.map(id => [id.replace(/^(box|cp)-/, ""), $(id).value]));
+
+function syncPreset() {
+  const preset = SHEET_PRESETS[$("sheet-preset").value];
+  if (preset) { $("sheet-w").value = preset.width; $("sheet-h").value = preset.height; }
+}
+function markCustom() { $("sheet-preset").value = "custom"; }
 
 function generateBox(event) {
   event.preventDefault();
@@ -59,6 +65,9 @@ function generateCoupon(event) {
   $("coupon-result").scrollIntoView({ block: "nearest" });
 }
 
+$("sheet-preset").addEventListener("change", syncPreset);
+$("sheet-w").addEventListener("input", markCustom);
+$("sheet-h").addEventListener("input", markCustom);
 $("box-form").addEventListener("submit", generateBox);
 $("coupon-form").addEventListener("submit", generateCoupon);
 window.addEventListener("pagehide", release);

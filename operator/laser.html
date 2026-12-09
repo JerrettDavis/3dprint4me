@@ -18,7 +18,7 @@
 <main class="cal-main">
 <p class="kicker">Operator tools · runs entirely in this browser</p>
 <h1>Laser cutting designs</h1>
-<p class="cal-lead">Generate a finger-jointed box or a kerf test coupon as SVG cut outlines. Nothing is uploaded or stored, and the files carry geometry only: no power, speed or other machine settings. <strong>Cut the kerf coupon first</strong>, find the pair that press-fits in your real material, and enter that kerf for the box. The sheet size is a provisional default, so enter your real bed size.</p>
+<p class="cal-lead">Generate a finger-jointed box or a kerf test coupon as SVG cut outlines. Nothing is uploaded or stored, and the files carry geometry only: no power, speed or other machine settings. <strong>Cut the kerf coupon first</strong>, find the pair that press-fits in your real material, and enter that kerf for the box. Sheet sizes are xTool's published figures (bed 220 x 220 mm, 220 x 500 mm with the conveyor), not measured on your unit.</p>
 
 <form id="box-form" class="cal-form" novalidate>
 <fieldset>
@@ -37,7 +37,10 @@
 <label>Lid
 <select id="box-lid"><option value="none">Open top</option><option value="joined">Fingered lid</option></select>
 </label>
-<label>Sheet width (mm)<input id="sheet-w" type="number" min="50" max="2000" step="1" value="400"></label>
+<label>Sheet size
+<select id="sheet-preset"><option value="bed">F2 Ultra bed, 220 x 220</option><option value="conveyor">F2 Ultra with conveyor, 500 x 220</option><option value="custom">Custom</option></select>
+</label>
+<label>Sheet width (mm)<input id="sheet-w" type="number" min="50" max="2000" step="1" value="220"></label>
 <label>Sheet height (mm)<input id="sheet-h" type="number" min="50" max="2000" step="1" value="220"></label>
 </div>
 <label>Title<input id="box-title" type="text" maxlength="100" value="Box" autocomplete="off"></label>

@@ -24,17 +24,24 @@
 // size. A panel's drawn extent is therefore (w + kerf) x (h + kerf).
 //
 // No imports of anything runtime-specific: runs in the browser, on the server and in tests.
-import { FABRICATION_SCHEMA } from "./contract.js?v=92fade4ad15c9624";
+import { FABRICATION_SCHEMA } from "./contract.js?v=a5a14f7a496a5366";
 
-// Provisional sheet envelope. The F2 Ultra bed is not recorded in brands/machine4me.json, so this
-// is a conservative default the operator must confirm; callers pass the real `sheet`.
+// Sheet envelopes from xTool's published F2 Ultra specs: 220 x 220 mm bed, and 220 x 500 mm with the
+// Auto Streamline conveyor (the UV model's bed is 200 x 200 mm, 200 x 500 mm with the conveyor).
+// Published figures, not measured on the owner's unit; confirm before trusting the edge of the bed.
+// Callers pass the `sheet` they actually load.
 export const BOX_LIMITS = Object.freeze({
   minInner: 20, maxInner: 300,
   minThickness: 1, maxThickness: 10,
   minTabMm: 3, maxTabMm: 40, maxKerf: 0.5,
   minSegments: 3,
-  sheetDefault: Object.freeze({ width: 400, height: 220 }),
+  sheetDefault: Object.freeze({ width: 220, height: 220 }),
   gapMm: 3, marginMm: 2
+});
+
+export const SHEET_PRESETS = Object.freeze({
+  bed: Object.freeze({ label: "F2 Ultra bed", width: 220, height: 220 }),
+  conveyor: Object.freeze({ label: "F2 Ultra with conveyor", width: 500, height: 220 })
 });
 
 const finite = v => typeof v === "number" && Number.isFinite(v);

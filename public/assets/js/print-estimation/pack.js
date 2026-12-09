@@ -1,5 +1,5 @@
-import { entryLabel, inspectArchive, uniqueEntryLabels } from "./archive.js?v=92fade4ad15c9624";
-import { estimateProductionFromGeometry } from "./geometry.js?v=92fade4ad15c9624";
+import { entryLabel, inspectArchive, uniqueEntryLabels } from "./archive.js?v=a5a14f7a496a5366";
+import { estimateProductionFromGeometry } from "./geometry.js?v=a5a14f7a496a5366";
 
 // The label rules (entryLabel, uniqueEntryLabels) live in archive.js, which the server imports too.
 

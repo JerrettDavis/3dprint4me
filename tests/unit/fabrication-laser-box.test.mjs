@@ -236,3 +236,14 @@ test("boxSvg stroke width is configurable for previews and validated", () => {
   assert.throws(() => boxSvg(box, 0, { stroke: 0 }), /stroke/);
   assert.throws(() => boxSvg(box, 0, { stroke: NaN }), /stroke/);
 });
+
+test("sheet presets follow the published F2 Ultra sizes and the default is the bare bed", async () => {
+  const { SHEET_PRESETS } = await import("../../public/assets/js/fabrication/laser-box.js");
+  assert.deepEqual([SHEET_PRESETS.bed.width, SHEET_PRESETS.bed.height], [220, 220]);
+  assert.deepEqual([SHEET_PRESETS.conveyor.width, SHEET_PRESETS.conveyor.height], [500, 220]);
+  assert.deepEqual({ ...BOX_LIMITS.sheetDefault }, { width: 220, height: 220 });
+  // A box that overflows the bare bed fits the conveyor sheet without splitting.
+  const inner = { x: 120, y: 80, z: 60 };
+  assert.ok(makeBox({ inner, lid: "joined", sheet: SHEET_PRESETS.bed }).sheets.length > 1);
+  assert.equal(makeBox({ inner, lid: "joined", sheet: SHEET_PRESETS.conveyor }).sheets.length, 1);
+});

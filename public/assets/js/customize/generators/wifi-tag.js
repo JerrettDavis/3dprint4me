@@ -2,10 +2,10 @@
 // the TOP face. The password is sensitive: it lives only in the QR geometry of the model file
 // and is redacted from drafts, the hand-off record, the server, email and webhooks.
 
-import { luminance, contrastRatio } from "../color.js?v=92fade4ad15c9624";
+import { luminance, contrastRatio } from "../color.js?v=a5a14f7a496a5366";
 
-import { fontSchema, fontRule, FONT_SPEC, FONT_ACK_KEY, locationFontField } from "../fonts.js?v=92fade4ad15c9624";
-import { qrScaleField } from "../qr.js?v=92fade4ad15c9624";
+import { fontSchema, fontRule, FONT_SPEC, FONT_ACK_KEY, locationFontField } from "../fonts.js?v=a5a14f7a496a5366";
+import { qrScaleField } from "../qr.js?v=a5a14f7a496a5366";
 
 export { contrastRatio };
 
