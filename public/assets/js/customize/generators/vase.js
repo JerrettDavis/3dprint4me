@@ -1,4 +1,4 @@
-import { VASE_PATTERNS } from '../vase-field.js?v=60647b6a975ef113';
+import { VASE_PATTERNS } from '../vase-field.js?v=92fade4ad15c9624';
 
 const urn = [
   { height: 0, radius: 0.62 }, { height: 0.18, radius: 0.88 },

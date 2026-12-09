@@ -1,4 +1,4 @@
-import { createMeshAccumulator, ModelAnalysisError } from "./mesh.js?v=60647b6a975ef113";
+import { createMeshAccumulator, ModelAnalysisError } from "./mesh.js?v=92fade4ad15c9624";
 
 // 3MF is ZIP + XML. Only the model relationship and referenced model parts are
 // expanded; thumbnails, metadata, and slicer settings are never decompressed.

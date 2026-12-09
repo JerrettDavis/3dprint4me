@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#174b71">
+<title>Laser cutting designs · 3dprint4.me work</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/operator.css">
+<link rel="stylesheet" href="/assets/calibration.css">
+<link rel="stylesheet" href="/assets/laser.css">
+</head>
+<body class="calibration-page">
+<a class="skip-link" href="#box-form">Skip to the box generator</a>
+<header class="topbar"><a class="brand" href="/">3dprint4.me · Work inbox</a></header>
+<main class="cal-main">
+<p class="kicker">Operator tools · runs entirely in this browser</p>
+<h1>Laser cutting designs</h1>
+<p class="cal-lead">Generate a finger-jointed box or a kerf test coupon as SVG cut outlines. Nothing is uploaded or stored, and the files carry geometry only: no power, speed or other machine settings. <strong>Cut the kerf coupon first</strong>, find the pair that press-fits in your real material, and enter that kerf for the box. The sheet size is a provisional default, so enter your real bed size.</p>
+
+<form id="box-form" class="cal-form" novalidate>
+<fieldset>
+<legend>Finger-jointed box <span class="cal-hint">inside dimensions, so the contents fit</span></legend>
+<div class="cal-row">
+<label>Inside width (mm)<input id="box-x" type="number" min="20" max="300" step="0.5" value="80"></label>
+<label>Inside depth (mm)<input id="box-y" type="number" min="20" max="300" step="0.5" value="60"></label>
+<label>Inside height (mm)<input id="box-z" type="number" min="20" max="300" step="0.5" value="40"></label>
+</div>
+<div class="cal-row">
+<label>Material thickness (mm)<input id="box-t" type="number" min="1" max="10" step="0.05" value="3"></label>
+<label>Finger width (mm)<input id="box-tab" type="number" min="3" max="40" step="0.5" value="8"></label>
+<label>Kerf (mm)<input id="box-kerf" type="number" min="0" max="0.5" step="0.01" value="0.1"></label>
+</div>
+<div class="cal-row">
+<label>Lid
+<select id="box-lid"><option value="none">Open top</option><option value="joined">Fingered lid</option></select>
+</label>
+<label>Sheet width (mm)<input id="sheet-w" type="number" min="50" max="2000" step="1" value="400"></label>
+<label>Sheet height (mm)<input id="sheet-h" type="number" min="50" max="2000" step="1" value="220"></label>
+</div>
+<label>Title<input id="box-title" type="text" maxlength="100" value="Box" autocomplete="off"></label>
+</fieldset>
+<button class="primary" type="submit">Generate box</button>
+</form>
+<p id="box-error" class="cal-error" role="alert" hidden></p>
+<section id="box-result" class="cal-result" aria-labelledby="box-result-h" hidden>
+<h2 id="box-result-h">Box result</h2>
+<p id="box-summary" role="status"></p>
+<ul id="box-warnings"></ul>
+<div id="box-sheets"></div>
+</section>
+
+<form id="coupon-form" class="cal-form laser-gap" novalidate>
+<fieldset>
+<legend>Kerf and joint-fit coupon <span class="cal-hint">one finger pair per kerf value</span></legend>
+<div class="cal-row">
+<label>Material thickness (mm)<input id="cp-t" type="number" min="1" max="10" step="0.05" value="3"></label>
+<label>Start kerf (mm)<input id="cp-start" type="number" min="0" max="0.5" step="0.005" value="0"></label>
+<label>Step (mm)<input id="cp-step" type="number" min="0.005" max="0.2" step="0.005" value="0.05"></label>
+<label>Pairs<input id="cp-count" type="number" min="2" max="12" step="1" value="6"></label>
+</div>
+</fieldset>
+<button class="primary" type="submit">Generate coupon</button>
+</form>
+<p id="coupon-error" class="cal-error" role="alert" hidden></p>
+<section id="coupon-result" class="cal-result" aria-labelledby="coupon-result-h" hidden>
+<h2 id="coupon-result-h">Coupon result</h2>
+<p id="coupon-summary" role="status"></p>
+<div class="cal-preview"><img id="coupon-preview" alt="Preview of the kerf coupon" width="320" height="320"></div>
+<div class="cal-actions"><a id="dl-coupon" class="button" download="kerf-coupon.svg">Download SVG</a></div>
+</section>
+</main>
+<noscript>This tool needs JavaScript. It does not send anything anywhere.</noscript>
+<script type="module" src="/assets/laser-page.js"></script>
+</body>
+</html>

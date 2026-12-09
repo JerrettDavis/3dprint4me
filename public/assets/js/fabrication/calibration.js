@@ -7,7 +7,7 @@
 //
 // No imports: pure functions for the browser, the server and tests. Lab presets and photos live in
 // the private operator store, not here.
-import { pointPolygonDistance } from "./geometry.js?v=60647b6a975ef113";
+import { pointPolygonDistance } from "./geometry.js?v=92fade4ad15c9624";
 
 export const CALIBRATION_SCHEMA = "3dprint4me.fabrication.calibration/v1";
 export const MODES = Object.freeze({ fill: "FILL_VECTOR_ENGRAVING", color: "COLOR_FILL_ENGRAVE" });

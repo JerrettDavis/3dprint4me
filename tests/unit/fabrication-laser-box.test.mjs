@@ -228,3 +228,11 @@ test("generated SVGs pass the operator-facing svg-intake with no errors, in mm, 
   assert.equal(rc.ok, true, JSON.stringify(rc.errors));
   assert.equal(svgToRegions(rc).length, 8);
 });
+
+test("boxSvg stroke width is configurable for previews and validated", () => {
+  const box = makeBox({ inner: INNER });
+  assert.match(boxSvg(box, 0), /stroke-width="0.1"/);
+  assert.match(boxSvg(box, 0, { stroke: 0.8 }), /stroke-width="0.8"/);
+  assert.throws(() => boxSvg(box, 0, { stroke: 0 }), /stroke/);
+  assert.throws(() => boxSvg(box, 0, { stroke: NaN }), /stroke/);
+});

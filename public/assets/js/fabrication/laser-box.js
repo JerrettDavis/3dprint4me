@@ -24,7 +24,7 @@
 // size. A panel's drawn extent is therefore (w + kerf) x (h + kerf).
 //
 // No imports of anything runtime-specific: runs in the browser, on the server and in tests.
-import { FABRICATION_SCHEMA } from "./contract.js?v=60647b6a975ef113";
+import { FABRICATION_SCHEMA } from "./contract.js?v=92fade4ad15c9624";
 
 // Provisional sheet envelope. The F2 Ultra bed is not recorded in brands/machine4me.json, so this
 // is a conservative default the operator must confirm; callers pass the real `sheet`.
@@ -227,11 +227,12 @@ function layoutSheets(panels, sheet) {
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 /** SVG for one sheet: closed cut outlines only (hairline, no fill). */
-export function boxSvg(box, sheetIndex = 0) {
+export function boxSvg(box, sheetIndex = 0, { stroke = 0.1 } = {}) {
+  if (!Number.isFinite(stroke) || stroke <= 0 || stroke > 5) throw new Error("stroke: expected a width above 0 and up to 5 mm");
   const s = box.sheets[sheetIndex];
   if (!s) throw new Error("No such sheet");
   const { width, height } = box.sheet;
-  const paths = s.panels.map(p => `<path id="${esc(p.id)}" fill="none" stroke="#f00" stroke-width="0.1" d="M${p.polygon.map(([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`).join("L")}Z"/>`);
+  const paths = s.panels.map(p => `<path id="${esc(p.id)}" fill="none" stroke="#f00" stroke-width="${stroke}" d="M${p.polygon.map(([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`).join("L")}Z"/>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}mm" height="${height}mm" viewBox="0 0 ${width} ${height}"><title>${esc(box.title)} sheet ${sheetIndex + 1}</title>${paths.join("")}</svg>`;
 }
 

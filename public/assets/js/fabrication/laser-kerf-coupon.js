@@ -6,8 +6,8 @@
 // finger is drawn `kerf` wider and a notch `kerf` narrower than nominal, so a pair fits exactly
 // when the drawn kerf equals the machine's real kerf. Labels are plain text in an engraving
 // colour, not cut geometry. No machine parameters appear here.
-import { FABRICATION_SCHEMA } from "./contract.js?v=60647b6a975ef113";
-import { alternating, panelPolygon } from "./laser-box.js?v=60647b6a975ef113";
+import { FABRICATION_SCHEMA } from "./contract.js?v=92fade4ad15c9624";
+import { alternating, panelPolygon } from "./laser-box.js?v=92fade4ad15c9624";
 
 export const COUPON_LIMITS = Object.freeze({ minPairs: 2, maxPairs: 12, maxKerf: 0.5, minThickness: 1, maxThickness: 10, fingers: 5, pieceWidth: 30, pieceHeight: 14, gapMm: 3, labelMm: 4 });
 
