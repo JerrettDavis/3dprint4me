@@ -1,0 +1,30 @@
+/* Laser calibration page (operator tools). Uses the operator.css tokens; light, dark and system themes come from there. */
+.calibration-page{background:var(--paper);color:var(--ink)}
+.cal-main{max-width:56rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.cal-main h1{margin:.2rem 0 .6rem;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1}
+.cal-lead{max-width:44rem;color:var(--muted);margin:0 0 1.5rem}
+.cal-form fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.1rem;margin:0 0 1rem;display:grid;gap:.8rem;background:var(--panel)}
+.cal-form legend{font-weight:700;padding:0 .4rem}
+.cal-hint{font-weight:400;color:var(--muted);font-size:.9rem;margin-left:.4rem}
+.cal-form label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+.cal-form input[type=text],.cal-form input[type=number],.cal-form select,.cal-form input[type=file]{font:inherit;min-height:2.75rem;padding:.5rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--paper);color:var(--ink);width:100%}
+.cal-row{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
+.cal-check{display:flex!important;gap:.6rem;align-items:center}
+.cal-check input{width:1.25rem;height:1.25rem}
+.cal-count{margin:0;font-weight:600}
+.cal-count[data-state="bad"]{color:var(--danger)}
+.cal-error{border-left:4px solid var(--danger);background:var(--teal-soft);padding:.8rem 1rem;border-radius:.3rem;font-weight:600}
+.cal-result{margin-top:1.75rem}
+.cal-preview{max-width:20rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;padding:.5rem}
+.cal-preview img{width:100%;height:auto;display:block}
+.cal-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.cal-actions .button,.cal-xcs .button{display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1rem;border:1px solid var(--teal);border-radius:.4rem;color:var(--teal);text-decoration:none;font-weight:600}
+.cal-table-wrap{overflow-x:auto;max-height:22rem;border:1px solid var(--line);border-radius:.4rem}
+.cal-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.cal-table th,.cal-table td{padding:.4rem .7rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.cal-table thead th{position:sticky;top:0;background:var(--teal-soft)}
+.cal-xcs{margin-top:1.25rem;border:1px solid var(--line);border-radius:.5rem;padding:.8rem 1rem;background:var(--panel)}
+.cal-xcs summary{cursor:pointer;font-weight:700;min-height:2.75rem;display:flex;align-items:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:480px){.cal-form fieldset{padding:.8rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
