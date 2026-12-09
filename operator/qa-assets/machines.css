@@ -1,0 +1,16 @@
+/* Machine list (operator tools). Uses the operator.css tokens; light, dark and system themes come from there. */
+.machines-page{background:var(--paper);color:var(--ink)}
+.mach-main{max-width:60rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.mach-main h1{margin:.2rem 0 .6rem;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1}
+.mach-lead{max-width:46rem;color:var(--muted);margin:0 0 1.5rem}
+.mach-list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.mach-card{border:1px solid var(--line);border-radius:.5rem;background:var(--panel);padding:1rem 1.1rem}
+.mach-card h2{margin:0 0 .3rem;font-size:1.25rem}
+.mach-meta{margin:0 0 .8rem;color:var(--muted);font-size:.92rem}
+.mach-badge{display:inline-block;margin-left:.5rem;padding:.1rem .5rem;border-radius:.3rem;border:1px solid var(--danger);color:var(--danger);font-size:.8rem;font-weight:700}
+.mach-card dl{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr;gap:.25rem .9rem;margin:0 0 .8rem;font-size:.92rem}
+.mach-card dt{color:var(--muted);overflow-wrap:anywhere}
+.mach-card dd{margin:0;overflow-wrap:anywhere}
+.mach-card h3{margin:.4rem 0;font-size:1rem}
+.mach-card ul{margin:0;padding-left:1.2rem}
+@media (max-width:30rem){.mach-card dl{grid-template-columns:1fr}.mach-card dd{margin-bottom:.4rem}}

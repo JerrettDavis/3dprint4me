@@ -127,3 +127,7 @@ Consequences: it is a separate service line, UV printing and UV DTF transfers, w
 - Shared code stays in `public/assets/js/fabrication` (one tested copy). `operator/build.mjs` copies it into the operator build and strips the storefront's `?v=<hash>` import suffix, because the service worker precaches exact URLs: a versioned import misses the precache and breaks the page offline. A unit test pins that, and the clean-URL browser test now proves the page generates a job offline after a redirect.
 - Precaching is all-or-nothing (`cache.addAll`): one 404 in `SHELL_ASSETS` stops the worker installing. The cache name was bumped to v39.
 - Colour fill uses the fixed 5000 lines/cm seen in every real F2 Ultra colour project. The `.xcs` writer is still unverified in xTool Studio.
+
+### Operator machine list (2026-12-09)
+
+`/machines` in the operator app (`operator/machines.html`) lists the four machines from `brands/machine4me.json` with their specs, an "unconfirmed" badge where a spec still needs owner confirmation (the O1 edition), and operator-defined housekeeping prompts (not manufacturer intervals). It is read-only, local-only (CSP `connect-src 'none'`, no storage) and offline-capable. Data is generated into `operator/assets/machines-data.js` by `npm run machines:build`; `npm run validate` fails when it is stale. It is a read-only registry: recording maintenance history needs the database and waits on migration 021.
