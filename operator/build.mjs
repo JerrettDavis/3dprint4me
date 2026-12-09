@@ -11,6 +11,7 @@ await Promise.all([
   cp(resolve(root, "qa-assets"), resolve(output, "qa-assets"), { recursive: true }),
   cp(resolve(root, "partners.html"), resolve(output, "partners.html")),
   cp(resolve(root, "calibration.html"), resolve(output, "calibration.html")),
+  cp(resolve(root, "inspect.html"), resolve(output, "inspect.html")),
   cp(resolve(root, "machines.html"), resolve(output, "machines.html")),
   cp(resolve(root, "review-reader.html"), resolve(output, "review-reader.html")),
   cp(resolve(root, "manifest.webmanifest"), resolve(output, "manifest.webmanifest")),
@@ -26,7 +27,7 @@ export const stripImportVersion = source => source.replace(/(from\s+"[^"?]+)\?v=
 await mkdir(resolve(output, "assets/fabrication"), { recursive: true });
 // The storefront versions its imports ("./geometry.js?v=<hash>"). The service worker precaches exact URLs and cache.match compares the
 // query string, so a versioned import would miss the precache and fail offline. Strip the suffix from the copies.
-for (const file of ["calibration.js", "geometry.js", "contract.js", "xcs.js"]) {
+for (const file of ["calibration.js", "geometry.js", "contract.js", "xcs.js", "svg-intake.js"]) {
   const source = await readFile(resolve(shared, file), "utf8");
   await writeFile(resolve(output, "assets/fabrication", file), stripImportVersion(source));
 }

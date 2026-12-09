@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#174b71">
+<title>Project check · 3dprint4.me work</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/operator.css">
+<link rel="stylesheet" href="/assets/machines.css">
+</head>
+<body class="machines-page">
+<a class="skip-link" href="#project-file">Skip to the file chooser</a>
+<header class="topbar"><a class="brand" href="/">3dprint4.me · Work inbox</a></header>
+<main class="mach-main">
+  <p class="kicker">Operator tools · runs entirely in this browser</p>
+  <h1>Project check</h1>
+  <p class="mach-lead">Choose an xTool project (<code>.xcs</code>) or an SVG to see what it contains and what is wrong with it before opening it in xTool Studio. The file is read here and never uploaded or stored. Customer files are untrusted: the SVG is parsed as data and never displayed. A clean result is not approval to run the job.</p>
+  <label class="mach-pick">File <input id="project-file" type="file" accept=".xcs,.svg"></label>
+  <section id="check-result" class="mach-card" hidden aria-live="polite">
+    <h2 id="check-title"></h2>
+    <ul id="check-lines"></ul>
+    <h3>Warnings</h3><ul id="check-warnings"></ul>
+    <h3>Errors</h3><ul id="check-errors"></ul>
+  </section>
+</main>
+<script type="module" src="/assets/inspect-page.js"></script>
+</body>
+</html>

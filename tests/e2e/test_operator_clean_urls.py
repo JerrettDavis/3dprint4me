@@ -32,7 +32,7 @@ def clean_url_operator():
                 self.wfile.write(json.dumps({'apiBase': self.origin, 'authBase': None}
                     if path == '/api/config' else {'error': 'Sign in required.'}).encode())
                 return
-            if path.startswith('/assets/fabrication/') and path.rsplit('/', 1)[-1] in ('calibration.js', 'geometry.js', 'contract.js', 'xcs.js'):
+            if path.startswith('/assets/fabrication/') and path.rsplit('/', 1)[-1] in ('calibration.js', 'geometry.js', 'contract.js', 'xcs.js', 'svg-intake.js'):
                 # Production copies these shared modules into the operator build (operator/build.mjs).
                 # Same transform as the build: drop the storefront's ?v=<hash> import suffix so the precached URL matches.
                 source = (ROOT/'public/assets/js/fabrication'/path.rsplit('/', 1)[-1]).read_text(encoding='utf-8')
@@ -43,7 +43,7 @@ def clean_url_operator():
                 self.end_headers()
                 self.wfile.write(body)
                 return
-            if path in ('/partners', '/review-reader', '/calibration', '/machines'):
+            if path in ('/partners', '/review-reader', '/calibration', '/machines', '/inspect'):
                 self.path = path + '.html'
             super().do_GET()
 
@@ -77,6 +77,7 @@ def test_operator_cached_html_redirects_remain_navigable_online_and_offline():
                                 ('/review-reader.html', 'h1'),
                                 ('/calibration.html', '#cal-form'),
                                 ('/machines.html', '#machine-list'),
+                                ('/inspect.html', '#project-file'),
                                 ('/index.html', '#workspace')]:
             page.goto(origin + route)
             assert page.locator(expected).count() >= 1

@@ -131,3 +131,7 @@ Consequences: it is a separate service line, UV printing and UV DTF transfers, w
 ### Operator machine list (2026-12-09)
 
 `/machines` in the operator app (`operator/machines.html`) lists the four machines from `brands/machine4me.json` with their specs, an "unconfirmed" badge where a spec still needs owner confirmation (the O1 edition), and operator-defined housekeeping prompts (not manufacturer intervals). It is read-only, local-only (CSP `connect-src 'none'`, no storage) and offline-capable. Data is generated into `operator/assets/machines-data.js` by `npm run machines:build`; `npm run validate` fails when it is stale. It is a read-only registry: recording maintenance history needs the database and waits on migration 021.
+
+### Operator project check (2026-12-09)
+
+`/inspect` in the operator app reads an xTool `.xcs` or an SVG locally and lists shapes, laser and mode settings, warnings and errors (same parsers as `scripts/inspect-fabrication.mjs`). Customer files are untrusted: parsed as data, never displayed, never uploaded or stored (CSP `connect-src 'none'`). It is the first CAM-prep step; editing or exporting projects beyond the calibration generator is not built and needs an owner scope decision.
