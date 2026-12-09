@@ -76,3 +76,7 @@ If machine4me rows already exist, do not roll back: repair forward (the migratio
 ## After it is applied
 
 Tell the assistant. The next steps are code, not database: the write path that sets `brand` from the deployed brand, the operator inbox filter and badge (customer SVGs are never rendered inline), then the machine4 intake page. None of these should ship before this migration is live.
+
+## After the migration: turn on the brand write
+
+`lib/neon.js` writes the `brand` column on new requests only when `SERVICE_REQUESTS_BRAND_COLUMN=1` is set on the deployment. Leave it unset until migration 021 has been applied and verified; with it unset, inserts omit the column (the default `'3dprint4me'` applies), so deploying the code first is safe. Set it to `1` on the machine4 deployment as soon as the migration is verified, and do not let machine4 accept requests before that. The 3dprint4me deployment can set it too (it then writes `'3dprint4me'` explicitly). This covers the project-request path (`createRequestRecord`); the quick-inquiry insert (`lib/inquiry-workflow/repository.js`) is not yet brand-aware.
