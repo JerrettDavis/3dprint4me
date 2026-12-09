@@ -11,6 +11,7 @@ await Promise.all([
   cp(resolve(root, "qa-assets"), resolve(output, "qa-assets"), { recursive: true }),
   cp(resolve(root, "partners.html"), resolve(output, "partners.html")),
   cp(resolve(root, "calibration.html"), resolve(output, "calibration.html")),
+  cp(resolve(root, "machines.html"), resolve(output, "machines.html")),
   cp(resolve(root, "review-reader.html"), resolve(output, "review-reader.html")),
   cp(resolve(root, "manifest.webmanifest"), resolve(output, "manifest.webmanifest")),
   cp(resolve(root, "sw.js"), resolve(output, "sw.js")),

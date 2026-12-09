@@ -43,7 +43,7 @@ def clean_url_operator():
                 self.end_headers()
                 self.wfile.write(body)
                 return
-            if path in ('/partners', '/review-reader', '/calibration'):
+            if path in ('/partners', '/review-reader', '/calibration', '/machines'):
                 self.path = path + '.html'
             super().do_GET()
 
@@ -76,6 +76,7 @@ def test_operator_cached_html_redirects_remain_navigable_online_and_offline():
         for route, expected in [('/partners.html', '#owner-content'),
                                 ('/review-reader.html', 'h1'),
                                 ('/calibration.html', '#cal-form'),
+                                ('/machines.html', '#machine-list'),
                                 ('/index.html', '#workspace')]:
             page.goto(origin + route)
             assert page.locator(expected).count() >= 1
