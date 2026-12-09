@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import re
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
@@ -31,7 +32,18 @@ def clean_url_operator():
                 self.wfile.write(json.dumps({'apiBase': self.origin, 'authBase': None}
                     if path == '/api/config' else {'error': 'Sign in required.'}).encode())
                 return
-            if path in ('/partners', '/review-reader'):
+            if path.startswith('/assets/fabrication/') and path.rsplit('/', 1)[-1] in ('calibration.js', 'geometry.js', 'contract.js', 'xcs.js'):
+                # Production copies these shared modules into the operator build (operator/build.mjs).
+                # Same transform as the build: drop the storefront's ?v=<hash> import suffix so the precached URL matches.
+                source = (ROOT/'public/assets/js/fabrication'/path.rsplit('/', 1)[-1]).read_text(encoding='utf-8')
+                body = re.sub(r'(from\s+"[^"?]+)\?v=[0-9a-f]+"', r'\1"', source).encode('utf-8')
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/javascript')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if path in ('/partners', '/review-reader', '/calibration'):
                 self.path = path + '.html'
             super().do_GET()
 
@@ -63,6 +75,12 @@ def test_operator_cached_html_redirects_remain_navigable_online_and_offline():
         site.context.set_offline(True)
         for route, expected in [('/partners.html', '#owner-content'),
                                 ('/review-reader.html', 'h1'),
+                                ('/calibration.html', '#cal-form'),
                                 ('/index.html', '#workspace')]:
             page.goto(origin + route)
             assert page.locator(expected).count() >= 1
+        # The page and its shared modules came from the precache: it still generates a job with no network.
+        page.goto(origin + '/calibration.html')
+        page.click('#generate')
+        page.wait_for_selector('#cal-result:not([hidden])')
+        assert page.locator('#cal-table tbody tr').count() == 6

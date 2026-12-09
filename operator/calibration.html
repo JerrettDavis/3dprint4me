@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#174b71">
+<title>Laser calibration · 3dprint4.me work</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/operator.css">
+<link rel="stylesheet" href="/assets/calibration.css">
+</head>
+<body class="calibration-page">
+<a class="skip-link" href="#cal-form">Skip to the calibration form</a>
+<header class="topbar"><a class="brand" href="/">3dprint4.me · Work inbox</a></header>
+<main class="cal-main">
+  <p class="kicker">Operator tools · runs entirely in this browser</p>
+  <h1>Laser calibration job</h1>
+  <p class="cal-lead">Build a test grid or wheel of laser settings and export it as SVG, CSV and JSON. Nothing is uploaded or stored: settings you enter never leave this page. Results here are <strong>not qualified recipes</strong>; a colour only becomes a recipe after repeated physical runs.</p>
+
+  <form id="cal-form" class="cal-form" novalidate>
+    <fieldset>
+      <legend>Laser and mode</legend>
+      <label>Laser
+        <select id="laser" name="laser"><option value="MOPA">MOPA (fibre)</option><option value="blue diode">Blue diode</option></select>
+      </label>
+      <label>Processing mode
+        <select id="mode" name="mode"><option value="FILL_VECTOR_ENGRAVING">Fill (vector engraving)</option><option value="COLOR_FILL_ENGRAVE">Colour fill (MOPA only)</option></select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Parameter ranges <span class="cal-hint">every combination becomes one cell, at most 144</span></legend>
+      <div class="cal-row">
+        <label>Power from (%)<input id="power-from" type="number" min="0.1" max="100" step="0.1" value="14"></label>
+        <label>Power to (%)<input id="power-to" type="number" min="0.1" max="100" step="0.1" value="18"></label>
+        <label>Power step (%)<input id="power-step" type="number" min="0.1" max="100" step="0.1" value="2"></label>
+      </div>
+      <label>Speeds (mm/s, comma separated)<input id="speeds" type="text" inputmode="decimal" value="600, 800" autocomplete="off"></label>
+      <label id="densities-label">Line densities (lines/cm, comma separated)<input id="densities" type="text" inputmode="decimal" value="250" autocomplete="off"></label>
+      <label id="freqs-label">Frequencies (kHz, comma separated, MOPA)<input id="freqs" type="text" inputmode="decimal" value="1000" autocomplete="off"></label>
+      <label id="pulses-label">Pulse widths (ns, comma separated, MOPA)<input id="pulses" type="text" inputmode="decimal" value="80" autocomplete="off"></label>
+      <p id="cell-count" class="cal-count" role="status" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Layout</legend>
+      <label>Layout
+        <select id="layout"><option value="grid">Grid</option><option value="radial">Radial wheel</option></select>
+      </label>
+      <div class="cal-row" id="grid-opts">
+        <label>Columns<input id="columns" type="number" min="1" max="12" step="1" value="4"></label>
+        <label>Cell size (mm)<input id="cell" type="number" min="0.5" max="20" step="0.1" value="3.5"></label>
+        <label>Gap (mm)<input id="gap" type="number" min="0.2" max="10" step="0.05" value="1"></label>
+      </div>
+      <div class="cal-row" id="radial-opts" hidden>
+        <label>Rings<input id="rings" type="number" min="1" max="6" step="1" value="3"></label>
+        <label>Wheel diameter (mm)<input id="diameter" type="number" min="5" max="60" step="0.5" value="22"></label>
+        <label>Gap (mm)<input id="rgap" type="number" min="0.2" max="2" step="0.02" value="0.22"></label>
+      </div>
+      <div class="cal-row">
+        <label>Blank diameter (mm)<input id="blank" type="number" min="10" max="100" step="0.5" value="30"></label>
+        <label>Edge reserve (mm)<input id="edge" type="number" min="0" max="33" step="0.5" value="2"></label>
+      </div>
+      <label class="cal-check"><input id="hole-on" type="checkbox" checked> Attachment hole at the top edge</label>
+      <div class="cal-row" id="hole-opts">
+        <label>Hole diameter (mm)<input id="hole-d" type="number" min="1" max="30" step="0.5" value="3"></label>
+        <label>Hole offset from edge (mm)<input id="hole-o" type="number" min="0.5" max="25" step="0.5" value="2"></label>
+        <label>Keep-out (mm)<input id="hole-k" type="number" min="0" max="10" step="0.5" value="1"></label>
+      </div>
+      <label>Title<input id="title" type="text" maxlength="100" value="Laser calibration" autocomplete="off"></label>
+    </fieldset>
+
+    <button id="generate" class="primary" type="submit">Generate job</button>
+  </form>
+
+  <p id="cal-error" class="cal-error" role="alert" hidden></p>
+
+  <section id="cal-result" class="cal-result" aria-labelledby="result-h" hidden>
+    <h2 id="result-h">Result</h2>
+    <p id="cal-summary" role="status"></p>
+    <div class="cal-preview"><img id="cal-preview" alt="Preview of the calibration job" width="320" height="320"></div>
+    <div class="cal-actions">
+      <a id="dl-svg" class="button" download="calibration.svg">Download SVG</a>
+      <a id="dl-csv" class="button" download="calibration.csv">Download CSV</a>
+      <a id="dl-json" class="button" download="calibration.json">Download JSON manifest</a>
+    </div>
+    <div class="cal-table-wrap"><table id="cal-table" class="cal-table"><caption class="sr-only">Cells in the generated job</caption><thead><tr><th scope="col">Cell</th><th scope="col">Power %</th><th scope="col">Speed mm/s</th><th scope="col">Lines/cm</th><th scope="col">kHz</th><th scope="col">ns</th></tr></thead><tbody></tbody></table></div>
+
+    <details class="cal-xcs">
+      <summary>Export an xTool project (.xcs), experimental</summary>
+      <p>Needs your own known-good F2 Ultra project as a template, read locally in this browser and never uploaded. The exported file must be reopened in xTool Studio and every object and setting inspected before you run anything. Vendor templates are private: do not commit one.</p>
+      <label>Template (.xcs)<input id="xcs-template" type="file" accept=".xcs,application/json"></label>
+      <p id="xcs-status" role="status" aria-live="polite"></p>
+      <a id="dl-xcs" class="button" download="calibration.xcs" hidden>Download .xcs</a>
+    </details>
+  </section>
+</main>
+<noscript>This tool needs JavaScript. It does not send anything anywhere.</noscript>
+<script type="module" src="/assets/calibration-page.js"></script>
+</body>
+</html>
