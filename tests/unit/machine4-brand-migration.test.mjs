@@ -93,3 +93,20 @@ test("an index serves brand-filtered inbox queries", async () => {
   const idx = (await db.query("SELECT indexname FROM pg_indexes WHERE tablename = 'service_requests'")).rows.map(r => r.indexname);
   assert.ok(idx.includes("service_requests_brand_idx"));
 });
+
+test("021 applies on top of the full migration history, not just 001 (008 needs native roles and is skipped)", async () => {
+  const { readdirSync } = await import("node:fs");
+  const dir = new URL("../../neon/migrations/", import.meta.url);
+  const db = new PGlite();
+  const skipped = [];
+  for (const f of readdirSync(dir).filter(n => n.endsWith(".sql") && !n.startsWith("021")).sort()) {
+    try { await db.exec(sql(f)); } catch (e) { skipped.push(f); assert.match(String(e.message), /role .* does not exist/, `${f} may only fail for a missing native role`); }
+  }
+  assert.deepEqual(skipped, ["008_platform.sql"]);
+  await insert(db, "3DP-OLD-ROW", "print");
+  await db.exec(sql("021_machine4_brand.sql"));
+  assert.deepEqual((await db.query("SELECT id, brand FROM service_requests")).rows, [{ id: "3DP-OLD-ROW", brand: "3dprint4me" }]);
+  const fks = (await db.query("SELECT count(*)::int AS n FROM pg_constraint WHERE confrelid = 'service_requests'::regclass")).rows[0].n;
+  assert.ok(fks >= 8, "foreign keys into service_requests survive");
+  await insert(db, "M4-X", "laser", "machine4me");
+});
