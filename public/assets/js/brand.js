@@ -17,5 +17,6 @@ export const BRAND = Object.freeze({
     "design": "Design something for me",
     "repair": "Repair or tune my printer",
     "consult": "Consulting or printer design"
-  }
+  },
+  "idPrefix": "3DP"
 });
