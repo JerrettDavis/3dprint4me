@@ -181,3 +181,51 @@ export function writeXcs(job, template, uuid = () => globalThis.crypto.randomUUI
   });
   return p;
 }
+
+// Settings the editor may change, with the limits it enforces. Frequency and pulse width are MOPA-only; a blue diode region ignores them.
+export const EDIT_LIMITS = Object.freeze({
+  power_percent: { min: 1, max: 100 },
+  speed_mm_s: { min: 1, max: 6000 },
+  passes: { min: 1, max: 100, integer: true },
+  lines_cm: { min: 1, max: 5000 },
+  frequency_khz: { min: 1, max: 4000 },
+  pulse_ns: { min: 1, max: 1000 }
+});
+const EDIT_KEY = Object.freeze({ power_percent: "power", speed_mm_s: "speed", passes: "repeat", lines_cm: "density", frequency_khz: "mopaFrequency", pulse_ns: "pulseWidth" });
+
+/**
+ * Change laser settings on existing regions of an .xcs project (already JSON.parsed) and return a new project. Geometry, text, ordering and
+ * every other field are left exactly as they were; the input is not mutated. `edits` maps a region id (as returned by parseXcs) to a partial
+ * profile such as { power_percent: 15, speed_mm_s: 600 }. Throws on an unknown region, an unknown or out-of-range setting, a MOPA-only
+ * setting on a diode region, a density change on a colour-fill region (it is fixed by the mode), or a project parseXcs reports errors for.
+ * Reopen the result in xTool Studio and inspect every object before running it.
+ */
+export function editXcs(project, edits) {
+  const parsed = parseXcs(project);
+  if (parsed.errors.length) throw new Error(`Cannot edit this project: ${parsed.errors[0]}`);
+  if (!edits || typeof edits !== "object" || Array.isArray(edits) || Object.keys(edits).length === 0) throw new Error("No edits given.");
+  const byId = new Map(parsed.regions.map(r => [r.id, r]));
+  const out = clone(project);
+  const canvas = out.canvas[0];
+  const device = out.device.data.value.find(([id]) => id === canvas.id)[1];
+  const records = new Map(device.displays.value);
+  for (const [id, change] of Object.entries(edits)) {
+    const region = byId.get(id);
+    if (!region) throw new Error(`Unknown region ${id}.`);
+    if (!change || typeof change !== "object" || Object.keys(change).length === 0) throw new Error(`No settings given for ${id}.`);
+    const record = records.get(id);
+    const set = record.data?.[record.processingType]?.parameter?.customize;
+    if (!set) throw new Error(`Region ${id} has no editable settings.`);
+    for (const [key, value] of Object.entries(change)) {
+      const limit = EDIT_LIMITS[key];
+      if (!limit) throw new Error(`Unknown setting "${key}".`);
+      if (!isNum(value) || value < limit.min || value > limit.max || (limit.integer && !Number.isInteger(value))) throw new Error(`${key} for ${id} must be ${limit.integer ? "a whole number " : "a number "}from ${limit.min} to ${limit.max}.`);
+      if ((key === "frequency_khz" || key === "pulse_ns") && region.profile.laser !== "MOPA") throw new Error(`${key} applies only to MOPA regions; ${id} is ${region.profile.laser ?? "unknown"}.`);
+      if (key === "lines_cm" && region.profile.mode === MODES.color) throw new Error(`Line density is fixed for colour fill (region ${id}).`);
+      if (key === "lines_cm" && !isNum(set.density)) throw new Error(`Region ${id} has no line density to change.`);
+      set[EDIT_KEY[key]] = value;
+    }
+  }
+  out.modify = Date.now();
+  return out;
+}

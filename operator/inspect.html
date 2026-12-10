@@ -25,6 +25,15 @@
     <h3>Warnings</h3><ul id="check-warnings"></ul>
     <h3>Errors</h3><ul id="check-errors"></ul>
   </section>
+  <section id="edit-section" class="mach-card" hidden>
+    <h2>Edit laser settings</h2>
+    <p class="mach-meta">Changes power, speed, passes (and MOPA frequency or pulse) on the shapes already in the project. Geometry is never touched. The edited project is a new file: reopen it in xTool Studio and inspect every object before running it. Settings are not qualified recipes.</p>
+    <div class="mach-scroll"><table id="edit-table"><thead id="edit-head"></thead><tbody id="edit-body"></tbody></table></div>
+    <p id="edit-note" class="mach-meta"></p>
+    <button id="edit-apply" type="button">Apply changes and prepare download</button>
+    <p id="edit-status" role="status"></p>
+    <a id="edit-download" download="edited.xcs" hidden>Download edited project</a>
+  </section>
 </main>
 <script type="module" src="/assets/inspect-page.js"></script>
 </body>

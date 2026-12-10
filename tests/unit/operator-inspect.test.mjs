@@ -65,3 +65,16 @@ test("a project written by the calibration generator is read back by the checker
   const out = JSON.stringify(writeXcs({ title: job.title, centerX: job.centerX, centerY: job.centerY, regions: job.regions }, tpl));
   assert.deepEqual(summarise("o.xcs", out).errors, []);
 });
+
+import { collectEdits, EDIT_FIELDS } from "../../operator/assets/inspect-form.js";
+
+test("collectEdits returns only changed fields, skips blanks, and reports non-numbers by name", () => {
+  const rows = [{ id: "a", profile: { power_percent: 10, speed_mm_s: 500 }, values: { power_percent: "10", speed_mm_s: "600", passes: "" } },
+    { id: "b", profile: { power_percent: 20 }, values: { power_percent: " 25 " } }];
+  assert.deepEqual(collectEdits(rows), { edits: { a: { speed_mm_s: 600 }, b: { power_percent: 25 } }, errors: [] });
+  const bad = collectEdits([{ id: "c", profile: {}, values: { power_percent: "fast", speed_mm_s: "Infinity" } }]);
+  assert.deepEqual(bad.edits, {});
+  assert.equal(bad.errors.length, 2);
+  assert.match(bad.errors[0], /^c: "fast" is not a number for power_percent/);
+  assert.deepEqual(EDIT_FIELDS.filter(f => f.mopaOnly).map(f => f.key), ["frequency_khz", "pulse_ns"]);
+});
