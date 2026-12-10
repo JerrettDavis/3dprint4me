@@ -1,6 +1,6 @@
-# xTool O1 Omni Printer: UV printing service (proposal, not built)
+# xTool O1 Omni Printer: UV printing service (approved shape, not built)
 
-Status: proposal for owner decision. Nothing here is implemented. The O1 is an inkjet printer (UV, UV DTF, DTG, DTF), not a laser, so it must not reuse laser materials, compatibility rules or pricing (see `brands/machine4me.json`, `services: []`).
+Owner decisions (2026-12-10): edition owned is **Dual-Head UV**; UV printing is its **own service** (`uv-print`). Still open: whether a laminator is on hand (only matters for UV DTF, which the Dual-Head UV edition does not list) and the ink safety and curing procedure. Status: approved shape, not built. Nothing here is implemented. The O1 is an inkjet printer (UV, UV DTF, DTG, DTF), not a laser, so it must not reuse laser materials, compatibility rules or pricing (see `brands/machine4me.json`, `services: []`).
 
 ## Open questions (owner)
 1. Which edition is owned: UV + DT Fabric, Dual-Head UV, or Single UV? This decides which materials can be offered (fabric, flexible, fluorescent).
