@@ -2,7 +2,7 @@
 // presets. The commissioned ones reproduce displays made for customers (the logo itself is the
 // customer's own image, added on the page; these use lettering and shapes where it would go).
 // QR content is a bare web address: the build adds the scheme (see qrPayload in sign.js).
-import { decoKeys, holderTextKeys, textKeys } from "../sign.js?v=a5a14f7a496a5366";
+import { decoKeys, holderTextKeys, textKeys } from "../sign.js?v=5280a2e460c9df7f";
 
 const text = (i, o) => {
   const k = textKeys(i);
