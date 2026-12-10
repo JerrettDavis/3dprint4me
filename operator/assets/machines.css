@@ -16,3 +16,9 @@
 @media (max-width:30rem){.mach-card dl{grid-template-columns:1fr}.mach-card dd{margin-bottom:.4rem}}
 .mach-pick{display:grid;gap:.3rem;font-weight:600;margin:0 0 1rem}
 .mach-pick input{font:inherit;min-height:2.75rem;padding:.5rem;border:1px solid var(--line);border-radius:.35rem;background:var(--paper);color:var(--ink)}
+.mach-scroll{overflow-x:auto;margin:0 0 .8rem}
+.mach-card table{border-collapse:collapse;font-size:.9rem;min-width:100%}
+.mach-card th,.mach-card td{border-bottom:1px solid var(--line);padding:.3rem .45rem;text-align:left;white-space:nowrap}
+.mach-card td input{font:inherit;width:6rem;min-height:2.5rem;padding:.3rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--paper);color:var(--ink)}
+#edit-apply{font:inherit;min-height:2.75rem;padding:.5rem 1rem;border:1px solid var(--line);border-radius:.35rem;background:var(--panel);color:var(--ink);cursor:pointer}
+#check-result,#edit-section{margin-top:1rem}

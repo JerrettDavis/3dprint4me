@@ -21,3 +21,32 @@ export function summarise(name, text, { parseXcsText, inspectSvg }) {
   return { title: "Unsupported file type", lines: [], warnings: [], errors: ["Use a .xcs or .svg file."] };
 }
 
+
+export const EDIT_FIELDS = Object.freeze([
+  { key: "power_percent", label: "Power %", mopaOnly: false },
+  { key: "speed_mm_s", label: "Speed mm/s", mopaOnly: false },
+  { key: "passes", label: "Passes", mopaOnly: false },
+  { key: "frequency_khz", label: "Frequency kHz", mopaOnly: true },
+  { key: "pulse_ns", label: "Pulse ns", mopaOnly: true }
+]);
+export const MAX_EDIT_ROWS = 200;
+
+/**
+ * Turn the table's raw input strings into an edits object for editXcs: only fields that differ from the file's current profile.
+ * `rows` is [{ id, profile, values: { power_percent: "15", ... } }]. A blank or unchanged value is skipped; text that is not a number
+ * is returned as an error so the page can say which field is wrong instead of sending NaN on.
+ */
+export function collectEdits(rows) {
+  const edits = {}, errors = [];
+  for (const row of rows) {
+    for (const [key, raw] of Object.entries(row.values)) {
+      const text = String(raw ?? "").trim();
+      if (text === "") continue;
+      const n = Number(text);
+      if (!Number.isFinite(n)) { errors.push(`${row.id}: "${text}" is not a number for ${key}.`); continue; }
+      if (n === row.profile[key]) continue;
+      (edits[row.id] ??= {})[key] = n;
+    }
+  }
+  return { edits, errors };
+}

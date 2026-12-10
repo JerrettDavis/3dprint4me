@@ -197,3 +197,49 @@ test("real projects: the calibration generator reproduces the real 22 mm radial 
     assert.ok(dev < 0.25, `${r.id} deviates ${dev.toFixed(3)} mm`);
   }
 });
+
+import { editXcs } from "../../public/assets/js/fabrication/xcs.js";
+
+function projectFixture(laser = "MOPA") {
+  const job = makeJob({ profiles: profiles(4, laser === "MOPA" ? {} : { laser: "blue diode", frequency_khz: undefined, pulse_ns: undefined }), columns: 2, hole: null });
+  return { project: writeXcs({ title: job.title, centerX: job.centerX, centerY: job.centerY, regions: job.regions }, templateFixture(), counter()), job };
+}
+
+test("editXcs changes only the named settings of the named region and nothing else", () => {
+  const { project } = projectFixture();
+  const before = parseXcs(project), target = before.regions[1];
+  const frozen = JSON.stringify(project);
+  const edited = editXcs(project, { [target.id]: { power_percent: 55, speed_mm_s: 1234, passes: 2 } });
+  assert.equal(JSON.stringify(project), frozen, "input not mutated");
+  const after = parseXcs(edited);
+  assert.deepEqual(after.errors, []);
+  assert.equal(after.regions.length, before.regions.length);
+  after.regions.forEach((r, i) => {
+    assert.deepEqual(r.polygons, before.regions[i].polygons, "geometry untouched");
+    if (r.id === target.id) assert.deepEqual({ p: r.profile.power_percent, s: r.profile.speed_mm_s, n: r.profile.passes, f: r.profile.frequency_khz }, { p: 55, s: 1234, n: 2, f: target.profile.frequency_khz });
+    else assert.deepEqual(r.profile, before.regions[i].profile);
+  });
+});
+
+test("editXcs refuses bad regions, unknown settings, out-of-range values and MOPA-only settings on a diode region", () => {
+  const { project } = projectFixture(), id = parseXcs(project).regions[0].id;
+  assert.throws(() => editXcs(project, {}), /No edits/);
+  assert.throws(() => editXcs(project, { nope: { power_percent: 5 } }), /Unknown region/);
+  assert.throws(() => editXcs(project, { [id]: { colour: 1 } }), /Unknown setting/);
+  assert.throws(() => editXcs(project, { [id]: { power_percent: 0 } }), /from 1 to 100/);
+  assert.throws(() => editXcs(project, { [id]: { power_percent: 101 } }), /from 1 to 100/);
+  assert.throws(() => editXcs(project, { [id]: { passes: 1.5 } }), /whole number/);
+  assert.throws(() => editXcs(project, { [id]: { speed_mm_s: NaN } }), /from 1 to 6000/);
+  assert.throws(() => editXcs(project, { [id]: { speed_mm_s: "600" } }), /from 1 to 6000/);
+  const diode = projectFixture("diode").project, did = parseXcs(diode).regions[0].id;
+  assert.throws(() => editXcs(diode, { [did]: { frequency_khz: 100 } }), /only to MOPA/);
+  assert.equal(parseXcs(editXcs(diode, { [did]: { power_percent: 30 } })).regions[0].profile.power_percent, 30);
+  assert.throws(() => editXcs({}, { a: { power_percent: 5 } }), /Cannot edit/);
+});
+
+test("editXcs will not change line density on a colour-fill region", () => {
+  const job = makeJob({ profiles: profiles(2, { mode: MODES.color, lines_cm: 5000 }), columns: 2, hole: null });
+  const project = writeXcs({ title: "t", centerX: job.centerX, centerY: job.centerY, regions: job.regions }, templateFixture(), counter());
+  const id = parseXcs(project).regions[0].id;
+  assert.throws(() => editXcs(project, { [id]: { lines_cm: 300 } }), /fixed for colour fill/);
+});
