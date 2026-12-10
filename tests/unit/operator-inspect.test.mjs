@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const DIST = mkdtempSync(join(tmpdir(), "operator-dist-"));
 import { summarise as run } from "../../operator/assets/inspect-form.js";
 import { parseXcsText } from "../../public/assets/js/fabrication/xcs.js";
 import { inspectSvg } from "../../public/assets/js/fabrication/svg-intake.js";
@@ -46,9 +50,9 @@ test("/inspect has a no-network CSP; the service worker and build include the pa
   const sw = read("operator/sw.js");
   assert.ok(Number(sw.match(/operator-shell-v(\d+)/)[1]) >= 41);
   for (const p of ["/inspect", "/assets/inspect-page.js", "/assets/inspect-form.js", "/assets/fabrication/svg-intake.js", "/assets/fabrication/xcs.js"]) assert.ok(sw.includes(`"${p}"`), p);
-  execFileSync(process.execPath, ["operator/build.mjs"], { cwd: new URL("../../", import.meta.url), stdio: "pipe" });
-  for (const p of ["inspect.html", "assets/inspect-page.js", "assets/fabrication/svg-intake.js"]) assert.ok(existsSync(new URL(`../../operator/dist/${p}`, import.meta.url)), p);
-  const built = read("operator/dist/assets/fabrication/svg-intake.js");
+  execFileSync(process.execPath, ["operator/build.mjs"], { cwd: new URL("../../", import.meta.url), stdio: "pipe", env: { ...process.env, OPERATOR_DIST: DIST } });
+  for (const p of ["inspect.html", "assets/inspect-page.js", "assets/fabrication/svg-intake.js"]) assert.ok(existsSync(join(DIST, p)), p);
+  const built = readFileSync(join(DIST, "assets/fabrication/svg-intake.js"), "utf8");
   assert.ok(!/from\s+"[^"]*\?v=/.test(built), "no versioned import in the built copy");
 });
 

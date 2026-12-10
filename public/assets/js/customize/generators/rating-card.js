@@ -3,8 +3,8 @@
 // A customer image is never a parameter: the page traces it in the browser and passes only the
 // outline to the build (ctx.imageContours), so it never reaches drafts, the hand-off record or
 // the server.
-import { contrastRatio } from "../color.js?v=2be1bb91b6712d52";
-import { fontSchema, fontRule, FONT_SPEC, FONT_ACK_KEY, locationFontField } from "../fonts.js?v=2be1bb91b6712d52";
+import { contrastRatio } from "../color.js?v=a5a14f7a496a5366";
+import { fontSchema, fontRule, FONT_SPEC, FONT_ACK_KEY, locationFontField } from "../fonts.js?v=a5a14f7a496a5366";
 
 const EPS = 1e-6;
 const MIN_WEB = 0.8;           // card kept under the relief

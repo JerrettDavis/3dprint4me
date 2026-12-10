@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const DIST = mkdtempSync(join(tmpdir(), "operator-dist-"));
 import { parseList, range, buildProfiles, countCells, MAX_CELLS, COLOUR_FILL_DENSITY } from "../../operator/assets/calibration-form.js";
 import { makeJob } from "../../public/assets/js/fabrication/calibration.js";
 
@@ -95,12 +99,12 @@ test("the service worker precaches the page and every asset it needs, and its ca
 });
 
 test("the build copies the page and exactly the shared modules it imports", () => {
-  execFileSync(process.execPath, ["operator/build.mjs"], { cwd: new URL("../../", import.meta.url), stdio: "pipe" });
-  const out = p => existsSync(new URL(`../../operator/dist/${p}`, import.meta.url));
+  execFileSync(process.execPath, ["operator/build.mjs"], { cwd: new URL("../../", import.meta.url), stdio: "pipe", env: { ...process.env, OPERATOR_DIST: DIST } });
+  const out = p => existsSync(join(DIST, p));
   for (const p of ["calibration.html", "assets/calibration-page.js", "assets/calibration-form.js", "assets/calibration.css", "assets/fabrication/calibration.js", "assets/fabrication/geometry.js", "assets/fabrication/contract.js", "assets/fabrication/xcs.js"]) assert.ok(out(p), p);
   // The service worker precaches exact URLs, so no built module may import another with a ?v=<hash> suffix (it would miss the cache offline).
   for (const f of ["calibration.js", "geometry.js", "contract.js", "xcs.js"]) {
-    const built = readFileSync(new URL(`../../operator/dist/assets/fabrication/${f}`, import.meta.url), "utf8");
+    const built = readFileSync(join(DIST, "assets/fabrication", f), "utf8");
     assert.ok(!/from\s+"[^"]*\?v=/.test(built), `${f} has a versioned import`);
   }
   // The page's own module graph must be fully satisfied by those files: no import may point anywhere else.

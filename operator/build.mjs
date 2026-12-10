@@ -2,7 +2,8 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname);
-const output = resolve(root, "dist");
+// Tests build into private temp directories (OPERATOR_DIST) so parallel test files never rebuild the same dist.
+const output = process.env.OPERATOR_DIST ? resolve(process.env.OPERATOR_DIST) : resolve(root, "dist");
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await Promise.all([
@@ -12,6 +13,7 @@ await Promise.all([
   cp(resolve(root, "partners.html"), resolve(output, "partners.html")),
   cp(resolve(root, "calibration.html"), resolve(output, "calibration.html")),
   cp(resolve(root, "inspect.html"), resolve(output, "inspect.html")),
+  cp(resolve(root, "laser.html"), resolve(output, "laser.html")),
   cp(resolve(root, "machines.html"), resolve(output, "machines.html")),
   cp(resolve(root, "review-reader.html"), resolve(output, "review-reader.html")),
   cp(resolve(root, "manifest.webmanifest"), resolve(output, "manifest.webmanifest")),
@@ -27,7 +29,7 @@ export const stripImportVersion = source => source.replace(/(from\s+"[^"?]+)\?v=
 await mkdir(resolve(output, "assets/fabrication"), { recursive: true });
 // The storefront versions its imports ("./geometry.js?v=<hash>"). The service worker precaches exact URLs and cache.match compares the
 // query string, so a versioned import would miss the precache and fail offline. Strip the suffix from the copies.
-for (const file of ["calibration.js", "geometry.js", "contract.js", "xcs.js", "svg-intake.js"]) {
+for (const file of ["calibration.js", "geometry.js", "contract.js", "xcs.js", "svg-intake.js", "laser-box.js", "laser-kerf-coupon.js"]) {
   const source = await readFile(resolve(shared, file), "utf8");
   await writeFile(resolve(output, "assets/fabrication", file), stripImportVersion(source));
 }
