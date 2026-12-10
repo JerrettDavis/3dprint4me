@@ -20,7 +20,7 @@ test("flatten turns nested specs into string rows and drops nothing but nulls", 
 test("a machine whose spec says UNCONFIRMED is flagged, and only that one", () => {
   const flagged = MACHINES.filter(m => m.unconfirmed).map(m => m.id);
   assert.deepEqual(flagged, brand.machines.filter(m => JSON.stringify(m).includes("UNCONFIRMED")).map(m => m.id));
-  assert.ok(flagged.includes("xtool-o1"));
+  assert.ok(!flagged.includes("xtool-o1"), "the O1 edition was confirmed by the owner");
 });
 
 test("every machine has specs and housekeeping prompts, and none claims a manufacturer interval", () => {

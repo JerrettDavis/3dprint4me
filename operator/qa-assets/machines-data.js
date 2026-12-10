@@ -83,7 +83,7 @@ export const MACHINES = [
     "kind": "uv-printer",
     "services": [],
     "verification": "Read from the specs table on xtool.com's O1 Omni Printer page on 2026-12-08 and checked value by value against the retrieved text (three editions side by side). Manufacturer figures, not tested on the unit. Replaces the earlier wrong assumption that this was a laser.",
-    "unconfirmed": true,
+    "unconfirmed": false,
     "specs": [
       [
         "type",
@@ -199,7 +199,7 @@ export const MACHINES = [
       ],
       [
         "editionOwned",
-        "UNCONFIRMED: ask the owner which edition"
+        "dual-head-uv"
       ],
       [
         "printBedMm › standard",

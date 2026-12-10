@@ -1,6 +1,6 @@
 # machine4.me pricing model
 
-Status: **provisional**. Built on public market benchmarks and list prices, mirroring 3dprint4.me's dual-floor approach (`docs/PRICING-CALIBRATION.md`). Nothing is shown to customers until the owner confirms the assumptions below. The estimate endpoint stays off (`M4_ESTIMATES_ENABLED` unset) until then.
+Status: **owner approved the assumptions as-is on 2026-12-10** (via the questions prompt); rates stay marked provisional until real job data calibrates them. Built on public market benchmarks and list prices, mirroring 3dprint4.me's dual-floor approach (`docs/PRICING-CALIBRATION.md`). Nothing is shown to customers until the owner confirms the assumptions below. The estimate endpoint stays off (`M4_ESTIMATES_ENABLED` unset) until then.
 
 ## How a price is formed
 
@@ -53,7 +53,7 @@ Labor matches 3dprint4.me: $10/h wage, 25% burden, **$12.50 loaded**. Touch time
 
 ## Open items for the owner
 
-- Confirm or replace every ASSUMPTION above (life, runtime, utilization, power, maintenance, tooling wear).
+- (Approved as-is by the owner 2026-12-10; revisit after real jobs.) Confirm or replace every ASSUMPTION above (life, runtime, utilization, power, maintenance, tooling wear).
 - The F2 Ultra UV has no sourced price; the model reuses the F2 Ultra price.
 - Which F2 Ultra configuration you own (single 60 W MOPA at $4,299, or dual MOPA + diode at $5,299) changes the cost basis.
 - Material per-area costs and the PCB numbers are placeholders.

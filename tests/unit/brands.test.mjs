@@ -27,12 +27,13 @@ test("unknown brand throws; default is 3dprint4me", () => {
   assert.equal(selectBrand().id, "3dprint4me");
 });
 
-test("the xTool O1 is a UV/DTF inkjet printer, not a laser, and its edition is flagged as unconfirmed", () => {
+test("the xTool O1 is a UV/DTF inkjet printer, not a laser, and the owned edition is Dual-Head UV (owner-confirmed 2026-12-10)", () => {
   const o1 = selectBrand("machine4me").machines.find((m) => m.id === "xtool-o1");
   assert.equal(o1.kind, "uv-printer");
   assert.deepEqual(o1.services, [], "no laser service is attributed to it");
   assert.match(o1.specs.type, /Not a laser/);
-  assert.match(o1.specs.editionOwned, /UNCONFIRMED/);
+  assert.equal(o1.specs.editionOwned, "dual-head-uv");
+  assert.ok(o1.specs.editions[o1.specs.editionOwned], "the owned edition is one of the listed editions");
   assert.deepEqual(o1.specs.printBedMm.large, [330, 420]);
   assert.deepEqual(Object.keys(o1.specs.editions).sort(), ["dual-head-uv", "single-uv", "uv-dt-fabric"]);
   assert.equal(o1.specs.editions["single-uv"].printHeads, 1);
