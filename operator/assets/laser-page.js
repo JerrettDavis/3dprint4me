@@ -1,14 +1,15 @@
 // Laser cutting designs page. Everything runs in the browser; nothing is sent anywhere and nothing is stored.
 import { makeBox, boxSvg, SHEET_PRESETS } from "/assets/fabrication/laser-box.js";
 import { makeKerfCoupon, couponSvg, kerfSeries } from "/assets/fabrication/laser-kerf-coupon.js";
-import { boxArgs, couponArgs } from "/assets/laser-form.js";
+import { makeRotaryBand, rotarySvg } from "/assets/fabrication/laser-rotary.js";
+import { boxArgs, couponArgs, rotaryArgs } from "/assets/laser-form.js";
 
 const $ = id => document.getElementById(id);
 let urls = [];
 function release() { for (const url of urls) URL.revokeObjectURL(url); urls = []; }
 function blobUrl(text) { const url = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" })); urls.push(url); return url; }
 function show(id, message) { const el = $(id); el.textContent = message; el.hidden = !message; }
-const values = (...ids) => Object.fromEntries(ids.map(id => [id.replace(/^(box|cp)-/, ""), $(id).value]));
+const values = (...ids) => Object.fromEntries(ids.map(id => [id.replace(/^(box|cp|rt)-/, ""), $(id).value]));
 
 function syncPreset() {
   const preset = SHEET_PRESETS[$("sheet-preset").value];
@@ -68,6 +69,28 @@ function generateCoupon(event) {
 $("sheet-preset").addEventListener("change", syncPreset);
 $("sheet-w").addEventListener("input", markCustom);
 $("sheet-h").addEventListener("input", markCustom);
+function generateRotary(event) {
+  event.preventDefault();
+  show("rotary-error", "");
+  let band;
+  try {
+    const f = values("rt-mode", "rt-d", "rt-h", "rt-motif", "rt-w");
+    band = makeRotaryBand(rotaryArgs(f));
+  } catch (error) {
+    $("rotary-result").hidden = true;
+    show("rotary-error", error.message);
+    return;
+  }
+  const url = blobUrl(rotarySvg(band));
+  $("rotary-preview").src = url;
+  $("dl-rotary").href = url;
+  $("rotary-summary").textContent = `${band.count} motifs, pitch ${band.pitch.toFixed(3)} mm, flat artwork ${band.width.toFixed(2)} x ${band.height} mm. Set the diameter to ${band.diameter} mm in xTool Studio.`;
+  $("rotary-warnings").replaceChildren(...band.warnings.map(text => { const li = document.createElement("li"); li.textContent = text; return li; }));
+  $("rotary-result").hidden = false;
+  $("rotary-result").scrollIntoView({ block: "nearest" });
+}
+
 $("box-form").addEventListener("submit", generateBox);
+$("rotary-form").addEventListener("submit", generateRotary);
 $("coupon-form").addEventListener("submit", generateCoupon);
 window.addEventListener("pagehide", release);

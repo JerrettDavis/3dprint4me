@@ -29,7 +29,7 @@ export const stripImportVersion = source => source.replace(/(from\s+"[^"?]+)\?v=
 await mkdir(resolve(output, "assets/fabrication"), { recursive: true });
 // The storefront versions its imports ("./geometry.js?v=<hash>"). The service worker precaches exact URLs and cache.match compares the
 // query string, so a versioned import would miss the precache and fail offline. Strip the suffix from the copies.
-for (const file of ["calibration.js", "geometry.js", "contract.js", "xcs.js", "svg-intake.js", "laser-box.js", "laser-kerf-coupon.js"]) {
+for (const file of ["calibration.js", "geometry.js", "contract.js", "xcs.js", "svg-intake.js", "laser-box.js", "laser-kerf-coupon.js", "laser-rotary.js", "laser-qr-tag.js"]) {
   const source = await readFile(resolve(shared, file), "utf8");
   await writeFile(resolve(output, "assets/fabrication", file), stripImportVersion(source));
 }

@@ -1,4 +1,4 @@
-import { BRAND } from "./brand.js?v=5280a2e460c9df7f";
+import { BRAND } from "./brand.js?v=fcbfe42dd894f70b";
 
 export const SITE_CONFIG = Object.freeze({
   brand: BRAND.brand,
