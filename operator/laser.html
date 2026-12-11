@@ -18,7 +18,7 @@
 <main class="cal-main">
 <p class="kicker">Operator tools · runs entirely in this browser</p>
 <h1>Laser cutting designs</h1>
-<p class="cal-lead">Generate a finger-jointed box or a kerf test coupon as SVG cut outlines. Nothing is uploaded or stored, and the files carry geometry only: no power, speed or other machine settings. <strong>Cut the kerf coupon first</strong>, find the pair that press-fits in your real material, and enter that kerf for the box. Sheet sizes are xTool's published figures (bed 220 x 220 mm, 220 x 500 mm with the conveyor), not measured on your unit.</p>
+<p class="cal-lead">Generate a finger-jointed box, a kerf test coupon, or a seamless rotary band as SVG. Nothing is uploaded or stored, and the files carry geometry only: no power, speed or other machine settings. <strong>Cut the kerf coupon first</strong>, find the pair that press-fits in your real material, and enter that kerf for the box. Sheet sizes are xTool's published figures (bed 220 x 220 mm, 220 x 500 mm with the conveyor), not measured on your unit.</p>
 
 <form id="box-form" class="cal-form" novalidate>
 <fieldset>
@@ -73,6 +73,35 @@
 <p id="coupon-summary" role="status"></p>
 <div class="cal-preview"><img id="coupon-preview" alt="Preview of the kerf coupon" width="320" height="320"></div>
 <div class="cal-actions"><a id="dl-coupon" class="button" download="kerf-coupon.svg">Download SVG</a></div>
+</section>
+
+<form id="rotary-form" class="cal-form laser-gap" novalidate>
+<fieldset>
+<legend>Rotary band (xTool RA3) <span class="cal-hint">seamless repeating band around a cylinder</span></legend>
+<div class="cal-row">
+<label>Rotary mode
+<select id="rt-mode"><option value="roller">Roller, 3 to 198 mm</option><option value="chuck">Jaw chuck, up to 130 mm</option><option value="ring">Ring, 11 to 70 mm</option></select>
+</label>
+<label>Cylinder diameter (mm)<input id="rt-d" type="number" min="1" max="198" step="0.1" value="80"></label>
+<label>Band height along the axis (mm)<input id="rt-h" type="number" min="2" max="150" step="0.5" value="10"></label>
+</div>
+<div class="cal-row">
+<label>Motif
+<select id="rt-motif"><option value="bars">Bars</option><option value="diamonds">Diamonds</option></select>
+</label>
+<label>Target motif width (mm)<input id="rt-w" type="number" min="2" max="200" step="0.5" value="6"></label>
+</div>
+<p class="cal-hint">The width is rounded so a whole number of motifs closes the circle with no seam. A QR code wrap exists in the generator but needs a QR encoder this offline page does not carry.</p>
+</fieldset>
+<button class="primary" type="submit">Generate band</button>
+</form>
+<p id="rotary-error" class="cal-error" role="alert" hidden></p>
+<section id="rotary-result" class="cal-result" aria-labelledby="rotary-result-h" hidden>
+<h2 id="rotary-result-h">Band result</h2>
+<p id="rotary-summary" role="status"></p>
+<ul id="rotary-warnings"></ul>
+<div class="cal-preview"><img id="rotary-preview" alt="Preview of the rotary band, shown flat" width="320" height="120"></div>
+<div class="cal-actions"><a id="dl-rotary" class="button" download="rotary-band.svg">Download SVG</a></div>
 </section>
 </main>
 <noscript>This tool needs JavaScript. It does not send anything anywhere.</noscript>

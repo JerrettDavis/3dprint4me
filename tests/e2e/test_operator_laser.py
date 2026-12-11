@@ -142,3 +142,18 @@ def test_sheet_presets_fill_the_size_fields_and_editing_switches_to_custom(page_
     page.select_option("#sheet-preset", "bed")
     assert page.input_value("#sheet-w") == "220"
     assert page.errors == []
+
+
+def test_rotary_band_downloads_a_seamless_svg_and_rejects_a_diameter_outside_the_mode(page_factory):
+    page = page_factory()
+    page.click("#rotary-form button[type=submit]")
+    page.wait_for_selector("#rotary-result:not([hidden])")
+    assert "motifs" in page.inner_text("#rotary-summary") and "80 mm" in page.inner_text("#rotary-summary")
+    with page.expect_download() as d:
+        page.click("#dl-rotary")
+    svg = Path(d.value.path()).read_text(encoding="utf-8")
+    assert svg.startswith("<svg") and 'width="251.327mm"' in svg
+    page.select_option("#rt-mode", "ring")
+    page.click("#rotary-form button[type=submit]")
+    assert "Ring" in page.inner_text("#rotary-error") and page.locator("#rotary-result").is_hidden()
+    assert page.errors == [] and page.remote == []

@@ -24,7 +24,7 @@
 // size. A panel's drawn extent is therefore (w + kerf) x (h + kerf).
 //
 // No imports of anything runtime-specific: runs in the browser, on the server and in tests.
-import { FABRICATION_SCHEMA } from "./contract.js?v=5280a2e460c9df7f";
+import { FABRICATION_SCHEMA } from "./contract.js?v=fcbfe42dd894f70b";
 
 // Sheet envelopes from xTool's published F2 Ultra specs: 220 x 220 mm bed, and 220 x 500 mm with the
 // Auto Streamline conveyor (the UV model's bed is 200 x 200 mm, 200 x 500 mm with the conveyor).

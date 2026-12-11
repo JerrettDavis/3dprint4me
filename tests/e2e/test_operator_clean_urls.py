@@ -32,7 +32,7 @@ def clean_url_operator():
                 self.wfile.write(json.dumps({'apiBase': self.origin, 'authBase': None}
                     if path == '/api/config' else {'error': 'Sign in required.'}).encode())
                 return
-            if path.startswith('/assets/fabrication/') and path.rsplit('/', 1)[-1] in ('calibration.js', 'geometry.js', 'contract.js', 'xcs.js', 'svg-intake.js', 'laser-box.js', 'laser-kerf-coupon.js'):
+            if path.startswith('/assets/fabrication/') and path.rsplit('/', 1)[-1] in ('calibration.js', 'geometry.js', 'contract.js', 'xcs.js', 'svg-intake.js', 'laser-box.js', 'laser-kerf-coupon.js', 'laser-rotary.js', 'laser-qr-tag.js'):
                 # Production copies these shared modules into the operator build (operator/build.mjs).
                 # Same transform as the build: drop the storefront's ?v=<hash> import suffix so the precached URL matches.
                 source = (ROOT/'public/assets/js/fabrication'/path.rsplit('/', 1)[-1]).read_text(encoding='utf-8')

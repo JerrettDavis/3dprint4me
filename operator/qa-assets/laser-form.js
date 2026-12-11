@@ -26,3 +26,13 @@ export function couponArgs(v, kerfSeries) {
     series: kerfSeries({ start: num(v.start, "Start kerf"), step: num(v.step, "Step"), count: num(v.count, "Pairs") })
   };
 }
+
+export function rotaryArgs(v) {
+  return {
+    mode: v.mode,
+    diameter: num(v.d, "Cylinder diameter"),
+    heightMm: num(v.h, "Band height"),
+    motif: v.motif,
+    motifMm: num(v.w, "Motif width")
+  };
+}

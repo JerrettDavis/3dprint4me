@@ -1,6 +1,6 @@
-import { PRODUCTS } from './products.js?v=5280a2e460c9df7f';
-import { filterProducts } from './views.js?v=5280a2e460c9df7f';
-import { revealTiles } from '../tile-motion.js?v=5280a2e460c9df7f';
+import { PRODUCTS } from './products.js?v=fcbfe42dd894f70b';
+import { filterProducts } from './views.js?v=fcbfe42dd894f70b';
+import { revealTiles } from '../tile-motion.js?v=fcbfe42dd894f70b';
 
 const form = document.querySelector('.catalogue-filters');
 if (form) {

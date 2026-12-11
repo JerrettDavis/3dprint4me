@@ -1,5 +1,5 @@
-import {treeDimensions,treePartsLayout} from '../christmas-tree.js?v=5280a2e460c9df7f';
-import {PRODUCT_MEDIA} from '../product-media.js?v=5280a2e460c9df7f';
+import {treeDimensions,treePartsLayout} from '../christmas-tree.js?v=fcbfe42dd894f70b';
+import {PRODUCT_MEDIA} from '../product-media.js?v=fcbfe42dd894f70b';
 const option=(value,label)=>({value,label});
 const number=(label,value,min,max,step,extra={})=>({type:'number',label,default:value,min,max,step,unit:'mm',section:'size',group:'size',randomize:false,...extra});
 const led=p=>p.lighting==='led';

@@ -1,5 +1,5 @@
-import { SITE_CONFIG, SERVICE_LABELS } from "./config.js?v=5280a2e460c9df7f";
-import { fabEstimate } from "./fab-estimate.js?v=5280a2e460c9df7f";
+import { SITE_CONFIG, SERVICE_LABELS } from "./config.js?v=fcbfe42dd894f70b";
+import { fabEstimate } from "./fab-estimate.js?v=fcbfe42dd894f70b";
 
 const money = new Intl.NumberFormat(SITE_CONFIG.defaults.locale, {
   style: "currency",

@@ -1,4 +1,4 @@
-import { choice, number, skullRules, skullSchema } from "../skeleton.js?v=5280a2e460c9df7f";
+import { choice, number, skullRules, skullSchema } from "../skeleton.js?v=fcbfe42dd894f70b";
 
 export default {
   id: "skull-keychain", version: 4, title: "Skull keychain",
