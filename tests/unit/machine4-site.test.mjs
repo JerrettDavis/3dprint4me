@@ -1,15 +1,34 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { inspectMx, inspectSpf } from "../../scripts/verify-machine4-live.mjs";
 
 const root = new URL("../../sites/machine4me/", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
 const exists = (p) => existsSync(new URL(p, root));
 const pages = ["public/index.html", "public/404.html"];
 
+test("mail DNS checks reject null MX and duplicate SPF without claiming delivery", () => {
+  assert.equal(inspectMx([{ exchange: "mail.example.test", priority: 10 }]), "mail.example.test");
+  assert.throws(() => inspectMx([]), /no usable MX/);
+  assert.throws(() => inspectMx([{ exchange: ".", priority: 0 }]), /null MX/);
+  assert.throws(() => inspectMx([{ exchange: "mail.example.test" }, { exchange: "." }]), /null MX/);
+  assert.equal(inspectSpf([["v=spf1 ", "include:example.test -all"]]), "v=spf1 include:example.test -all");
+  assert.throws(() => inspectSpf([["v=spf10 -all"]]), /found 0/);
+  assert.throws(() => inspectSpf([["v=spf1 -all"], ["V=SPF1 ~all"]]), /found 2/);
+});
+
 test("machine4 landing page names the services and machines and links the sibling brands", () => {
   const html = read("public/index.html");
   for (const t of ["F2 Ultra", "F2 Ultra UV", "Makera Carvera", "https://3dprint4.me", "https://jdhpro.com"]) assert.ok(html.includes(t), t);
+});
+
+test("machine4 links to the shared inquiry and retains its email alternative", () => {
+  const html = read("public/index.html");
+  assert.match(html, /href="https:\/\/3dprint4\.me\/\?ask=machine4"/);
+  assert.match(html, /href="mailto:hello@machine4\.me\?subject=/);
+  assert.match(html, /3dprint4\.me inquiry|sibling 3dprint4\.me/);
+  assert.match(html, /files in a ZIP/);
 });
 
 test("the unverified xTool O1 is not claimed anywhere on the public site", () => {

@@ -1,6 +1,6 @@
 // Public snapshot contract shared by static shop, offline customizers and server validation.
-import { getGenerator } from '../customize/registry.js?v=fcbfe42dd894f70b';
-import { sensitiveKeys, validateParams } from '../customize/schema.js?v=fcbfe42dd894f70b';
+import { getGenerator } from '../customize/registry.js?v=098711fb8941e251';
+import { sensitiveKeys, validateParams } from '../customize/schema.js?v=098711fb8941e251';
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const IMAGE = /^\/assets\/images\/products\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|png|jpg)(?:\?v=[a-f0-9]{16})?$/;

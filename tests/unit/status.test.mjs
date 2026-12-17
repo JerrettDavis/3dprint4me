@@ -2,9 +2,70 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { publicSnapshot, privateSnapshot, validateHeartbeat, probeServices, updateProbeState } from '../../status/lib/model.js';
-import worker, { StatusState } from '../../status/worker.js';
+import { deliverStatusAlert } from '../../status/lib/alerts.js';
+import worker, { StatusState, preserveInquiryFailure } from '../../status/worker.js';
 
 const now=1800000000000;
+test('inquiry notification failure produces a private incident without changing public job status',async()=>{
+  const secret='a'.repeat(64),details={database:true,provider:'postgres',jobs:true,inquiryNotifications:false};
+  const body=JSON.stringify({observedAt:now,nonce:'b'.repeat(32),details});
+  const signature=createHmac('sha256',secret).update('/heartbeat/platform\n'+body).digest('hex');
+  const platform=await validateHeartbeat({kind:'platform',body,signature,secret,now});
+  const state={platform,alerts:{}},view=privateSnapshot(state,now);
+  assert.ok(view.blockers.some(blocker=>blocker.id==='inquiry-notifications'));
+  assert.ok(!JSON.stringify(publicSnapshot(state,now)).includes('inquiryNotifications'));
+  const calls=[];
+  await deliverStatusAlert({state,view,now,env:{ALERT_RESEND_KEY:'private-key',ALERT_FROM:'sender@example.test',ALERT_TO:'owner@example.test'},
+    persist:async()=>{},fetchImpl:async(url,options)=>{calls.push({url,options});return new Response('',{status:200});}});
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].url,'https://api.resend.com/emails');
+  const payload=JSON.parse(calls[0].options.body);
+  assert.match(payload.text,/An inquiry owner notification needs attention/);
+  assert.ok(!payload.text.includes('private-key'));
+  const healthy=privateSnapshot({platform:{...platform,details:{...details,inquiryNotifications:true}}},now);
+  assert.ok(!healthy.blockers.some(blocker=>blocker.id==='inquiry-notifications'));
+  assert.equal(preserveInquiryFailure(details,{jobs:true}).inquiryNotifications,false);
+  assert.equal(preserveInquiryFailure(details,{inquiryNotifications:true}).inquiryNotifications,true);
+  assert.equal(preserveInquiryFailure(details,{inquiryNotifications:null}).inquiryNotifications,null);
+  assert.equal(preserveInquiryFailure({inquiryNotifications:true},{jobs:true}).inquiryNotifications,undefined);
+});
+
+test('signed heartbeats preserve an inquiry incident through missing evidence until explicit recovery',async()=>{
+  const records=new Map(),secret='d'.repeat(64),base=Date.now()-3000;
+  const ctx={storage:{get:async key=>records.get(key),put:async(key,value)=>records.set(key,value)},blockConcurrencyWhile:fn=>fn()};
+  const actor=new StatusState(ctx,{STATUS_PLATFORM_SECRET:secret});
+  const send=async(details,offset)=>{
+    const body=JSON.stringify({observedAt:base+offset,nonce:'c'.repeat(32),details});
+    const signature=createHmac('sha256',secret).update('/heartbeat/platform\n'+body).digest('hex');
+    const response=await actor.fetch(new Request('https://status.example/heartbeat/platform',{method:'POST',headers:{'x-status-signature':signature},body}));
+    if(records.has('state'))records.get('state').platform.receivedAt-=61000;
+    return response.status;
+  };
+  assert.equal(await send({jobs:true,inquiryNotifications:false,workDispatch:false},1),200);
+  assert.equal(await send({jobs:true},2),200);
+  assert.equal(records.get('state').platform.details.inquiryNotifications,false);
+  assert.equal(records.get('state').platform.details.workDispatch,false);
+  assert.ok(privateSnapshot(records.get('state'),Date.now()).blockers.some(blocker=>blocker.id==='work-dispatch'));
+  assert.ok(!JSON.stringify(publicSnapshot(records.get('state'),Date.now())).includes('workDispatch'));
+  assert.equal(await send({jobs:true,inquiryNotifications:null,workDispatch:true},3),200);
+  assert.equal(records.get('state').platform.details.inquiryNotifications,null);
+  assert.equal(records.get('state').platform.details.workDispatch,true);
+});
+
+test('dispatcher failure produces a private email incident without exporting queue data',async()=>{
+  const secret='a'.repeat(64),details={database:true,provider:'postgres',jobs:true,workDispatch:false};
+  const body=JSON.stringify({observedAt:now,nonce:'b'.repeat(32),details});
+  const signature=createHmac('sha256',secret).update('/heartbeat/platform\n'+body).digest('hex');
+  const platform=await validateHeartbeat({kind:'platform',body,signature,secret,now});
+  const state={platform,alerts:{}},view=privateSnapshot(state,now),calls=[];
+  assert.ok(view.blockers.some(blocker=>blocker.id==='work-dispatch'));
+  await deliverStatusAlert({state,view,now,env:{ALERT_RESEND_KEY:'private-key',ALERT_FROM:'sender@example.test',ALERT_TO:'owner@example.test'},
+    persist:async()=>{},fetchImpl:async(url,options)=>{calls.push({url,options});return new Response('',{status:200});}});
+  assert.equal(calls.length,1);
+  assert.match(JSON.parse(calls[0].options.body).text,/Home Assistant work notifications need attention/);
+  assert.ok(!JSON.stringify(publicSnapshot(state,now)).includes('workDispatch'));
+});
+
 test('signed functional checks provide dated capabilities without treating configuration as health',async()=>{
   const verified=now-4*3600000;
   const details={verifiedProvider:'postgres',filesVerifiedAt:verified,estimatesVerifiedAt:verified,emailVerifiedAt:verified};

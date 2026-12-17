@@ -165,7 +165,7 @@ function createDomView(api) {
     },
     list(items) { const selectedId = controller?.selectedId?.(); list.replaceChildren(); q("#work-count").textContent = String(items.length); q("#queue-summary").textContent = `${items.length} shown · ${items.filter(item => !item.acknowledged && !["completed", "declined", "cancelled"].includes(item.status)).length} need acknowledgment`; q("#empty-state").hidden = items.length > 0; for (const item of items) { const li = el("li"); li.dataset.id = item.id; li.dataset.active = String(item.id === selectedId); const button = el("button", "work-row"); button.type = "button"; button.append(el("strong", "", item.kind === "inquiry" ? "Inquiry" : item.projectTitle), el("span", "next-action", `Next: ${nextWorkAction(item)}`), el("span", "work-meta", `${item.kind === "inquiry" ? "Inquiry" : title(item.service)} · ${title(workStatusLabel(item))}${item.projectDraft ? " · Project draft" : ""}`), el("span", `priority priority-${item.priority}`, `${title(item.priority)} · ${formatRelativeTime(item.submittedAt)}`)); button.onclick = () => controller.select(item.id); li.append(button); list.append(li); } },
     detail(payload, options = {}) {
-      placeholder.hidden = true; detail.hidden = false; detail.replaceChildren(); const { item, files = [], notes = [], events = [], inquiry = null } = payload; const request = payload.request ?? {}; const isInquiry = item.kind === "inquiry";
+      placeholder.hidden = true; detail.hidden = false; detail.replaceChildren(); const { item, files = [], notes = [], events = [], inquiry = null } = payload; const request = payload.request ?? {}; const isInquiry = item.kind === "inquiry", machine4Inquiry = inquiry?.context?.entryPoint === "machine4me";
       const back = el("button", "back", "Back to inbox"); back.type = "button"; back.onclick = () => { document.body.dataset.detail = "closed"; history.pushState({}, "", "/"); };
       const heading = el("header", "job-heading"); heading.append(el("p", "kicker", `${title(workStatusLabel(item))} · revision ${item.revision}`), el("h2", "", isInquiry ? "Inquiry" : request.projectTitle ?? item.projectTitle ?? "Work request"), el("p", "job-id", item.requestId ?? item.id));
       const actions = el("section", "job-actions"); actions.setAttribute("aria-label", "Update work");
@@ -179,16 +179,19 @@ function createDomView(api) {
       if (item.projectDraft) facts.append(el("strong", "draft-badge", "Operator-prepared project draft"), el("p", "", "Incomplete: service-specific details, customer consent and a reviewed planning estimate still need completion. This is not a submitted customer project or an agreed quote."));
       if (inquiry) {
         const source = el("section", "inquiry-source"); source.append(el("h4", "", isInquiry ? "Customer message" : "Original inquiry"));
+        if (machine4Inquiry) source.append(el("p", "work-meta", "Source: machine4.me (customer-provided)"));
+        else if (inquiry.context?.entryPoint === "jdhpro") source.append(el("p", "work-meta", "Source: JDH Productions (customer-provided)"));
         for (const [label, value] of [["Name", inquiry.name], ["Reply email", inquiry.replyEmail], ["Inquiry reference", item.inquiryId], ["Message", inquiry.message], ["Reference URL", inquiry.referenceUrl], ["Interest", inquiry.intent]]) if (value) { const row=el("p"); row.append(el("strong", "", `${label}: `), el("span", "", value)); source.append(row); }
         if (inquiry.replyEmail) { const reply = el("a", "action", "Open email reply"); reply.href = `mailto:${encodeURIComponent(inquiry.replyEmail)}?subject=${encodeURIComponent(`Re: inquiry ${item.inquiryId ?? item.id}`)}`; source.append(reply, el("p", "work-meta", "Send replies manually. Acknowledgment and status changes do not verify email delivery.")); }
         facts.append(source);
       }
-      if (inquiry && (isInquiry || item.projectDraft)) {
+      if (machine4Inquiry && isInquiry) facts.append(el("p", "work-meta", "Reply to this inquiry directly. machine4.me project conversion is not yet available."));
+      if (inquiry && (isInquiry || item.projectDraft) && !machine4Inquiry) {
         const invite = el("button", "action", "Copy project-request link"); invite.type="button";
         const fallback = el("input"); fallback.type="text"; fallback.readOnly=true; fallback.hidden=true; fallback.setAttribute("aria-label", "Private project-request link");
         invite.onclick = async () => { invite.disabled=true; fallback.value=""; fallback.hidden=true; try { const result=await api.inviteInquiry(item.id); try { await navigator.clipboard.writeText(result.url); view.announce("Private link copied. Share it manually with the customer; it expires in seven days.", "success"); } catch { fallback.value=result.url; fallback.hidden=false; fallback.focus(); fallback.select(); view.announce("Clipboard unavailable. Copy the private link from the selected field and share it manually."); } } catch(error) { view.announce(error.message, "error"); } finally { invite.disabled=false; } }; facts.append(invite, fallback);
       }
-      if (isInquiry) {
+      if (isInquiry && !machine4Inquiry) {
         const convert=el("form", "note-form inquiry-convert"); convert.append(el("h4", "", "Convert to project"), el("p", "", "Copy this contact and inquiry context into an incomplete project draft. No customer consent, estimate, invoice or email is created."));
         const service=el("select"); service.id="conversion-service"; service.required=true; for (const [value,label] of [["","Choose a service"],["print","3D printing"],["design","3D design"],["repair","Printer repair"],["consult","Project consult"]]) { const option=el("option","",label); option.value=value; service.append(option); }
         const serviceLabel=el("label","","Project service"); serviceLabel.htmlFor=service.id;

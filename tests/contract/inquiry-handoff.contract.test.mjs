@@ -51,6 +51,19 @@ test('handoff authorizes the exact inquiry capability and stores only its scoped
   }finally{await f.close();}
 });
 
+test('machine4 inquiries cannot be converted into a 3dprint4.me project',async()=>{
+  const f=await fixture();
+  try {
+    await f.db.exec(`UPDATE quick_inquiries SET inquiry=inquiry || '{"context":{"entryPoint":"machine4me"}}'::jsonb`);
+    await assert.rejects(f.service.issueForCustomer({id:'INQ-example123',submissionKey:'b'.repeat(64)}),{status:404});
+    await assert.rejects(f.service.issueForCustomer({id:'INQ-example123',submissionKey:customerKey}),{status:409});
+    await assert.rejects(f.service.issueForOperator({workId:f.item.id,operator}),{status:409});
+    await assert.rejects(f.service.prepareProject({workId:f.item.id,revision:1,service:'design',title:'Project',operator,idempotencyKey:'convert12345678'}),{status:409});
+    assert.equal((await f.db.query('SELECT count(*)::int AS n FROM service_requests')).rows[0].n,0);
+    assert.equal((await f.db.query('SELECT count(*)::int AS n FROM inquiry_handoffs')).rows[0].n,0);
+  }finally{await f.close();}
+});
+
 test('operator conversion preserves work/history and prepares an honest incomplete canonical project',async()=>{
   const f=await fixture();
   try {

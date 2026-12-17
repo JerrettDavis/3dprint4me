@@ -18,7 +18,22 @@ Generate 32 cryptographically random bytes encoded as hex for `submissionKey` an
 {"submissionKey":"<64 hex characters>","inquiry":{"intent":"unknown","message":"A replacement knob","referenceUrl":"","replyEmail":"person@example.com","name":"","context":{"entryPoint":"hero","exampleSlug":null}},"files":[{"name":"knob.stl","size":1234,"type":""}],"website":""}
 ```
 
-Reply email plus at least one message, HTTP(S) reference URL, or file is required. Intent is one of unknown/replace/custom/print/repair/business, never a service identifier; unrecognized values normalize to neutral unknown. Context contains only an allowlisted UI entryPoint and published exampleSlug (otherwise unknown/null). Name is optional. Reference URLs are recorded, never fetched. Limits: 32 KiB JSON; message 4,000 characters; URL 2,000; email 254; name 100; intent and each context field 100. Files: six, 10 MiB each, 25 MiB total. Allowed extensions: jpg/jpeg/png/webp/pdf/stl/3mf/step/stp/obj/txt. Server chooses MIME type from extension and generates private object names.
+Reply email plus at least one message, HTTP(S) reference URL, or file is required. Intent is one of unknown/replace/custom/print/repair/business, never a service identifier; unrecognized values normalize to neutral unknown. Context contains only an allowlisted UI entryPoint and published exampleSlug (otherwise unknown/null). Name is optional. Reference URLs are recorded, never fetched. Limits: 32 KiB JSON; message 4,000 characters; URL 2,000; email 254; name 100; intent and each context field 100. Files: six, 10 MiB each, 25 MiB total. Allowed extensions: jpg/jpeg/png/webp/pdf/stl/3mf/step/stp/obj/zip/txt. Server chooses MIME type from extension and generates private object names.
+
+The shared machine4 inquiry entry at `/?ask=machine4` uses the same private
+inquiry workflow and marks context `entryPoint: "machine4me"`; the bounded
+`"jdhpro"` source is also supported for a future parent-site entry. Source is
+customer-provided attribution, not proof of origin or an authorization
+boundary. Owner notifications label these sources; other inquiry emails remain
+unchanged. machine4 drafts use separate browser storage from 3dprint4.me drafts.
+SVG, DXF, AI, Gerber and KiCad files must be packaged in ZIP for this form.
+On failure, the customer can download the inquiry or email the shared
+3dprint4.me address, attaching files separately; no delivery is implied.
+This is an initial inquiry, not a machine4 project request, quote or order.
+The customer and operator 3dprint4.me project-handoff actions reject machine4
+inquiries rather than silently assigning them a 3D service. Operators reply
+and handle machine4 estimates manually until a validated fabrication-specific
+project workflow exists.
 
 Draft response (201): `{id,mode:"neon",live:false,uploads:[{index,path,uploadUrl,method:"PUT",contentType}]}`. Send each original file to its signed URL using the returned method and Content-Type. URLs expire after 15 minutes, prohibit overwrites, and constrain size/type. Retrying POST refreshes upload instructions, skipping objects whose path and exact size already verify. An existing wrong-size object cannot be overwritten: start a fresh submission after correcting the file selection.
 
@@ -40,6 +55,26 @@ Only the owner receives a quick-inquiry email; no customer receipt or webhook is
 
 Retries are request-triggered, not scheduled. Operators should monitor pending/failed/sending submitted rows. The `lib/quick-inquiry/notify-inquiry.js` use case claims and finishes retries through the repository port; `lib/inquiry-store.js` retains a compatibility facade for privileged callers. After the attempt/window limit, inspect Resend delivery history and handle manually; do not reset timestamps or keys blindly. There is deliberately no automatic retry after provider idempotency retention expires.
 
+Optional `INQUIRY_NOTIFICATION_MONITOR_ENABLED=1` on the native API sends a
+separate aggregate inquiry email health signal to the independent status
+service. A submitted failed notification, a pending notification older than
+five minutes, or a sending claim older than five minutes raises a private
+status blocker and uses the existing incident alert mechanism. Missing email
+configuration or an unavailable inquiry table also raises the blocker while
+enabled. Drafts are excluded; print-worker health is unchanged.
+Provider acceptance is not proof of inbox delivery. This monitor exports no
+inquiry details and does not retry or repair messages. Before enabling it,
+review historical pending/failed records privately and verify that the
+existing status-service incident email reaches its intended recipient. A
+healthy status does not establish that the status alert itself was delivered.
+Deploy the updated status Worker first, then the host collector, then the API;
+enable the flag only after all three are in place. Older Workers reject the
+new heartbeat field, and older collectors reject it rather than silently
+discarding it. An observed failure remains open if later evidence omits the
+field; it clears only on healthy evidence or explicit deactivation. To
+deactivate, set the flag to `off` and confirm a fresh heartbeat clears the
+blocker before reverting the API, collector, or Worker.
+
 Primary provider references: [Blob SDK and head](https://vercel.com/docs/vercel-blob/using-blob-sdk), [Vercel request headers](https://vercel.com/docs/headers/request-headers), [Resend idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys). Resend retains keys for 24 hours, hence the shorter server retry window.
 
 
@@ -47,7 +82,7 @@ Primary provider references: [Blob SDK and head](https://vercel.com/docs/vercel-
 
 `work_items.kind` distinguishes `inquiry` from `request`. Inquiry states display as Needs response, Reviewing, Waiting for customer, and Closed; production/quote states do not apply. Notes, follow-up dates, priority and private attachments remain on the same work identity. Filters can show either kind or both.
 
-Operators can manually reply by email, generate/copy a private continuation link, or choose a service/title to prepare a project. Conversion retains the source inquiry and work ID. An operator-prepared project is explicitly incomplete (`projectDraft`), with no fabricated customer consent or estimate. Customer completion supplies validated project details and terms. The private source remains visible after conversion. Neither conversion nor invitation generation sends customer email or creates an invoice. All communications and invoice dispatch remain manual.
+Operators can manually reply by email, generate/copy a private continuation link, or choose a service/title to prepare a project, except for machine4 inquiries as described above. Conversion retains the source inquiry and work ID. An operator-prepared project is explicitly incomplete (`projectDraft`), with no fabricated customer consent or estimate. Customer completion supplies validated project details and terms. The private source remains visible after conversion. Neither conversion nor invitation generation sends customer email or creates an invoice. All communications and invoice dispatch remain manual.
 
 ## Private continuation contract
 

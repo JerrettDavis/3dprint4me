@@ -12,6 +12,7 @@ import { createSpoolmanScheduledTask } from '../lib/spoolman/runtime.js';
 import { createBookkeepingScheduledTask } from '../lib/bookkeeping/runtime.js';
 import { createInvoiceTrackingTasks } from '../lib/invoicing/tracking-runtime.js';
 import { createNeonPrintRepository } from '../lib/print-estimation/adapters/neon-print-repository.js';
+import { createWorkDispatchTask } from '../lib/platform/work-dispatcher.js';
 
 async function main() {
   if(process.env.DATABASE_DRIVER!=='postgres'||process.env.PLATFORM_JOBS_ENABLED!=='1')throw new Error('Local jobs require an explicit native database writer handover.');
@@ -19,6 +20,7 @@ async function main() {
   const syncSpools=createSpoolmanScheduledTask({repository:createNeonPrintRepository()});
   const bookkeep=createBookkeepingScheduledTask({query:sql});
   const billing=createInvoiceTrackingTasks();
+  const workDispatch=createWorkDispatchTask();
   async function leased(name,operation) {
     const claim=await sql`INSERT INTO platform_job_leases(name,worker_id,expires_at) VALUES(${name},${workerId},now()+interval '30 minutes')
       ON CONFLICT(name) DO UPDATE SET worker_id=EXCLUDED.worker_id,expires_at=EXCLUDED.expires_at
@@ -30,6 +32,13 @@ async function main() {
     billing:()=>observeJob('billing',billing.reconcile),
     billingTax:()=>observeJob('billingTax',billing.advanceTax),
     billingDelivery:()=>observeJob('billingDelivery',billing.deliver),
+    workDispatch:()=>process.env.WORK_DISPATCH_HOME_ASSISTANT_ENABLED!=='1'?workDispatch():observeJob('workDispatch',workDispatch,{verifyRecovery:async()=>{
+      const [row]=await sql`SELECT NOT EXISTS(SELECT 1 FROM dispatcher_deliveries WHERE channel='home_assistant' AND state<>'delivered')
+        AND NOT EXISTS(SELECT 1 FROM notification_outbox n WHERE n.kind='new_work'
+          AND n.created_at>=${process.env.WORK_DISPATCH_SINCE}::timestamptz
+          AND NOT EXISTS(SELECT 1 FROM dispatcher_deliveries d WHERE d.outbox_id=n.id AND d.channel='home_assistant')) AS healthy`;
+      return row?.healthy===true;
+    }}),
     spoolman:()=>observeJob('spoolman',syncSpools),
     statements:()=>observeJob('statements',()=>generateWeeklyStatements({database:getDatabase()}),{verifyRecovery:async result=>result.reconciled===true}),
     bookkeeping:()=>observeJob('bookkeeping',bookkeep),

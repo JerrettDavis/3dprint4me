@@ -10,8 +10,8 @@
 //     refuse past 60. These thresholds are provisional; run a physical scan test on a real cylinder.
 // No machine parameters appear here (see contract.js). Diameter ranges come from xTool's published
 // RA3 figures and are not measured on the owner's unit.
-import { FABRICATION_SCHEMA } from "./contract.js?v=fcbfe42dd894f70b";
-import { rowRuns, QR_LASER } from "./laser-qr-tag.js?v=fcbfe42dd894f70b";
+import { FABRICATION_SCHEMA } from "./contract.js?v=098711fb8941e251";
+import { rowRuns, QR_LASER } from "./laser-qr-tag.js?v=098711fb8941e251";
 
 // RA3 diameter ranges by mode, xTool support (RA3 user guide and P3 FAQ). Sphere mode is for balls,
 // not cylinders, so it is not offered. Tumblers 55-130 mm need the height-extension module in chuck mode.

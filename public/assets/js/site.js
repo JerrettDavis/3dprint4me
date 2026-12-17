@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "./config.js?v=fcbfe42dd894f70b";
+import { SITE_CONFIG } from "./config.js?v=098711fb8941e251";
 
 const icons = {
   sun: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.41M17.66 6.34l1.41-1.41"/></svg>`,
@@ -73,7 +73,7 @@ function footerMarkup() {
       </div>
       <div><h2>Services</h2><a href="/order.html?service=design">3D modeling</a><a href="/order.html?service=print">3D printing</a><a href="/order.html?service=repair">Repair & tuning</a><a href="/order.html?service=consult">Consulting</a></div>
       <div><h2>Explore</h2><a href="/portfolio.html">Selected work</a><a href="/services.html">Pricing approach</a><a href="/about.html">About Jerrett</a><a href="/?ask=unknown" data-ask="unknown" data-entry="navigation">Let’s make something</a></div>
-      <div><h2>Elsewhere</h2><a href="${SITE_CONFIG.profiles.printables}" target="_blank" rel="noopener">Printables</a><a href="${SITE_CONFIG.profiles.cults}" target="_blank" rel="noopener">Cults3D</a><a href="${SITE_CONFIG.profiles.thingiverse}" target="_blank" rel="noopener">Thingiverse</a></div>
+      <div><h2>Elsewhere</h2><a class="footer-family-link" href="https://jdhpro.com">Part of JDH Productions</a><a class="footer-family-link" href="https://machine4.me">machine4.me: laser, CNC &amp; PCB</a><a href="${SITE_CONFIG.profiles.printables}" target="_blank" rel="noopener">Printables</a><a href="${SITE_CONFIG.profiles.cults}" target="_blank" rel="noopener">Cults3D</a><a href="${SITE_CONFIG.profiles.thingiverse}" target="_blank" rel="noopener">Thingiverse</a></div>
     </div>
     <div class="container footer-base"><span>© <span id="year"></span> ${SITE_CONFIG.owner}</span><span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span></div>
   </footer>

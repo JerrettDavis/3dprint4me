@@ -45,7 +45,7 @@ def capacity_records(records):
 
 def application_details(data):
     keys = {'database', 'provider', 'files', 'email', 'estimates', 'jobs'}
-    if not isinstance(data, dict) or set(data) not in (keys, keys | {'capacity'}) or data['provider'] not in ('postgres', 'neon', 'unknown') or any(type(data[k]) is not bool for k in ('database', 'jobs')) or any(data[k] is not None and type(data[k]) is not bool for k in ('files', 'email', 'estimates')):
+    if not isinstance(data, dict) or not keys <= set(data) or set(data) - keys - {'capacity', 'inquiryNotifications', 'workDispatch'} or data['provider'] not in ('postgres', 'neon', 'unknown') or any(type(data[k]) is not bool for k in ('database', 'jobs')) or any(data[k] is not None and type(data[k]) is not bool for k in ('files', 'email', 'estimates', 'inquiryNotifications', 'workDispatch') if k in data):
         raise ValueError('Unexpected evidence')
     capacity_records(data.get('capacity', []))
     return data

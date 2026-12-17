@@ -1180,7 +1180,7 @@
     {
       "file": "docs/QUICK-INQUIRY.md",
       "output": "reference/QUICK-INQUIRY.md",
-      "sha256": "e02e05aef535ff86a4c3ce124fd84ffd9782daf2a4f72a243ad6e7556e061c63"
+      "sha256": "d07b43a01bf41030531811c3abe36483d52c73f80e8cc97c69e069813a935133"
     },
     {
       "file": "docs/SELF-HOSTING.md",
@@ -1195,7 +1195,7 @@
     {
       "file": "docs/STACK-AUTOMATION.md",
       "output": "reference/STACK-AUTOMATION.md",
-      "sha256": "d5b20cff03fd5539773ce9ccf226f36ac9c20f30a2fb1b813bed8c86a03ac41b"
+      "sha256": "bd05f91c24c8c64ea579a5244a9d5d992760b7e2cfb0a976635cbf0ad2d04b6d"
     },
     {
       "file": "docs/VERIFICATION.md",

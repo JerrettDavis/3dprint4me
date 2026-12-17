@@ -3,6 +3,24 @@ from __future__ import annotations
 from tests.support.browser_harness import SiteBrowser
 
 
+def test_brand_family_links_are_reachable_across_themes_and_mobile() -> None:
+    for viewport, scheme in [((1440, 1000), "light"), ((390, 844), "light"), ((390, 844), "dark")]:
+        with SiteBrowser(viewport=viewport, color_scheme=scheme) as site:
+            page = site.load("/services.html")
+            footer = page.locator("footer.site-footer")
+            for name, url in [
+                ("Part of JDH Productions", "https://jdhpro.com"),
+                ("machine4.me: laser, CNC & PCB", "https://machine4.me"),
+            ]:
+                link = footer.get_by_role("link", name=name, exact=True)
+                assert link.get_attribute("href") == url
+                assert link.bounding_box()["height"] >= 44
+                link.focus()
+                assert link.evaluate("el => el === document.activeElement")
+            assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+            site.assert_no_page_errors()
+
+
 def test_public_pages_render_theme_and_navigation() -> None:
     with SiteBrowser(viewport=(1440, 1000), color_scheme="light") as site:
         page = site.load("/services.html")

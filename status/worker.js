@@ -6,6 +6,12 @@ import { collectProviderCapacity, providerCoverage } from './lib/capacity-provid
 import { verifyDeliveryEvent, updateDeliveryEvents } from './lib/functional.js';
 
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
+export function preserveInquiryFailure(previous,details) {
+  for(const key of ['inquiryNotifications','workDispatch']) {
+    if(previous?.[key]===false && !Object.hasOwn(details,key)) details={...details,[key]:false};
+  }
+  return details;
+}
 async function bodyText(request) {
   if(Number(request.headers.get('content-length'))>16384)throw new Error('Body bound.');
   const reader=request.body?.getReader();if(!reader)throw new Error('Missing body.');
@@ -56,7 +62,8 @@ if(path==='/webhook/receipt-delivery'&&request.method==='POST') {
       try{
         if(state[kind]?.receivedAt&&now-state[kind].receivedAt<60000)return json({error:'Evidence arrived too frequently.'},429);
         const data=await validateHeartbeat({kind,body:await bodyText(request),signature:request.headers.get('x-status-signature'),secret:this.env['STATUS_'+(kind==='manual'?'CONTROL':kind.toUpperCase())+'_SECRET'],now,lastObservedAt:state[kind]?.observedAt??0});
-        const next={...state,[kind]:{...data,receivedAt:now}};
+        const details=kind==='platform'?preserveInquiryFailure(state.platform?.details,data.details):data.details;
+        const next={...state,[kind]:{...data,details,receivedAt:now}};
         if(data.details.capacity)next.capacity=updateCapacity(state.capacity,data.details.capacity,now);
         await this.ctx.storage.put('state',next);return json({ok:true});
       }catch{return json({error:'Evidence could not be verified.'},401);}

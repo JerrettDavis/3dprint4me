@@ -8,6 +8,12 @@ class CapacityTests(unittest.TestCase):
  def test_exact_application_schema(self):
   base={'database':True,'provider':'postgres','files':None,'email':False,'estimates':None,'jobs':True,'capacity':[]}
   self.assertEqual(c.application_details(base),base)
+  self.assertEqual(c.application_details({**base,'inquiryNotifications':False})['inquiryNotifications'],False)
+  self.assertIsNone(c.application_details({**base,'inquiryNotifications':None})['inquiryNotifications'])
+  with self.assertRaises(ValueError):c.application_details({**base,'inquiryNotifications':'private'})
+  self.assertEqual(c.application_details({**base,'workDispatch':False})['workDispatch'],False)
+  self.assertIsNone(c.application_details({**base,'workDispatch':None})['workDispatch'])
+  with self.assertRaises(ValueError):c.application_details({**base,'workDispatch':'private'})
   with self.assertRaises(ValueError):c.application_details({**base,'private':'secret'})
   with self.assertRaises(ValueError):c.application_details({**base,'capacity':[{'id':'customer-id'}]})
  def test_finite_allowlisted_metrics(self):

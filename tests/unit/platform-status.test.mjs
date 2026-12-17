@@ -35,6 +35,77 @@ test('analysis availability retains real failures but distinguishes terminal uns
  }finally{await db.close();}
 });
 
+test('opt-in inquiry monitoring reports failed or overdue owner notifications without exposing inquiries',async()=>{
+ const db=new PGlite();
+ try {
+  await db.exec(`CREATE TABLE operators(id text);
+   CREATE TABLE notification_outbox(state text,next_attempt_at timestamptz,lease_expires_at timestamptz);
+   CREATE TABLE print_assets(id text,state text);
+   CREATE TABLE print_analysis_jobs(asset_id text,state text,last_error_category text,next_attempt_at timestamptz,lease_expires_at timestamptz);
+   CREATE TABLE quick_inquiries(status text,notification_status text,submitted_at timestamptz,notification_last_at timestamptz);
+   INSERT INTO quick_inquiries VALUES ('draft','failed',now()-interval '1 day',NULL),('submitted','pending',now(),NULL);`);
+  const query=async(strings)=> (await db.query(strings.join(''))).rows;
+  const env={INQUIRY_NOTIFICATION_MONITOR_ENABLED:'1',RESEND_API_KEY:'private-key',REQUEST_TO_EMAIL:'private@example.test',REQUEST_FROM_EMAIL:'sender@example.test'};
+  const collect=()=>collectPlatformStatus({query,env,health:async()=>({ok:true})});
+  assert.equal((await collect()).inquiryNotifications,true);
+  await db.exec(`UPDATE quick_inquiries SET notification_status='failed' WHERE status='submitted'`);
+  const failed=await collect();
+  assert.equal(failed.inquiryNotifications,false);
+  assert.equal(failed.jobs,true,'email failure must not change worker health');
+  assert.ok(!JSON.stringify(failed).includes('private'));
+  await db.exec(`UPDATE quick_inquiries SET notification_status='pending',submitted_at=now()-interval '6 minutes' WHERE status='submitted'`);
+  assert.equal((await collect()).inquiryNotifications,false);
+  await db.exec(`UPDATE quick_inquiries SET notification_status='sending',notification_last_at=now() WHERE status='submitted'`);
+  assert.equal((await collect()).inquiryNotifications,true);
+  await db.exec(`UPDATE quick_inquiries SET notification_last_at=now()-interval '6 minutes' WHERE status='submitted'`);
+  assert.equal((await collect()).inquiryNotifications,false);
+  await db.exec(`UPDATE quick_inquiries SET notification_status='sent' WHERE status='submitted'`);
+  assert.equal((await collect()).inquiryNotifications,true);
+  await db.exec(`UPDATE quick_inquiries SET notification_status='sending',submitted_at=NULL,notification_last_at=NULL WHERE status='submitted'`);
+  assert.equal((await collect()).inquiryNotifications,false,'missing timestamps cannot prove progress');
+  delete env.RESEND_API_KEY;
+  assert.equal((await collect()).inquiryNotifications,false,'enabled monitoring fails closed when email is unconfigured');
+  env.RESEND_API_KEY='private-key';
+  await db.exec(`DROP TABLE quick_inquiries`);
+  assert.equal((await collect()).inquiryNotifications,false,'unavailable inquiry storage is not healthy');
+  delete env.INQUIRY_NOTIFICATION_MONITOR_ENABLED;
+  assert.equal((await collect()).inquiryNotifications,undefined,'legacy behavior remains unchanged by default');
+  env.INQUIRY_NOTIFICATION_MONITOR_ENABLED='off';
+  assert.equal((await collect()).inquiryNotifications,null,'explicit deactivation is distinguishable from missing evidence');
+ } finally { await db.close(); }
+});
+
+test('opt-in dispatcher monitoring fails closed for missing evidence or a stalled private queue',async()=>{
+ const db=new PGlite();
+ try {
+  await db.exec(`CREATE TABLE operators(id text);
+   CREATE TABLE notification_outbox(id bigint,kind text,created_at timestamptz,state text,next_attempt_at timestamptz,lease_expires_at timestamptz);
+   CREATE TABLE print_assets(id text,state text);
+   CREATE TABLE print_analysis_jobs(asset_id text,state text,last_error_category text,next_attempt_at timestamptz,lease_expires_at timestamptz);
+   CREATE TABLE dispatcher_settings(channel text,since timestamptz);
+   CREATE TABLE dispatcher_deliveries(outbox_id bigint,channel text,state text,created_at timestamptz,lease_until timestamptz);
+   INSERT INTO dispatcher_settings VALUES('home_assistant',now()-interval '1 day');`);
+  const env={WORK_DISPATCH_MONITOR_ENABLED:'1'};
+  let workerHealthy=true;
+  const collect=()=>collectPlatformStatus({query:async(strings,...values)=>(await db.query(strings.reduce((sql,part,i)=>sql+(i?`$${i}`:'')+part,''),values)).rows,
+   env,health:async(name)=>({ok:name==='workDispatch'?workerHealthy:true})});
+  assert.equal((await collect()).workDispatch,true);
+  await db.exec(`INSERT INTO notification_outbox(id,kind,created_at,state) VALUES(1,'new_work',now()-interval '6 minutes','delivered')`);
+  assert.equal((await collect()).workDispatch,false,'undiscovered source work is not healthy');
+  await db.exec(`INSERT INTO dispatcher_deliveries VALUES(1,'home_assistant','pending',now()-interval '6 minutes',NULL)`);
+  assert.equal((await collect()).workDispatch,false,'overdue delivery is not healthy');
+  await db.exec(`UPDATE dispatcher_deliveries SET state='leased',lease_until=now()-interval '1 second'`);
+  assert.equal((await collect()).workDispatch,false,'an expired claim is not healthy');
+  await db.exec(`UPDATE dispatcher_deliveries SET state='delivered'`);
+  assert.equal((await collect()).workDispatch,true);
+  workerHealthy=false; assert.equal((await collect()).workDispatch,false);
+  workerHealthy=true; await db.exec('DROP TABLE dispatcher_settings');
+  assert.equal((await collect()).workDispatch,false);
+  delete env.WORK_DISPATCH_MONITOR_ENABLED;assert.equal((await collect()).workDispatch,undefined);
+  env.WORK_DISPATCH_MONITOR_ENABLED='off';assert.equal((await collect()).workDispatch,null);
+ } finally { await db.close(); }
+});
+
 for(const jobName of ['slicer','statements'])test(`${jobName} success/failure evidence is atomic, bounded and expires`,async()=>{
   const dir=await mkdtemp(join(tmpdir(),'3dp-health-'));
   try{

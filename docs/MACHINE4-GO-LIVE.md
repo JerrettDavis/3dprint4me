@@ -1,5 +1,45 @@
 # machine4.me go-live runbook
 
+For the guided cross-platform completion and release process, start with
+[JDH Productions platform completion wizard](JDH-PRODUCTION-COMPLETION-WIZARD.md).
+
+## Current operation (2026-12-17)
+
+The steps below are a **historical launch record**, not instructions to repeat.
+Do not replace MX or SPF records with Cloudflare Email Routing based on that
+record. Public DNS now advertises MXroute for `machine4.me`, `3dprint4.me`,
+and `jdhpro.com`; the MXroute mailbox and forwarding configuration has not
+been verified here. Preserve existing DNS and mail settings while investigating.
+
+The machine4 site still directs customers to `hello@machine4.me`; its online
+estimate endpoint is disabled, and private intake is not live. An MX lookup
+does not establish that the address exists or reaches an operator. From an
+independent mailbox, send a clearly labeled test to that address and confirm
+receipt at the intended destination, including spam or quarantine. Verify
+the configured mailbox or forward and any reply path in the mail provider.
+Record the result privately; do not send customer information as a test.
+
+Run `node scripts/verify-machine4-live.mjs` for read-only DNS, website, and
+security-header checks. It rejects null MX and multiple SPF records but does
+not verify mailbox delivery, SPF authorization for a particular sender, DKIM,
+DMARC, or alerting. A passing result is not end-to-end mail acceptance.
+The shared machine4 database migration and brand write flag must be confirmed
+using [the migration runbook](MACHINE4-MIGRATION-RUNBOOK.md) before enabling
+machine4 intake; the existing 3dprint4.me workflow remains independent.
+
+The integration checkpoint adds a proposed shared **inquiry** entry (not a
+machine4 project/order or estimate) on 3dprint4.me. It is not evidence that
+the entry or link is deployed. Release the API, operator shell and 3dprint4.me
+site first, verify the `/?ask=machine4` flow with a labeled synthetic inquiry,
+private file, owner email, work inbox and Home Assistant alert, then deploy the
+machine4 link. Confirm local/offline recovery and the existing email alternative
+separately. Do not claim end-to-end live readiness from source tests. This
+inquiry route does not write a machine4 `service_requests` row; migration 021
+and the brand write gate remain mandatory before a fabrication-specific project
+intake is enabled.
+
+## Historical launch instructions (2026-12-07; do not repeat)
+
 Do these in order. Each step says how to confirm it worked. The end state: `https://machine4.me` serves the landing page from `sites/machine4me`, `hello@machine4.me` reaches your inbox, and jdhpro links to a live site.
 
 ## 0. Before anything: merge this branch to `main`

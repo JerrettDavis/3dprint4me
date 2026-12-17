@@ -1,5 +1,9 @@
 # machine4.me expansion plan
 
+The discovery and progress entries below are historical. For current mail
+routing evidence and launch checks, see [MACHINE4-GO-LIVE.md](MACHINE4-GO-LIVE.md);
+do not repeat the old Cloudflare Email Routing setup.
+
 Status: discovery complete 2026-12-07; no production changes made yet.
 
 ## Offerings and equipment

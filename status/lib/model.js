@@ -67,6 +67,8 @@ if(f) {
   if(control.ownerLoginVerified!==true)add('owner-login','Full operator sign-in has not been verified','Complete a real owner sign-in against the production target.');
   if(control.cutoverVerified!==true)add('cutover','Production cutover checks remain incomplete','Verify real target traffic, private files, estimates and draft-only billing.');
   if(platform.jobs!==true)add('jobs','Local background jobs are not verified','Check worker success and the oldest waiting work.');
+  if(platform.inquiryNotifications===false)add('inquiry-notifications','An inquiry owner notification needs attention','Review the private inquiry queue and email delivery before retrying.');
+  if(platform.workDispatch===false)add('work-dispatch','Home Assistant work notifications need attention','Review the private dispatcher queue and delivery configuration.');
   const disk=capacity.metrics.find(x=>x.id==='host-disk');
   const diskThresholdCovered=Number.isFinite(disk?.percent)&&disk.status!=='stale';
   if(Number.isFinite(platform.diskFreePercent)&&platform.diskFreePercent<15&&!diskThresholdCovered&&!['warning','critical'].includes(disk?.activeSeverity))add('disk','Local disk capacity is low','Free or add capacity before writes are affected.',platform.diskFreePercent<5?'critical':'important');
@@ -84,7 +86,7 @@ if(f) {
 }
 
 const schemas={
-  platform:{database:'boolean',provider:['postgres','neon','unknown'],email:[true,false,null],files:[true,false,null],estimates:[true,false,null],jobs:'boolean',diskFreePercent:'number',memoryUsedPercent:'number',restarts:'number',capacity:'capacity',functional:'functional'},
+  platform:{database:'boolean',provider:['postgres','neon','unknown'],email:[true,false,null],files:[true,false,null],estimates:[true,false,null],jobs:'boolean',inquiryNotifications:[true,false,null],workDispatch:[true,false,null],diskFreePercent:'number',memoryUsedPercent:'number',restarts:'number',capacity:'capacity',functional:'functional'},
   backup:{success:'boolean',copied:'boolean',capacity:'capacity'},
   manual:{capacity:'capacity'},
   control:{neonPlan:['free','paid','unknown'],neonOffloaded:'boolean',neonVerifiedAt:'number',sourceQuiet:'boolean',restoreVerifiedAt:'number',offsiteVerified:'boolean',alertsConfigured:'boolean',credentialsReady:'boolean',ownerLoginVerified:'boolean',cutoverVerified:'boolean',backupUnattended:'boolean',verifiedProvider:['postgres','neon'],filesVerifiedAt:'number',estimatesVerifiedAt:'number',emailVerifiedAt:'number'}

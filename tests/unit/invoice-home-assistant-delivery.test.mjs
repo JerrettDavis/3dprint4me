@@ -37,6 +37,9 @@ test('unconfigured delivery does not claim events and provider errors are saniti
   await drainBillingEvents({ repository: { claimEvents: () => assert.fail('unconfigured claimed events') }, delivery });
   const failed = createHomeAssistantBillingDelivery({ origin: 'https://ha.example.test', token, fetchImpl: async () => { throw Error(token); } });
   await assert.rejects(failed.send(event), error => !error.message.includes(token));
+  const rejected = createHomeAssistantBillingDelivery({ origin: 'https://ha.example.test', token,
+    fetchImpl: async () => new Response(token, { status: 503 }) });
+  await assert.rejects(rejected.send(event), error => !error.message.includes(token));
 });
 test('controlled acceptance alerts are clearly labelled synthetic and contain no invoice data', async () => {
   let payload;

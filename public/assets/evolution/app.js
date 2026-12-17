@@ -1,8 +1,8 @@
-import '../js/site.js?v=fcbfe42dd894f70b';
-import { revealTiles } from '../js/tile-motion.js?v=fcbfe42dd894f70b';
-import { INQUIRY_LIMITS, validateAttachment, validateInquiry, normalizeInquiry, projectShareUrl, inquiryTextPrefill } from './inquiry-core.js?v=fcbfe42dd894f70b';
-import { PROJECTS, INTENT_LABELS } from './projects.js?v=fcbfe42dd894f70b';
-import { submitInquiry, issueInquiryHandoff } from './inquiry-client.js?v=fcbfe42dd894f70b';
+import '../js/site.js?v=098711fb8941e251';
+import { revealTiles } from '../js/tile-motion.js?v=098711fb8941e251';
+import { INQUIRY_LIMITS, validateAttachment, validateInquiry, normalizeInquiry, projectShareUrl, inquiryTextPrefill } from './inquiry-core.js?v=098711fb8941e251';
+import { PROJECTS, INTENT_LABELS } from './projects.js?v=098711fb8941e251';
+import { submitInquiry, issueInquiryHandoff } from './inquiry-client.js?v=098711fb8941e251';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -13,6 +13,8 @@ const readStorage = (key) => { try { return localStorage.getItem(key); } catch {
 const removeStorage = (key) => { try { localStorage.removeItem(key); return true; } catch { return false; } };
 const form = $('#inquiry-form');
 const state = { files: [], context: { entryPoint: 'unknown', exampleSlug: null }, id: null, record: null, saving: false, toastTimer: null, media: new Map(), imageStarted: new Set(), theme: 'system' };
+const machine4Mode = () => state.context.entryPoint === 'machine4me';
+const draftKey = () => machine4Mode() ? 'm4-inquiry-draft-v1' : STORAGE.draft;
 const byteSize = (size) => size >= 1024 * 1024 ? `${(size / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(size / 1024))} KB`;
 const makeId = () => [...crypto.getRandomValues(new Uint8Array(32))].map(byte => byte.toString(16).padStart(2, '0')).join('');
 function toast(message) {
@@ -112,7 +114,15 @@ function openInquiry(intent = 'unknown', entryPoint = 'unknown', exampleSlug = n
   if (!$('#success-pane').hidden) resetInquiry();
   $('#ask-intent').value = Object.hasOwn(INTENT_LABELS, intent) ? intent : 'unknown';
   state.context = { entryPoint, exampleSlug: PROJECTS.some(project => project.slug === exampleSlug) ? exampleSlug : null }; showContext();
-  $('#draft-banner').hidden = !readStorage(STORAGE.draft);
+  const machine4 = machine4Mode();
+  $('#ask-title').textContent = machine4 ? 'Ask machine4.me' : 'Ask a question';
+  $('.form-intro', $('#ask-dialog')).textContent = machine4
+    ? 'Send a laser, CNC, PCB or design question to JDH Productions using the shared 3dprint4.me inquiry service. We reply before agreeing on work or pricing.'
+    : 'A quick first conversation, without a full project submission or estimate. We reply before agreeing on work or pricing.';
+  form.elements.intent.closest('.field').hidden = machine4;
+  $('#ask-message').placeholder = machine4 ? 'Describe your part, material and what you need made…' : "The little clip on my vacuum broke, and I can't find a replacement…";
+  $('.continuation', $('#ask-dialog')).hidden = machine4;
+  $('#draft-banner').hidden = !readStorage(draftKey());
   if ($('#menu-toggle')?.getAttribute('aria-expanded') === 'true') $('#menu-toggle').click();
   showDialog($('#ask-dialog'), $('#ask-title'));
 }
@@ -186,10 +196,10 @@ function showReceipt(record, live) {
   for (const text of [record.id || 'Local copy', record.message || record.referenceUrl || 'Context supplied by attachment.', `Reply email: ${record.replyEmail}`, live ? `${record.attachments.length} private attachment(s) received.` : 'Attachment names only; no file contents in the download.']) {
     const line = document.createElement('p'); line.textContent = text; $('#success-receipt').append(line);
   }
-  const body = [record.id || 'Quick inquiry', record.message, record.referenceUrl, `Reply to: ${record.replyEmail}`, `Intent: ${record.intent}`, record.context.exampleSlug ? `Inspired by: ${record.context.exampleSlug}` : '', 'Files: ' + record.attachments.map(file => file.name).join(', '), 'Please attach file contents separately.'].filter(Boolean).join('\n\n');
-  $('#email-inquiry').href = `mailto:hello@3dprint4.me?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(body)}`;
+  const body = [record.id || 'Quick inquiry', machine4Mode() ? 'Source: machine4.me' : '', record.message, record.referenceUrl, `Reply to: ${record.replyEmail}`, `Intent: ${record.intent}`, record.context.exampleSlug ? `Inspired by: ${record.context.exampleSlug}` : '', 'Files: ' + record.attachments.map(file => file.name).join(', '), 'Please attach file contents separately.'].filter(Boolean).join('\n\n');
+  $('#email-inquiry').href = `mailto:hello@3dprint4.me?subject=${encodeURIComponent(machine4Mode() ? 'machine4.me project inquiry' : 'Project inquiry')}&body=${encodeURIComponent(body)}`;
   $('#email-inquiry').textContent = live ? 'Email about this inquiry' : 'Email the inquiry';
-  try { localStorage.setItem(STORAGE.recovery, JSON.stringify(record)); } catch { /* Immediate email and download remain available. */ }
+  try { localStorage.setItem(machine4Mode() ? 'm4-inquiry-recovery-v1' : STORAGE.recovery, JSON.stringify(record)); } catch { /* Immediate email and download remain available. */ }
   $('#ask-dialog').scrollTop = 0; $('#success-title').focus({ preventScroll: true });
 }
 form.addEventListener('submit', async event => {
@@ -203,7 +213,7 @@ form.addEventListener('submit', async event => {
   try {
     const delivery = await submitInquiry({ inquiry: { ...result.value, context: state.context }, files, submissionKey: state.submission.key, receiptUncertain: state.submission.receiptUncertain, website: form.elements.website.value });
     record.id = delivery.id; record.status = delivery.live ? 'received' : 'not-received';
-    if (delivery.live) removeStorage(STORAGE.draft);
+    if (delivery.live) removeStorage(draftKey());
     showReceipt(record, delivery.live);
   } catch (error) {
     state.submission.receiptUncertain ||= error.receiptUncertain;
@@ -229,24 +239,24 @@ $('#continue-inquiry').addEventListener('click', async () => {
 });
 $('#download-inquiry').addEventListener('click', () => { if (state.record) downloadJSON(state.record, 'project-inquiry.json'); });
 $('#download-unsaved').addEventListener('click', () => { if (validateForm().valid) { const record = recoveryRecord(normalizeInquiry(rawInquiry()), inquiryFiles()); if (state.submission?.receiptUncertain) { record.status = 'receipt-unconfirmed'; record.note += ' The shop may have received the previous submission. Retry unchanged details in the original tab to confirm.'; } downloadJSON(record, 'project-inquiry.json'); } });
-$('#another-inquiry').addEventListener('click', () => { resetInquiry(); openInquiry('unknown', 'another-idea'); });
+$('#another-inquiry').addEventListener('click', () => { const entry = machine4Mode() ? 'machine4me' : 'another-idea'; resetInquiry(); openInquiry('unknown', entry); });
 $('#save-draft').addEventListener('click', () => {
   const draft = { value: normalizeInquiry(rawInquiry()), context: state.context, savedAt: new Date().toISOString(), hadFiles: state.files.length > 0 };
-  try { localStorage.setItem(STORAGE.draft, JSON.stringify(draft)); toast('Draft saved on this device. Reattach files after reloading.'); }
+  try { localStorage.setItem(draftKey(), JSON.stringify(draft)); toast('Draft saved on this device. Reattach files after reloading.'); }
   catch { $('#save-error').textContent = 'This browser could not save a draft. Keep this tab open or download the completed inquiry.'; $('#save-error').hidden = false; }
 });
 $('#restore-draft').addEventListener('click', () => {
   try {
-    const saved = JSON.parse(readStorage(STORAGE.draft));
+    const saved = JSON.parse(readStorage(draftKey()));
     if (!saved || typeof saved.value !== 'object' || !saved.value) throw new Error('Invalid draft');
     const clean = normalizeInquiry(saved.value);
     Object.entries(clean).forEach(([key, value]) => { const control = form.elements.namedItem(key); if (control) control.value = value; });
-    state.context = { entryPoint: 'restored-draft', exampleSlug: PROJECTS.some(project => project.slug === saved.context?.exampleSlug) ? saved.context.exampleSlug : null };
+    state.context = machine4Mode() ? { entryPoint: 'machine4me', exampleSlug: null } : { entryPoint: 'restored-draft', exampleSlug: PROJECTS.some(project => project.slug === saved.context?.exampleSlug) ? saved.context.exampleSlug : null };
     showContext(); if (clean.referenceUrl) { $('#reference-field').hidden = false; $('#toggle-reference').setAttribute('aria-expanded', 'true'); }
     $('#draft-banner').hidden = true; toast(saved.hadFiles ? 'Draft restored. Please reattach the files; their contents were not stored.' : 'Draft restored. Nothing has been sent.');
   } catch { toast('This draft could not be restored. Your current text was not changed.'); }
 });
-$('#discard-draft').addEventListener('click', () => { if (removeStorage(STORAGE.draft)) { $('#draft-banner').hidden = true; toast('Saved draft removed.'); } else toast('The browser did not allow the draft to be removed.'); });
+$('#discard-draft').addEventListener('click', () => { if (removeStorage(draftKey())) { $('#draft-banner').hidden = true; toast('Saved draft removed.'); } else toast('The browser did not allow the draft to be removed.'); });
 
 document.addEventListener('click', event => {
   const close = event.target.closest('[data-close]'); if (close) { close.closest('dialog')?.close(); return; }
@@ -261,6 +271,7 @@ if (initialProject && PROJECTS.some(project => project.slug === initialProject))
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 if (initialSearch.get('ask') === 'unknown') openInquiry('unknown', 'navigation');
+if (initialSearch.get('ask') === 'machine4') openInquiry('unknown', 'machine4me');
 
 // Product filters remain independent of published-project filters and share links.
 const shopSearch = document.querySelector('#shop-search');

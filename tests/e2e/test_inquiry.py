@@ -8,6 +8,46 @@ def open_inquiry(page):
     page.locator('#ask-email').fill('visitor@example.com')
 
 
+def test_machine4_shared_inquiry_is_attributed_and_recoverable():
+    with SiteBrowser(viewport=(390, 844), color_scheme='dark', reduced_motion='reduce') as site:
+        page = site.load('/?ask=machine4', storage={'3dp-inquiry-draft-v1': '{"value":{"message":"3d draft"}}'})
+        assert page.locator('#ask-title').inner_text() == 'Ask machine4.me'
+        assert 'shared 3dprint4.me inquiry service' in page.locator('.form-intro').inner_text()
+        assert not page.locator('#ask-intent').is_visible()
+        assert not page.locator('#draft-banner').is_visible()
+        page.locator('#ask-message').fill('CNC aluminum bracket')
+        page.locator('#ask-email').fill('visitor@example.com')
+        page.locator('#save-draft').click()
+        assert page.evaluate("localStorage.getItem('3dp-inquiry-draft-v1')").find('3d draft') >= 0
+        assert 'machine4me' in page.evaluate("localStorage.getItem('m4-inquiry-draft-v1')")
+        page.evaluate('''() => { window.calls=[]; window.fetch=async (url,options)=>{
+          window.calls.push(JSON.parse(options.body));
+          return new Response(JSON.stringify(options.method==='POST' ? {id:'INQ-test',mode:'neon',live:false,uploads:[]} : {id:'INQ-test',live:true}), {status:200});
+        }; }''')
+        page.locator('#save-inquiry').click()
+        expect(page.locator('#success-pane')).to_be_visible()
+        assert page.evaluate("window.calls[0].inquiry.context.entryPoint") == 'machine4me'
+        assert page.evaluate("window.calls[0].inquiry.intent") == 'unknown'
+        assert not page.locator('#continue-inquiry').is_visible()
+        assert 'machine4.me%20project%20inquiry' in page.locator('#email-inquiry').get_attribute('href')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        site.assert_no_page_errors()
+
+
+def test_machine4_offline_inquiry_remains_downloadable_and_emailable():
+    with SiteBrowser(viewport=(390, 844), color_scheme='light') as site:
+        page = site.load('/?ask=machine4')
+        page.locator('#ask-message').fill('Laser engraving')
+        page.locator('#ask-email').fill('visitor@example.com')
+        page.locator('#save-inquiry').click()
+        expect(page.locator('#success-pane')).to_be_visible()
+        assert 'not received' in page.locator('#success-note').inner_text().lower()
+        assert page.locator('#email-inquiry').get_attribute('href').startswith('mailto:hello@3dprint4.me?')
+        assert page.locator('#download-inquiry').is_visible()
+        assert not page.locator('#continue-inquiry').is_visible()
+        site.assert_no_page_errors()
+
+
 def test_quick_inquiry_offline_is_recoverable_and_neutral():
     with SiteBrowser(viewport=(390, 844), color_scheme='dark') as site:
         page = site.load('/')

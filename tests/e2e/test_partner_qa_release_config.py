@@ -32,12 +32,12 @@ def test_host_inventory_reads_the_export_once_without_guard_references():
     spec=importlib.util.spec_from_file_location('qa_inventory',root/'deploy/platform/partner-qa-host.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     source=(root/'scripts/migrate-neon.mjs').read_text(encoding='utf-8')
     names=module.migration_inventory(source)
-    assert len(names)==21 and len(set(names))==21
-    assert names[-1]=='021_machine4_brand.sql'
+    assert len(names)==22 and len(set(names))==22
+    assert names[-1]=='022_dispatcher.sql'
     for changed in [
-        source.replace('"021_machine4_brand.sql"', '"022_future.sql"'),
-        source.replace('"021_machine4_brand.sql"', '"020_invoice_tracking.sql"'),
-        source.replace('"021_machine4_brand.sql"', '"021_machine4_brand.sql", "022_future.sql"'),
+        source.replace('"022_dispatcher.sql"', '"023_future.sql"'),
+        source.replace('"022_dispatcher.sql"', '"021_machine4_brand.sql"'),
+        source.replace('"022_dispatcher.sql"', '"022_dispatcher.sql", "023_future.sql"'),
         source.replace('"001_service_requests.sql"', '"../invalid.sql"'),
     ]:
         with pytest.raises(ValueError, match='Reviewed migration inventory changed'):

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeInquiry, submissionHash } from '../../lib/inquiry-validation.js';
 import { createInquiryHandler } from '../../api/inquiry.js';
-import { sendInquiryEmail } from '../../lib/inquiry-notifications.js';
+import { buildInquiryNotificationPayload, sendInquiryEmail } from '../../lib/inquiry-notifications.js';
 import { submitInquiry } from '../../public/assets/evolution/inquiry-client.js';
 import { createServer } from 'node:http';
 import { HttpError } from '../../lib/http.js';
@@ -85,6 +85,22 @@ test('context and intent are bounded allowlists; malicious extra context is not 
   const normalized=normalizeInquiry({...body(),inquiry:{...body().inquiry,intent:'consulting',context:{entryPoint:'arbitrary',exampleSlug:'secret',injected:'text'}}});
   assert.equal(normalized.inquiry.intent,'unknown');
   assert.deepEqual(normalized.inquiry.context,{entryPoint:'unknown',exampleSlug:null});
+});
+test('family inquiry sources are bounded and notification labels do not change the existing storefront',()=>{
+  const env={REQUEST_FROM_EMAIL:'from@example.test',REQUEST_TO_EMAIL:'owner@example.test'};
+  const base={id:'INQ-test',inquiry:{replyEmail:'person@example.com',message:'A project'},files:[]};
+  const legacy=buildInquiryNotificationPayload(base,env);
+  assert.equal(legacy.subject,'[INQ-test] Quick inquiry');
+  assert.ok(legacy.text.startsWith('Quick inquiry INQ-test\n\n'));
+  for(const [entry,label] of [['machine4me','machine4.me'],['jdhpro','JDH Productions']]) {
+    const normalized=normalizeInquiry({...body(),inquiry:{...body().inquiry,context:{entryPoint:entry,exampleSlug:'ioniq-console-organizer',injected:'PRIVATE'}}});
+    assert.deepEqual(normalized.inquiry.context,{entryPoint:entry,exampleSlug:null});
+    const payload=buildInquiryNotificationPayload({...base,inquiry:normalized.inquiry},env);
+    assert.equal(payload.subject,`[INQ-test] ${label} inquiry`);
+    assert.ok(payload.text.startsWith(`${label} inquiry INQ-test\n\n`));
+    assert.ok(!JSON.stringify(normalized.inquiry.context).includes('PRIVATE'));
+    assert.notEqual(normalized.payload_hash,normalizeInquiry(body()).payload_hash);
+  }
 });
 test('real HTTP JSON parsing, bounded input and no-integration fallback',async()=>{
   const server=createServer(createInquiryHandler({configured:()=>false}));

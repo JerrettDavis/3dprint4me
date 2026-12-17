@@ -11,12 +11,12 @@ import { createInquiryWorkflowService } from '../../lib/inquiry-workflow/service
 const operator={id:'op_local_owner',role:'owner',enabled:true},key='a'.repeat(64);
 const request=()=>({service:'design',projectTitle:'Replacement part',description:'A fitted part',
   contact:{name:'Customer',email:'test@example.com'},consent:true,files:[]});
-async function fixture() {
+async function fixture(entryPoint) {
   const {createLocalInquiryWorkflowRepository}=await import('../../lib/inquiry-workflow/local-repository.js');
   const dir=await mkdtemp(join(tmpdir(),'3dp-inquiry-flow-'));
   const work=createLocalWorkRepository({path:join(dir,'work.json')}),intake=createLocalInquiryStore({work});
   const row=await intake.create({id:'INQ-example123',key_hash:createHash('sha256').update(key).digest('hex'),payload_hash:'b'.repeat(64),
-    inquiry:{replyEmail:'test@example.com',message:'Please help with a part'},files:[]});
+    inquiry:{replyEmail:'test@example.com',message:'Please help with a part',...(entryPoint?{context:{entryPoint}}:{})},files:[]});
   await intake.complete(row);
   const item=(await work.listWork({view:'active',limit:30})).items[0];
   let now=new Date(),serial=0;
@@ -24,6 +24,16 @@ async function fixture() {
     newRequestId:()=>`3DP-20261021-${String(++serial).padStart(20,'0')}`});
   return {work,item,service,setNow:value=>{now=value;},close:()=>rm(dir,{recursive:true,force:true})};
 }
+
+test('local machine4 inquiries cannot enter the 3dprint4.me project flow',async()=>{
+  const f=await fixture('machine4me');
+  try {
+    await assert.rejects(f.service.issueForCustomer({id:'INQ-example123',submissionKey:key}),{status:409});
+    await assert.rejects(f.service.issueForOperator({workId:f.item.id,operator}),{status:409});
+    await assert.rejects(f.service.prepareProject({workId:f.item.id,revision:1,service:'design',title:'Project',operator,idempotencyKey:'convert12345678'}),{status:409});
+    const state=await f.work.snapshot();assert.equal(state.requests.length,0);assert.equal(state.handoffs.length,0);
+  }finally{await f.close();}
+});
 
 test('local handoff and operator conversion retain a single project and private notes through completion',async()=>{
   const f=await fixture();

@@ -325,6 +325,70 @@ Code rollback must remain compatible with the selected database; take a fresh
 checkpoint before additive migrations. Use the original-host recovery path only
 after proving no divergent writes. There is no automatic failover or agreed RPO/RTO.
 
+## Optional work dispatcher
+
+The native jobs process can independently deliver generic new-work alerts to
+Home Assistant. It discovers `new_work` entries already atomically recorded for
+accepted project requests and quick inquiries, without claiming or modifying
+the browser-push outbox. This covers only sources that actually create those
+entries: it does **not** ingest machine4 email, jdhpro contact forms, billing
+events, or any separate website. It does not enable phone push. Customer names,
+contact information, descriptions and attachments are not sent; the fixed
+notification links to the authenticated work inbox.
+
+Migration `022_dispatcher.sql` creates a private delivery ledger and immutable
+channel start time. Every 15 seconds the worker discovers up to 50 entries and
+leases up to 10 for three minutes. Failures remain pending and retry with
+exponential backoff capped at one hour. Home Assistant's stable notification
+ID prevents duplicate active notifications on retry, but a notification
+dismissed before an uncertain retry can reappear. A successful response proves
+API acceptance, not that anyone saw the alert. [Home Assistant's REST API](https://developers.home-assistant.io/docs/api/rest/)
+and [persistent notification action](https://www.home-assistant.io/actions/persistent_notification.create/)
+describe the authenticated endpoint and notification-ID behavior.
+
+**Guarded activation:**
+
+1. Verify a recent read-back-tested backup and rehearse migrations on a scratch
+   native PostgreSQL database. Apply 022 with the existing owner-run release
+   process; never target the fenced Neon archive. Check existing work and push
+   delivery still function.
+2. Deploy the updated independent status Worker, then host collector, then API,
+   then jobs code, with all new flags disabled. Old status Workers and collectors
+   reject the new evidence fields. Verify the independent status incident email
+   reaches its recipient before relying on it.
+3. In the private `jobs.env`, set the HTTPS Home Assistant origin and a distinct
+   private outbound token from `jobs.dispatcher.env.example`. Pick a UTC
+   `WORK_DISPATCH_SINCE` safely **before** the activation window, allowing for
+   in-flight transactions; matching earlier work is intentionally notified.
+   Review that backlog privately. Set `WORK_DISPATCH_HOME_ASSISTANT_ENABLED=1`
+   and restart the native jobs process. The first run records this timestamp;
+   changing it later fails closed rather than silently skipping work.
+4. Set `WORK_DISPATCH_MONITOR_ENABLED=1` in private `api.env` and restart the API.
+   Confirm a fresh signed status heartbeat and private status health. Monitoring
+   checks worker freshness, undiscovered source entries, overdue deliveries and
+   expired leases. Its private incident uses the existing independent Resend
+   alert path; it does not change public print-worker health. A heartbeat that
+   omits previously failed evidence does not clear the incident.
+5. Submit a clearly identified synthetic inquiry through the normal accepted
+   intake, verify its private work item, generic Home Assistant notification,
+   independent browser-push state and owner email. Confirm delivery records and
+   test a controlled provider outage and recovery. No provider response or
+   credential belongs in evidence or logs.
+
+Check `dispatcher_deliveries` privately for `state`, `attempts`, `available_at`
+and expired leases. Investigate configuration and Home Assistant availability
+before intervening; retries continue until delivered. Do not delete the ledger
+or change its start setting casually: either can replay or omit notifications.
+Backups and restores must include both dispatcher tables and their source
+outbox. The status path cannot prove its own incident email was received.
+
+To disable monitoring deliberately, set `WORK_DISPATCH_MONITOR_ENABLED=off` and
+confirm a fresh heartbeat clears its private blocker. Then disable the jobs
+flag. Leave migration and ledger in place; reverting the collector or Worker
+before explicit deactivation may leave an incident open or reject heartbeats.
+Re-enabling with the original start time resumes queued work. Do not infer
+successful delivery from an empty queue when dispatch has been disabled.
+
 Repository tests cover safety gates, format integrity and provider contracts.
 On 2026-10-21, `python tests/integration/platform_recovery_docker.py` passed real
 PostgreSQL setup, exported MVCC snapshots, backup and two-database restore,

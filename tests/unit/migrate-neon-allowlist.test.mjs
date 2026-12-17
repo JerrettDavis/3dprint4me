@@ -18,3 +18,8 @@ test('invoice tracking migration requires the selected native PostgreSQL writer'
   assert.throws(() => assertMigrationTarget('020_invoice_tracking.sql', { driver: 'postgres', url: 'postgresql://example.neon.tech/db' }));
   assert.doesNotThrow(() => assertMigrationTarget('020_invoice_tracking.sql', { driver: 'postgres', url: 'postgresql://postgres:5432/platform_live_test' }));
 });
+test('dispatcher migration requires the selected native PostgreSQL writer', () => {
+  assert.throws(() => assertMigrationTarget('022_dispatcher.sql', { driver: 'neon', url: 'postgresql://example.neon.tech/db' }));
+  assert.throws(() => assertMigrationTarget('022_dispatcher.sql', { driver: 'postgres', url: 'postgresql://example.neon.tech/db' }));
+  assert.doesNotThrow(() => assertMigrationTarget('022_dispatcher.sql', { driver: 'postgres', url: 'postgresql://postgres:5432/platform_live_test' }));
+});

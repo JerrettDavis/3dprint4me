@@ -41,6 +41,16 @@ test('a stalled push provider cannot delay auth and replay expiry',async()=>{
   await jobs.tick();assert.equal(expiries,2);release();await first;
 });
 
+test('work dispatch runs independently and does not overlap',async()=>{
+  let time=0,calls=0,release,expiries=0;
+  const blocked=new Promise(resolve=>{release=resolve;});
+  const jobs=createPlatformJobs({env:{PLATFORM_JOBS_ENABLED:'1'},now:()=>time,drain:async()=>{},cleanup:async()=>{},
+    expire:async()=>expiries++,workDispatch:async()=>{calls++;await blocked;}});
+  const first=jobs.tick();await Promise.resolve();time=60000;await jobs.tick();
+  assert.equal(calls,1);assert.equal(expiries,2);
+  release();await first;time=75000;await jobs.tick();assert.equal(calls,2);
+});
+
 test('Spoolman polling is independent and does not overlap',async()=>{
   let time=0,calls=0,release;const blocked=new Promise(r=>release=r);
   const jobs=createPlatformJobs({env:{PLATFORM_JOBS_ENABLED:'1'},now:()=>time,drain:async()=>{},expire:async()=>{},cleanup:async()=>{},spoolman:async()=>{calls++;await blocked;}});

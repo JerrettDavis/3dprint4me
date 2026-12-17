@@ -5,6 +5,32 @@ from tests.support.browser_harness import SiteBrowser
 from tests.support.operator_harness import running_operator_workspace
 
 
+def test_machine4_inquiry_is_identified_without_print_project_conversion():
+    with running_operator_workspace() as (_, operator, __):
+        item = dict(id='work_inquiry123', inquiryId='INQ-source123', kind='inquiry', status='submitted', revision=1, priority='normal', submittedAt='2026-10-21T12:00:00Z')
+        inquiry = dict(name='Visitor', replyEmail='visitor@example.com', message='CNC bracket', intent='unknown', context={'entryPoint':'machine4me'})
+        with SiteBrowser(viewport=(390, 844), color_scheme='dark', reduced_motion='reduce', service_workers='block') as site:
+            page = site.page
+            def respond(route):
+                if 'resource=communications' in route.request.url:
+                    body = dict(messages=[])
+                else:
+                    body = dict(item=item, inquiry=inquiry, request=None, files=[], notes=[], events=[]) if 'id=' in route.request.url else dict(items=[item])
+                route.fulfill(status=200,content_type='application/json',body=json.dumps(body))
+            page.route('**/api/operator-work?*', respond)
+            page.route('**/api/operator-work', respond)
+            page.goto(operator,wait_until='networkidle')
+            page.locator('#work-list button').click()
+            page.get_by_text('Source: machine4.me (customer-provided)').wait_for()
+            page.get_by_text('No messages yet. Add a private comment or email the client.').wait_for()
+            assert page.get_by_text('Reply to this inquiry directly. machine4.me project conversion is not yet available.').is_visible()
+            assert page.get_by_role('button',name='Copy project-request link').count() == 0
+            assert page.get_by_role('button',name='Create project draft').count() == 0
+            assert page.get_by_role('link',name='Open email reply').is_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            site.assert_no_page_errors(allow_console_warnings=['Service Worker registration blocked by Playwright'])
+
+
 @pytest.mark.parametrize('theme', ['light', 'dark'])
 def test_operator_inquiry_detail_conversion_and_private_link_fallback(theme):
     with running_operator_workspace() as (_, operator, __):

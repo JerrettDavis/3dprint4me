@@ -19,8 +19,8 @@ async function before() {
   return db;
 }
 
-test("migration 021 is allowlisted and last", () => {
-  assert.equal(MIGRATIONS.at(-1), "021_machine4_brand.sql");
+test("migration 021 is allowlisted", () => {
+  assert.ok(MIGRATIONS.includes("021_machine4_brand.sql"));
 });
 
 test("existing rows become 3dprint4me and nothing about them changes", async () => {
